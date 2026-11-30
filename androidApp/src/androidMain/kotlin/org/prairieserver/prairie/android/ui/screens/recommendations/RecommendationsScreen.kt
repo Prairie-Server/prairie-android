@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.recommendations
 
+import org.prairieserver.prairie.android.ui.navigation.ReportBottomNavPageTop
 import org.prairieserver.prairie.android.ui.components.ReportTabHeaderScrim
 import org.prairieserver.prairie.android.ui.components.TabPillRowHeight
 import androidx.compose.foundation.BorderStroke
@@ -260,6 +261,7 @@ fun RecommendationsScreen(
                 ) {
                     val listState = rememberLazyListState()
                     ReportTabHeaderScrim(listState)
+                    ReportBottomNavPageTop(listState)
                     DeferImagePresentationWhileScrolling(listState) {
                     LazyColumn(
                         state = listState,

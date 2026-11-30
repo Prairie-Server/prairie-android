@@ -12,8 +12,8 @@ import org.prairieserver.prairie.common.player.PlaybackSessionManager
 import org.prairieserver.prairie.common.player.StartParams
 import org.prairieserver.prairie.common.player.TrackSelectionPresets
 import org.prairieserver.prairie.common.player.VideoSessionStartV3
+import org.prairieserver.prairie.common.player.networkTier
 import org.prairieserver.prairie.common.player.qualityPair
-import org.prairieserver.prairie.common.player.usesCellularQuality
 import org.prairieserver.prairie.common.player.video.VideoPlaybackStartRequest
 import org.prairieserver.prairie.common.player.video.VideoPlaybackStartResult
 import org.prairieserver.prairie.common.player.video.VideoPlaybackStarter
@@ -242,7 +242,7 @@ internal class MobileVideoPlaybackStarter(
             // quality picked in the player or named by the route replaces only
             // the resolution.
             val qualityPair = playerSettingsStore.qualityPair(
-                cellular = networkEvidenceProvider.snapshot().usesCellularQuality,
+                tier = networkEvidenceProvider.snapshot().networkTier,
             )
             // Never "original" for video: older servers read it as never convert.
             val preferredQuality = videoQualityPreference(
@@ -414,6 +414,7 @@ internal class MobileVideoPlaybackStarter(
                     expectedMetadataOwner = expectedMetadataOwner,
                     allowAlternateVersions = allowAlternateVersions,
                     allowsLocalRoute = allowsLocalRoute,
+                    pausedTimeout = true,
                 )
             ) {
                 is ApiResult.Success -> r.data

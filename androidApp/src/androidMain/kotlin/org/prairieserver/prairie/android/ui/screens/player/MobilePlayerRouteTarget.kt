@@ -1,6 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.player
 
 import org.prairieserver.prairie.model.playback.SubtitleIdentity
+import org.prairieserver.prairie.model.playback.playsAs
 import org.prairieserver.prairie.playback.encodeSubtitleIdentityPreference
 import org.prairieserver.prairie.playback.resolveCatalogSubtitlePreferenceOrdinal
 
@@ -162,7 +163,7 @@ internal class MobilePlayerRouteIntentState {
         pendingSubtitleSelection
             ?.takeIf { it.contentId == contentId }
             ?.let { pending ->
-                if (pending.identity == committedSubtitleIdentity) {
+                if (pending.identity.playsAs(committedSubtitleIdentity)) {
                     current
                         ?.takeIf { it.contentId == contentId }
                         ?.let { intent ->

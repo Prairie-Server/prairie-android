@@ -79,6 +79,8 @@ import org.prairieserver.prairie.android.ui.components.LeftToRight
 import org.prairieserver.prairie.android.ui.components.SeekIntervalIcon
 import org.prairieserver.prairie.common.R as CommonR
 import java.util.Locale
+import org.prairieserver.prairie.common.i18n.text
+import org.prairieserver.prairie.model.catalog.EpisodeLabel
 
 /**
  * Transport controls over the video, after iOS `MobilePlayerControls`:
@@ -670,8 +672,11 @@ private fun TabletopUtilityRow(
         nextEpisode?.let { episode ->
             TabletopActionButton(
                 icon = Icons.Rounded.SkipNext,
+                // A date-labeled series (sports) names the game by its air date.
                 // A `%d` code read without arguments: resources would print the app's digits (D75), codes stay ASCII (D78).
-                label = stringResource(CommonR.string.player_controls_nextEpisode).format(Locale.ROOT, episode.seasonNumber, episode.episodeNumber),
+                label = EpisodeLabel.airDate(episode.episodeLabels, episode.airDate)
+                    ?.let { stringResource(CommonR.string.cast_remote_nextNamed, it.text()) }
+                    ?: stringResource(CommonR.string.player_controls_nextEpisode).format(Locale.ROOT, episode.seasonNumber, episode.episodeNumber),
                 onClick = onPlayNextEpisode,
             )
         }

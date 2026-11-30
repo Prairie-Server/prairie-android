@@ -26,6 +26,7 @@ import org.prairieserver.prairie.model.download.OfflineManifestSubtitle
 import org.prairieserver.prairie.model.download.OfflineSubtitleFile
 import org.prairieserver.prairie.model.download.OfflineTrackInfo
 import org.prairieserver.prairie.model.download.decodeOfflineManifestArtwork
+import org.prairieserver.prairie.model.download.decodeOfflineManifestEndCreditsStart
 import org.prairieserver.prairie.model.download.decodeOfflineManifestTracks
 import org.prairieserver.prairie.model.download.isOfflineArtworkFetchUrl
 import org.prairieserver.prairie.model.download.isOfflineSubtitleFetchUrl
@@ -86,7 +87,8 @@ internal class OfflineTrackAssetFetcher(
             }
         }
         val artwork = fetchArtwork(downloadId, serverId, accountId, profileId, fileId, decodeOfflineManifestArtwork(body), configure)
-        return OfflineAssets(tracks = manifest.toOfflineTrackInfo(saved), artwork = artwork)
+        val tracks = manifest.toOfflineTrackInfo(saved, decodeOfflineManifestEndCreditsStart(body))
+        return OfflineAssets(tracks = tracks, artwork = artwork)
     }
 
     /**
