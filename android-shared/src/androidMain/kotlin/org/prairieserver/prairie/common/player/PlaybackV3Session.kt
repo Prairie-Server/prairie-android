@@ -20,6 +20,7 @@ import org.prairieserver.prairie.model.playback.SUBTITLE_DELIVERY_SIDECAR
 import org.prairieserver.prairie.model.playback.carriesHlsSubtitleRendition
 import org.prairieserver.prairie.model.playback.isUnplayableSubtitle
 import org.prairieserver.prairie.model.playback.nativeSwitchTrackId
+import org.prairieserver.prairie.model.playback.sourceContainerTrackId
 import org.prairieserver.prairie.model.playback.switchableHlsRendition
 import org.prairieserver.prairie.model.playback.resolvedSelectedSubtitleIndex
 import org.prairieserver.prairie.playback.isBitmapSubtitleCodecFamily
@@ -149,6 +150,7 @@ internal fun PlaybackPlanV3.toSessionResponse(
                 } else {
                     nativeSwitchTrackId(item)
                 },
+                sourceContainerTrackId = sourceContainerTrackId(item),
                 hlsRendition = rendition,
                 serverTrackId = item.trackId,
                 serverDelivery = item.delivery.takeIf {

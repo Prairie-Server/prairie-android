@@ -356,6 +356,7 @@ class PrairiePlayerFactory(
         val mediaLoadErrorHandlingPolicy = PrairieMediaLoadErrorHandlingPolicy(
             isResumableProgressiveDirectPlay = ::isResumableDirectPlayUri,
         )
+        val progressiveDataSources = mediaLoadErrorHandlingPolicy.trackDirectPlayReads(contentDataSourceFactory)
         fun correctedMediaSourceFactory(
             mode: DolbyVisionTransformMode,
             expectedDynamicRange: String? = null,
@@ -372,7 +373,7 @@ class PrairiePlayerFactory(
                     dolbyVisionBaseLayerRoute = dolbyVisionBaseLayerRoute,
                 ),
             )
-            .setDataSourceFactory(contentDataSourceFactory)
+            .setDataSourceFactory(progressiveDataSources)
             .setSubtitleParserFactory(embeddedSubtitleParserFactory)
             .setLoadErrorHandlingPolicy(mediaLoadErrorHandlingPolicy)
         val hlsMediaSourceFactory = HlsMediaSource.Factory(contentDataSourceFactory)

@@ -62,6 +62,10 @@ import org.prairieserver.prairie.common.ui.components.DeferImagePresentationWhil
 fun SeriesDetailContent(
     detail: ItemDetail,
     similarItems: List<org.prairieserver.prairie.model.catalog.BrowseItem> = emptyList(),
+    /** The collections row; null shows none. */
+    collectionsRow: org.prairieserver.prairie.viewmodel.ItemCollectionsRow? = null,
+    onCollectionClick: (org.prairieserver.prairie.model.section.SectionCollectionCard) -> Unit = {},
+    onCollectionItemClick: (org.prairieserver.prairie.model.catalog.BrowseItem) -> Unit = {},
     seasons: List<Season>,
     selectedSeasonNumber: Int,
     episodes: List<EpisodeListItem>,
@@ -291,6 +295,7 @@ fun SeriesDetailContent(
                 selectsCenteredEpisode = !showsEpisodeDetails,
                 allowsSeasonPaging = false,
                 tapToFocusEpisode = showsEpisodeDetails,
+                episodeLabels = detail.episodeLabels,
             )
         }
     }
@@ -358,7 +363,7 @@ fun SeriesDetailContent(
             ) {
                 HeroActionStack(
                     primaryLabel = selectedEpisode?.let {
-                        stringResource(CommonR.string.detail_playEpisodeCode, episodeNumberText(resources, it))
+                        stringResource(CommonR.string.detail_playEpisodeCode, episodeNumberText(resources, it, detail.episodeLabels))
                     } ?: computePlayLabel(resources, detail, nextEpisodeLabel),
                     onPlay = onPlayClick,
                     onPlayFromBeginning = onPlayFromBeginning,
@@ -534,6 +539,17 @@ fun SeriesDetailContent(
                         onPersonClick = onPersonClick,
                     )
                 }
+            }
+        }
+
+        // The collections holding the series, below Cast & Crew (web).
+        if (collectionsRow != null) {
+            item(contentType = "detail-collections") {
+                ItemCollectionsRail(
+                    row = collectionsRow,
+                    onCollectionClick = onCollectionClick,
+                    onItemClick = onCollectionItemClick,
+                )
             }
         }
 

@@ -8,6 +8,7 @@ import org.prairieserver.prairie.model.playback.SubtitleIdentity
 import org.prairieserver.prairie.model.playback.SubtitleMediaIdentity
 import org.prairieserver.prairie.model.playback.isLocalDownloadedSubtitle
 import org.prairieserver.prairie.model.playback.rebaseDownloadedSubtitleUrl
+import org.prairieserver.prairie.model.playback.playsAs
 import org.prairieserver.prairie.network.ApiResult
 import org.prairieserver.prairie.playback.audioTrackFingerprint
 import org.prairieserver.prairie.playback.SUBTITLE_OFF_FINGERPRINT
@@ -57,8 +58,10 @@ internal fun resolveTvFreshSubtitlePreference(
         typed is SubtitleIdentity.ServerBurnIn ||
         typed is SubtitleIdentity.Embedded
     ) {
+        // playsAs: a sidecar pick the server burned in was saved as burn-in
+        // of that row.
         val authoritativeMatches = hydratedRows.filter { row ->
-            tvSubtitleIdentity(row) == typed
+            tvSubtitleIdentity(row).playsAs(typed)
         }
         if (authoritativeMatches.size == 1) {
             return TvFreshSubtitlePreferenceResolution(
@@ -253,7 +256,7 @@ internal fun tvSubtitlePersistenceUpdate(
     committedIdentity: SubtitleIdentity,
     automaticIdentity: SubtitleIdentity?,
 ): TrackSelectionFingerprintUpdate =
-    if (automaticIdentity != null && committedIdentity == automaticIdentity) {
+    if (automaticIdentity != null && automaticIdentity.playsAs(committedIdentity)) {
         TrackSelectionFingerprintUpdate.Preserve
     } else {
         TrackSelectionFingerprintUpdate.Set(

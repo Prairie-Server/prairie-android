@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.downloads
 
+import org.prairieserver.prairie.android.ui.navigation.ReportBottomNavPageTop
 import org.prairieserver.prairie.android.ui.components.ReportTabHeaderScrim
 import org.prairieserver.prairie.android.ui.components.PrairieDialogActionStyle
 import org.prairieserver.prairie.android.ui.components.PrairieDialogAction
@@ -188,6 +189,7 @@ fun DownloadsScreen(
             ) {
                 val listState = rememberLazyListState()
                 ReportTabHeaderScrim(listState)
+                ReportBottomNavPageTop(listState)
                 DeferImagePresentationWhileScrolling(listState) {
                 LazyColumn(
                     state = listState,

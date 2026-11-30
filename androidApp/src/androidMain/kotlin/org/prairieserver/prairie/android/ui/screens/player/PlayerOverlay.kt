@@ -75,6 +75,8 @@ import androidx.compose.material.icons.filled.Close
 import org.prairieserver.prairie.playback.statusLabelFor
 import org.prairieserver.prairie.playback.timingActionsFor
 import org.prairieserver.prairie.common.i18n.text
+import org.prairieserver.prairie.model.catalog.EpisodeLabel
+import org.prairieserver.prairie.model.catalog.EpisodeCodeStyle
 
 /** How long a failed AI subtitle job stays on screen when its sheet was closed. */
 private const val AI_FAILURE_NOTICE_MS = 8_000L
@@ -723,7 +725,7 @@ fun PlayerOverlay(
             onSelectSubtitle = onSelectSubtitle,
             onDismiss = { tracksSheetVisible = false },
             initialTab = tracksInitialTab,
-            showSearchAction = subtitleToolsAvailable,
+            showSearchAction = subtitleToolsAvailable && subtitleTools.providerSearchAvailable == true,
             showTranslateAction = subtitleToolsAvailable &&
                 subtitleTools.aiStatus?.let { it.enabled || it.transcribeEnabled } == true,
             onSearchSubtitles = {
@@ -996,7 +998,9 @@ internal fun playerEyebrow(state: PlayerViewModel.PlayerUiState): String {
     val series = state.seriesTitle?.takeIf { it.isNotBlank() }
     if (series != null) {
         val code = if (state.seasonNumber != null && state.episodeNumber != null) {
-            stringResource(CommonR.string.player_eyebrow_episode, LocaleFormat.codeNumber(state.seasonNumber), LocaleFormat.codeNumber(state.episodeNumber))
+            EpisodeLabel.text(
+                state.seasonNumber, state.episodeNumber, state.episodeLabels, state.episodeAirDate, EpisodeCodeStyle.Colon,
+            ).text()
         } else {
             null
         }

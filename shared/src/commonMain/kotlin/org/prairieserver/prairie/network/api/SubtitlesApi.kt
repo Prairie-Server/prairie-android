@@ -5,6 +5,7 @@ import org.prairieserver.prairie.model.subtitles.SubtitleAiJobResponse
 import org.prairieserver.prairie.model.subtitles.SubtitleAiJobsResponse
 import org.prairieserver.prairie.model.subtitles.SubtitleAiQuota
 import org.prairieserver.prairie.model.subtitles.SubtitleAiStatus
+import org.prairieserver.prairie.model.subtitles.SubtitleProviderStatus
 import org.prairieserver.prairie.model.subtitles.SubtitleDownloadRequest
 import org.prairieserver.prairie.model.subtitles.SubtitleDownloadResponse
 import org.prairieserver.prairie.model.subtitles.SubtitleSearchRequest
@@ -32,6 +33,9 @@ interface SubtitlesApi {
 
     /** GET /api/v2/subtitles/{media_file_id} — subtitles already stored server-side. */
     suspend fun list(mediaFileId: Int): ApiResult<DownloadedSubtitlesResponse>
+
+    /** GET /api/v2/subtitles/providers/status — whether provider search is available. */
+    suspend fun providerStatus(): ApiResult<SubtitleProviderStatus>
 
     /** GET /api/v2/subtitles/ai/status — both flags false when AI is unconfigured. */
     suspend fun aiStatus(): ApiResult<SubtitleAiStatus>
@@ -67,6 +71,8 @@ class DefaultSubtitlesApi(
 
     override suspend fun list(mediaFileId: Int): ApiResult<DownloadedSubtitlesResponse> =
         reads.list(mediaFileId)
+
+    override suspend fun providerStatus(): ApiResult<SubtitleProviderStatus> = reads.providerStatus()
 
     override suspend fun aiStatus(): ApiResult<SubtitleAiStatus> = reads.aiStatus()
 
