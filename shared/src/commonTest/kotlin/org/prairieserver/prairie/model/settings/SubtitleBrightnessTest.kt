@@ -56,6 +56,14 @@ class SubtitleBrightnessTest {
     }
 
     @Test
+    fun withRangeChangesOnlyThatRangeAndClamps() {
+        val base = SubtitleBrightness(sdr = 90, hdr = 60, dolbyVision = 30)
+        assertEquals(base.copy(sdr = 50), base.withRange(SubtitleDynamicRange.Sdr, 50))
+        assertEquals(base.copy(hdr = 100), base.withRange(SubtitleDynamicRange.Hdr, 500))
+        assertEquals(base.copy(dolbyVision = SubtitleBrightness.MIN), base.withRange(SubtitleDynamicRange.DolbyVision, 0))
+    }
+
+    @Test
     fun revisionGateNeedsRevision32() {
         assertEquals(null, DeviceSettingRevisions.minimumRevision(SettingKeys.PLAYBACK_SUBTITLE_APPEARANCE))
         assertEquals(32, DeviceSettingRevisions.minimumRevision(SettingKeys.PLAYBACK_SUBTITLE_BRIGHTNESS))
