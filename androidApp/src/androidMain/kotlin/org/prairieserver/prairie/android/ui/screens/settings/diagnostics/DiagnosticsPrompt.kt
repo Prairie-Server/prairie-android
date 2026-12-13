@@ -22,9 +22,10 @@ fun DiagnosticsPromptDialog(
     onAlwaysSend: () -> Unit,
     onDontSend: () -> Unit,
     allowAlwaysSend: Boolean = true,
+    canManageConsent: Boolean = true,
 ) {
     var confirmAlways by remember { mutableStateOf(false) }
-    if (confirmAlways && allowAlwaysSend) {
+    if (confirmAlways && allowAlwaysSend && canManageConsent) {
         PrairieConfirmDialog(
             title = stringResource(CommonR.string.diagnostics_alwaysSend_title),
             body = stringResource(CommonR.string.diagnostics_alwaysSend_promptBody),
@@ -52,7 +53,7 @@ fun DiagnosticsPromptDialog(
             buildList {
                 add(PrairieDialogAction(review, onReview, PrairieDialogActionStyle.Primary))
                 add(PrairieDialogAction(send, onSend))
-                if (allowAlwaysSend) add(PrairieDialogAction(alwaysSend, { confirmAlways = true }))
+                if (allowAlwaysSend && canManageConsent) add(PrairieDialogAction(alwaysSend, { confirmAlways = true }))
                 add(PrairieDialogAction(dontSend, onDontSend))
             }
         },

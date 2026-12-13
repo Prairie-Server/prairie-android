@@ -420,12 +420,15 @@ val PrairieAuthPlugin = createClientPlugin("PrairieAuthPlugin", ::PrairieAuthCon
             request.removePrairieCredentialHeaders()
             if (sameOrigin) {
                 request.attachSiloDeviceMetadataHeaders(deviceMetadataProvider)
+            } else {
+                request.useAnonymousUserAgent()
             }
             return@onRequest
         }
 
         if (!sameOrigin) {
             request.removePrairieCredentialHeaders()
+            request.useAnonymousUserAgent()
             if (diagnosticsAuthorization != null) {
                 throw PrairieAuthUnavailableException(
                     PrairieAuthUnavailableException.REQUIRED_AUTH_UNAVAILABLE,
@@ -547,14 +550,18 @@ val PrairieAuthPlugin = createClientPlugin("PrairieAuthPlugin", ::PrairieAuthCon
             request.removePrairieCredentialHeaders()
             return@on proceed(request)
         }
+        // Ktor follows redirects through this hook, so a hop to another origin
+        // also loses the full User-Agent here, not only in onRequest.
         if (request.attributes.getOrNull(SkipPrairieAuthAttributeKey) == true) {
             if (!isSameSiloHttpOrigin(trustedServerUrl, request.url)) {
                 request.removePrairieCredentialHeaders()
+                request.useAnonymousUserAgent()
             }
             return@on proceed(request)
         }
         if (!isSameSiloHttpOrigin(trustedServerUrl, request.url)) {
             request.removePrairieCredentialHeaders()
+            request.useAnonymousUserAgent()
             return@on proceed(request)
         }
         val singleAttempt = request.attributes.getOrNull(SingleAttemptAttributeKey) == true

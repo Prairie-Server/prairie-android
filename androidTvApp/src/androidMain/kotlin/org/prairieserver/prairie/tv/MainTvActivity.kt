@@ -44,6 +44,7 @@ import org.prairieserver.prairie.common.settings.ServerDrivenConfigRefresher
 import org.prairieserver.prairie.common.settings.TitleArtStore
 import org.prairieserver.prairie.common.startup.StartupArtworkPlan
 import org.prairieserver.prairie.common.startup.warmAuthenticatedStartup
+import org.prairieserver.prairie.common.startup.warmPlaybackStartup
 import org.prairieserver.prairie.common.startup.warmProfileSelectionStartup
 import org.prairieserver.prairie.common.ui.components.StartupSplashVideo
 import org.prairieserver.prairie.common.ui.components.StartupSplashResizeMode
@@ -591,6 +592,18 @@ class MainTvActivity : ComponentActivity() {
                 // What Home will draw right now (cached answer, else logos on);
                 // never waits on the title art request.
                 showTitleArt = { get<TitleArtStore>(TitleArtStore::class.java).state.value.showTitleArt },
+                warmPlayback = {
+                    warmPlaybackStartup(
+                        playerSettingsStore = get(org.prairieserver.prairie.common.settings.PlayerSettingsStore::class.java),
+                        playbackRepository = get(org.prairieserver.prairie.repository.PlaybackRepository::class.java),
+                        capabilityDetector = get(org.prairieserver.prairie.common.player.PlaybackCapabilityDetector::class.java),
+                        mediaClient = get(
+                            okhttp3.OkHttpClient::class.java,
+                            org.prairieserver.prairie.common.di.PLAYER_TRANSPORT_OKHTTP_QUALIFIER,
+                        ),
+                        serverUrl = get<ServerRegistry>(ServerRegistry::class.java).activeEntry.value?.url,
+                    )
+                },
             )
         }
     }

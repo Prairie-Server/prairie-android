@@ -5,6 +5,7 @@ import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -15,7 +16,10 @@ import org.prairieserver.prairie.model.diagnostics.DiagnosticsDeviceSummary
 import org.prairieserver.prairie.model.diagnostics.DiagnosticsLogCategory
 import org.prairieserver.prairie.model.diagnostics.DiagnosticsPlatform
 import org.prairieserver.prairie.network.DefaultIdentityTransitionBarrier
+import org.prairieserver.prairie.network.IdentityTransition
+import org.prairieserver.prairie.network.IdentityTransitionBarrier
 import org.prairieserver.prairie.network.IdentityTransitionKind
+import org.prairieserver.prairie.network.IdentityTransitionPhase
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -44,7 +48,12 @@ class DiagnosticsPrivacyIntegrationTest {
         )
         val capture = captureController(root, ring, reports, UnconfinedTestDispatcher(testScheduler))
         val identity = MutableIdentity(CHILD)
-        val transitions = DefaultIdentityTransitionBarrier()
+        // Keep the real inline gate but deliver the notification after the
+        // explicit refresh has already started the adult's log.
+        val notifications = MutableSharedFlow<IdentityTransition>()
+        val transitions = object : IdentityTransitionBarrier by DefaultIdentityTransitionBarrier() {
+            override val transitions = notifications
+        }
         val coordinator = coordinator(
             root = root,
             identity = identity,
@@ -55,6 +64,7 @@ class DiagnosticsPrivacyIntegrationTest {
             scope = backgroundScope,
         )
         coordinator.start()
+        testScheduler.runCurrent()
         coordinator.refresh()
 
         PrairieLog.i(DiagnosticsLogCategory.OTHER, "PrivacyTest", "child evidence")
@@ -63,14 +73,21 @@ class DiagnosticsPrivacyIntegrationTest {
         }
         coordinator.refresh()
         PrairieLog.i(DiagnosticsLogCategory.OTHER, "PrivacyTest", "adult evidence")
+        notifications.emit(
+            IdentityTransition(
+                IdentityTransitionPhase.DID_CHANGE, IdentityTransitionKind.PROFILE_SWITCH,
+                transitions.generation.value,
+            ),
+        )
+        testScheduler.runCurrent()
 
         val reportId = requireNotNull(coordinator.captureNow())
         val report = requireNotNull(reports.load(reportId))
         val bundle = FileDiagnosticsBundleBuilder().build(report, redactionTokens = emptyList())
         val archiveText = GZIPInputStream(ByteArrayInputStream(bundle.bytes)).use { it.readBytes() }.decodeToString()
 
-        assertFalse(archiveText.contains("child evidence"))
-        assertTrue(archiveText.contains("adult evidence"))
+        assertFalse(archiveText.contains("child evidence"), "the child log must be cleared during the switch")
+        assertTrue(archiveText.contains("adult evidence"), "a delayed notification must preserve the new adult log")
         assertEquals(ADULT.ownershipGeneration, report.binding.ownershipGeneration)
         assertEquals(ADULT.profileId, report.binding.profileId)
     }
@@ -466,7 +483,7 @@ class DiagnosticsPrivacyIntegrationTest {
     private fun coordinator(
         root: File,
         identity: MutableIdentity,
-        transitions: DefaultIdentityTransitionBarrier,
+        transitions: IdentityTransitionBarrier,
         capture: DiagnosticsCaptureController,
         reports: PendingReportStore,
         actorDispatcher: kotlinx.coroutines.CoroutineDispatcher,

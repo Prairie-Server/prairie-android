@@ -3,8 +3,10 @@ package org.prairieserver.prairie.common.player.backend
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import org.prairieserver.prairie.common.player.AudioTrackManager
+import org.prairieserver.prairie.common.player.BaseLayerDecoderMismatch
 import org.prairieserver.prairie.common.player.PrairiePlayerFactory
 import org.prairieserver.prairie.common.player.VideoPlayerMediaSpec
+import org.prairieserver.prairie.common.player.currentPrairieMountInstanceId
 import org.prairieserver.prairie.common.player.mountVideoMedia
 import org.prairieserver.prairie.common.player.refreshMountedVideoMedia
 import org.prairieserver.prairie.common.player.video.VideoPlayerTrackEntry
@@ -25,9 +27,19 @@ class Media3VideoPlaybackBackend(
     override val capabilities: VideoBackendCapabilities = VideoBackendCapabilities.media3()
 
     private var mountedSpec: VideoPlayerMediaSpec? = null
+    // A recreated screen wraps the player it left playing, so start from the
+    // mount that player already has rather than from no mount at all.
+    @Volatile
+    private var currentMountInstanceId: Long? = player.currentPrairieMountInstanceId()
 
-    override val baseLayerDecoderMismatch: kotlinx.coroutines.flow.StateFlow<String?>
-        get() = playerFactory.baseLayerDecoderMismatch
+    override val activeMountInstanceId: Long?
+        get() = currentMountInstanceId
+
+    override val baseLayerDecoderMismatch: kotlinx.coroutines.flow.StateFlow<BaseLayerDecoderMismatch?>
+        get() = playerFactory.baseLayerDecoderMismatch(player)
+
+    override val decodedDynamicRange: kotlinx.coroutines.flow.StateFlow<org.prairieserver.prairie.common.player.DecodedVideoDynamicRangeSample>
+        get() = playerFactory.decodedDynamicRange(player)
 
     override fun mount(
         spec: VideoPlayerMediaSpec,
@@ -35,7 +47,7 @@ class Media3VideoPlaybackBackend(
         playWhenReady: Boolean,
     ) {
         mountedSpec = spec
-        mountVideoMedia(
+        currentMountInstanceId = mountVideoMedia(
             player = player,
             playerFactory = playerFactory,
             spec = spec,
@@ -46,7 +58,7 @@ class Media3VideoPlaybackBackend(
 
     override fun refresh(spec: VideoPlayerMediaSpec) {
         mountedSpec = spec
-        refreshMountedVideoMedia(
+        currentMountInstanceId = refreshMountedVideoMedia(
             player = player,
             playerFactory = playerFactory,
             spec = spec,
@@ -60,6 +72,7 @@ class Media3VideoPlaybackBackend(
             playerFactory = playerFactory,
             mediaSpec = mountedSpec,
             selectedTrack = track,
+            onRemounted = { currentMountInstanceId = it },
         )
     }
 
@@ -93,6 +106,7 @@ class Media3VideoPlaybackBackend(
         preferredAudioLanguage: String?,
         preferredTextLanguage: String?,
         hdrEnabled: Boolean,
+        decodedAudioForSpeed: Boolean,
     ): Boolean =
         playerFactory.applyTrackSelectionPresets(
             player = player,
@@ -101,9 +115,13 @@ class Media3VideoPlaybackBackend(
             preferredAudioLanguage = preferredAudioLanguage,
             preferredTextLanguage = preferredTextLanguage,
             hdrEnabled = hdrEnabled,
+            decodedAudioForSpeed = decodedAudioForSpeed,
         )
 
+    override fun needsRemountForDecodedAudio(): Boolean = playerFactory.needsRemountForDecodedAudio()
+
     override fun release() {
+        currentMountInstanceId = null
         playerFactory.releasePlayer(player)
     }
 

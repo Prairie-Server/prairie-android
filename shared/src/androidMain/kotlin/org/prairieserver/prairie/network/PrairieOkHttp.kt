@@ -58,6 +58,7 @@ object PrairieOkHttp {
             .dispatcher(newDispatcher())
             .connectionPool(connectionPool)
             .localRoute()
+            .prairieUserAgent()
             .build()
     }
 }

@@ -78,6 +78,7 @@ import org.prairieserver.prairie.common.settings.PlayerSettingsStore
 import org.prairieserver.prairie.common.settings.ServerDrivenConfigRefresher
 import org.prairieserver.prairie.common.startup.StartupArtworkPlan
 import org.prairieserver.prairie.common.startup.warmAuthenticatedStartup
+import org.prairieserver.prairie.common.startup.warmPlaybackStartup
 import org.prairieserver.prairie.common.startup.warmProfileSelectionStartup
 import org.prairieserver.prairie.common.ui.components.StartupSplashVideo
 import org.prairieserver.prairie.network.ServerRegistry
@@ -785,6 +786,28 @@ class MainActivity : ComponentActivity() {
                 ),
                 serverUrl = get<ServerRegistry>(ServerRegistry::class.java).activeEntry.value?.url,
                 artworkPlan = StartupArtworkPlan.phone(),
+                warmPlayback = {
+                    val entry = get<ServerRegistry>(ServerRegistry::class.java).activeEntry.value
+                    warmPlaybackStartup(
+                        playerSettingsStore = get(org.prairieserver.prairie.common.settings.PlayerSettingsStore::class.java),
+                        playbackRepository = get(org.prairieserver.prairie.repository.PlaybackRepository::class.java),
+                        capabilityDetector = get(org.prairieserver.prairie.common.player.PlaybackCapabilityDetector::class.java),
+                        mediaClient = get(
+                            okhttp3.OkHttpClient::class.java,
+                            org.prairieserver.prairie.common.di.PLAYER_TRANSPORT_OKHTTP_QUALIFIER,
+                        ),
+                        serverUrl = entry?.url,
+                        warmOfflineMedia = {
+                            get<org.prairieserver.prairie.common.downloads.OfflineMediaResolver>(
+                                org.prairieserver.prairie.common.downloads.OfflineMediaResolver::class.java,
+                            ).warm(
+                                serverId = entry?.id.orEmpty(),
+                                accountId = entry?.accountId.orEmpty(),
+                                profileId = entry?.profileId.orEmpty(),
+                            )
+                        },
+                    )
+                },
             )
         }
     }

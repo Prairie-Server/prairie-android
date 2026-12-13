@@ -42,6 +42,13 @@ class PrairieApplication : Application(), Configuration.Provider, SingletonImage
         super.onCreate()
         ImageFormats.configureForApiLevel(Build.VERSION.SDK_INT)
         DiagnosticsStartup.installCrashCapture(this)
+        // Before any request: every HTTP client sends this as its User-Agent.
+        org.prairieserver.prairie.network.PrairieUserAgent.install(
+            product = "Prairie-Android",
+            version = BuildConfig.VERSION_NAME,
+            build = org.prairieserver.prairie.common.network.normalizedClientBuildNumber(BuildConfig.BUILD_NUMBER),
+            channel = BuildConfig.RELEASE_CHANNEL,
+        )
         // Before any request: v2 problem details show in the app's language.
         org.prairieserver.prairie.common.i18n.ServerText.install(this)
         org.prairieserver.prairie.common.i18n.LocaleFormat.refresh(this)

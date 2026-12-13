@@ -81,10 +81,11 @@ class PrairieCastNsdAdvertiser(
         }
         registrationListener = null
         val name = nameProvider()
+        val deviceId = deviceIdProvider()
         val record = buildMap {
             put("v", PrairieCastProtocol.version.toString())
             put("name", name)
-            put("id", deviceIdProvider())
+            put("id", deviceId)
             registration.serverId?.let { put("server", it) }
             registration.serverName?.let { put("serverName", it) }
             // Lets a phone signed in at another address of the same deployment list this TV.
@@ -92,7 +93,11 @@ class PrairieCastNsdAdvertiser(
             put("playing", if (registration.playing) "1" else "0")
         }
         val serviceInfo = NsdServiceInfo().apply {
-            serviceName = name
+            // Android 14's initial Java mDNS backend checks names across service types and
+            // silently drops a second service sharing the TV's device name with Google's
+            // _androidtvremote2._tcp or with _silopair._tcp. Phones read the display name
+            // from TXT `name`.
+            serviceName = "PrairieCast-${deviceId.take(8)}"
             serviceType = PrairieCastProtocol.serviceType
             port = registration.port
             record.forEach { (key, value) -> setAttribute(key, value) }

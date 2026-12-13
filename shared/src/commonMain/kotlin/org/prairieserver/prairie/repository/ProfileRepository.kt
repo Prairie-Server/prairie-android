@@ -3,6 +3,7 @@ package org.prairieserver.prairie.repository
 import org.prairieserver.prairie.model.personal.UserLibrary
 import org.prairieserver.prairie.model.profile.CreateProfileRequest
 import org.prairieserver.prairie.model.profile.Profile
+import org.prairieserver.prairie.model.profile.ProfilesResponse
 import org.prairieserver.prairie.model.profile.UpdateProfileRequest
 import org.prairieserver.prairie.model.profile.VerifyPinResponse
 import org.prairieserver.prairie.network.ApiResult
@@ -43,7 +44,9 @@ open class ProfileRepository(
      * profile limit, which arrives with the list (the profile menu's row
      * reads it).
      */
-    open suspend fun listProfiles(): ApiResult<List<Profile>> {
+    open suspend fun listProfiles(): ApiResult<List<Profile>> = householdProfiles().map { it.profiles }
+
+    suspend fun householdProfiles(): ApiResult<ProfilesResponse> {
         val accountId = serverRegistry?.activeAccountId?.value
         // A remote-playback handoff identity lists its own profile with no
         // limit; that is not the open account's answer.
@@ -52,7 +55,7 @@ open class ProfileRepository(
         if (result is ApiResult.Success && !handoff && !tokenManager.hasTemporaryScope()) {
             rememberProfileLimit(accountId, result.data.maxProfiles)
         }
-        return result.map { it.profiles }
+        return result
     }
 
     /** Stores [maxProfiles] for [accountId] while it is still the open account. */
