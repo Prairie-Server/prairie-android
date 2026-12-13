@@ -104,7 +104,7 @@ class PlaybackVersionSelectorTest {
     }
 
     @Test
-    fun fallsBackToBestAvailableWhenPreferenceCannotBeMatched() {
+    fun fallsBackToClosestAvailableWhenPreferenceCannotBeMatched() {
         val selected = selectPlaybackVersion(
             versions = listOf(
                 FileVersion(fileId = 1, resolution = "720p", bitrate = 1, fileSize = 100L),
@@ -114,7 +114,7 @@ class PlaybackVersionSelectorTest {
             preferredQuality = "144p",
         )
 
-        assertEquals(2, selected.fileId)
+        assertEquals(1, selected.fileId)
     }
 
     @Test
