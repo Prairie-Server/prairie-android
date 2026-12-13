@@ -39,7 +39,7 @@ class EpisodeCardCaptionDateLabelTest {
     fun dateLabeledSeriesLeadWithTheTitleOrFallBackToTheAirDate() {
         assertEquals(UiText.Raw("Final"), EpisodeCardCaption.title(episode(" Final ", "2026-02-18"), EpisodeLabel.AIR_DATE))
         val dated = EpisodeCardCaption.title(episode(null, "2026-02-18"), EpisodeLabel.AIR_DATE)
-        assertEquals(EpisodeLabel.airDate(EpisodeLabel.AIR_DATE, "2026-02-18"), dated)
+        assertEquals<UiText?>(EpisodeLabel.airDate(EpisodeLabel.AIR_DATE, "2026-02-18"), dated)
         val undated = EpisodeCardCaption.title(episode("", null), EpisodeLabel.AIR_DATE)
         assertEquals(EpisodeLabel.code(1, 2), undated)
     }
@@ -47,7 +47,7 @@ class EpisodeCardCaptionDateLabelTest {
     @Test
     fun episodeLabelTextUsesTheAirDateOnlyForDateLabeledSeries() {
         val row = episode("Final", "2026-02-18")
-        assertEquals(EpisodeLabel.airDate(EpisodeLabel.AIR_DATE, "2026-02-18"), EpisodeLabel.text(row, EpisodeLabel.AIR_DATE))
+        assertEquals<UiText?>(EpisodeLabel.airDate(EpisodeLabel.AIR_DATE, "2026-02-18"), EpisodeLabel.text(row, EpisodeLabel.AIR_DATE))
         assertEquals(EpisodeLabel.code(row), EpisodeLabel.text(row, null))
     }
 }
