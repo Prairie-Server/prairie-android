@@ -25,6 +25,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import org.prairieserver.prairie.model.diagnostics.DiagnosticsManifest
+import org.prairieserver.prairie.network.ANONYMOUS_USER_AGENT
 import org.prairieserver.prairie.network.ApiErrorBody
 import org.prairieserver.prairie.network.PrairieJson
 import org.prairieserver.prairie.network.createPlatformHttpClient
@@ -34,7 +35,8 @@ const val DEFAULT_HOSTED_DIAGNOSTICS_BASE_URL = "https://diagnostics.prairieserv
 
 /**
  * Builds the public collector transport without installing PrairieAuthPlugin, cookies,
- * profile headers, or any source-server default request state.
+ * profile headers, or any source-server default request state. It sends only the
+ * product name as its User-Agent: capability lookups run before upload consent.
  */
 fun createHostedDiagnosticsClient(
     baseUrl: String = DEFAULT_HOSTED_DIAGNOSTICS_BASE_URL,
@@ -52,6 +54,7 @@ fun createHostedDiagnosticsClient(
         defaultRequest {
             url(normalizedBaseUrl)
             accept(ContentType.Application.Json)
+            header(HttpHeaders.UserAgent, ANONYMOUS_USER_AGENT)
         }
     }
 }

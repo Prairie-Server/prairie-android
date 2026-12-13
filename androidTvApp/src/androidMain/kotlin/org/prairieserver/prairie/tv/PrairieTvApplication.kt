@@ -17,6 +17,8 @@ import org.prairieserver.prairie.di.sharedModules
 import org.prairieserver.prairie.tv.di.androidTvModule
 import org.prairieserver.prairie.tv.watchnext.TvWorkerFactory
 import org.prairieserver.prairie.util.ImageFormats
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.launch
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -37,6 +39,13 @@ class PrairieTvApplication : Application(), Configuration.Provider, SingletonIma
         super.onCreate()
         ImageFormats.configureForApiLevel(android.os.Build.VERSION.SDK_INT)
         DiagnosticsStartup.installCrashCapture(this)
+        // Before any request: every HTTP client sends this as its User-Agent.
+        org.prairieserver.prairie.network.PrairieUserAgent.install(
+            product = "Prairie-Android-TV",
+            version = BuildConfig.VERSION_NAME,
+            build = org.prairieserver.prairie.common.network.normalizedClientBuildNumber(BuildConfig.BUILD_NUMBER),
+            channel = BuildConfig.RELEASE_CHANNEL,
+        )
         // Before any request: v2 problem details show in the app's language.
         org.prairieserver.prairie.common.i18n.ServerText.install(this)
         org.prairieserver.prairie.common.i18n.LocaleFormat.refresh(this)
@@ -111,6 +120,43 @@ class PrairieTvApplication : Application(), Configuration.Provider, SingletonIma
                 .start(androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle)
         }.onFailure {
             android.util.Log.w("PrairieTvApplication", "Bandwidth probe scheduler init failed: ${it::class.simpleName}")
+        }
+        // Direct HD Audio Passthrough (#823): the player's audio output and
+        // the capability manager read one switch; the profile's setting drives
+        // it. Guarded: without it the switch stays off, as before.
+        runCatching {
+            val appPackedPassthrough =
+                koinApp.koin.get<org.prairieserver.prairie.common.player.audio.AppPackedPassthroughSwitch>()
+            val playerSettings = koinApp.koin.get<org.prairieserver.prairie.common.settings.PlayerSettingsStore>()
+            kotlinx.coroutines.CoroutineScope(
+                kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default,
+            ).launch {
+                playerSettings.appPackedAudioPassthroughFlow
+                    .retryWhen { e, attempt ->
+                        // An unreadable profile store must not crash launch:
+                        // keep the switch off, as before the setting existed,
+                        // and read again after a capped backoff so later
+                        // changes still apply.
+                        android.util.Log.w(
+                            org.prairieserver.prairie.common.player.audio.APP_PACKED_PASSTHROUGH_LOG_TAG,
+                            "Direct HD Audio Passthrough setting unreadable: ${e::class.simpleName}",
+                        )
+                        appPackedPassthrough.set(false)
+                        delay(minOf(60_000L, 1_000L shl attempt.toInt().coerceAtMost(6)))
+                        true
+                    }
+                    .collect { enabled ->
+                    if (enabled != appPackedPassthrough.enabled) {
+                        android.util.Log.i(
+                            org.prairieserver.prairie.common.player.audio.APP_PACKED_PASSTHROUGH_LOG_TAG,
+                            "Direct HD Audio Passthrough ${if (enabled) "on" else "off"}",
+                        )
+                    }
+                    appPackedPassthrough.set(enabled)
+                }
+            }
+        }.onFailure {
+            android.util.Log.w("PrairieTvApplication", "App-packed passthrough binding failed: ${it::class.simpleName}")
         }
         // Send the playback telemetry an earlier launch left unsent: route
         // events whose send failed on the network. Off the main thread.

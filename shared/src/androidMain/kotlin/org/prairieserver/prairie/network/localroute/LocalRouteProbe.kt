@@ -25,6 +25,7 @@ import org.prairieserver.prairie.network.HttpOrigin
 import org.prairieserver.prairie.network.PrairieJson
 import org.prairieserver.prairie.network.api.DefaultServerIdentityApi
 import org.prairieserver.prairie.network.api.ServerIdentityV2
+import org.prairieserver.prairie.network.prairieUserAgent
 
 /**
  * The two reads the local route rests on, each on a client of its own that
@@ -52,6 +53,7 @@ class LocalRouteProbe(
         .followSslRedirects(false)
         .retryOnConnectionFailure(false)
         .cache(null)
+        .prairieUserAgent()
         .build()
 
     private val savedClient = this.base.newBuilder()

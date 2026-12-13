@@ -124,7 +124,9 @@ private const val RETURN_TO_MANAGE_SERVERS_KEY = "return_to_manage_servers"
 internal fun tvShouldShowDiagnosticsPrompt(
     currentRoute: String?,
     diagnosticsSurfaceVisible: Boolean = false,
-): Boolean = currentRoute != TvRoute.DiagnosticsReport.ROUTE && !diagnosticsSurfaceVisible
+): Boolean = currentRoute != null && currentRoute !in preMainAuthRoutes &&
+    currentRoute !in TvProfilePromptPickerRoutes &&
+    currentRoute != TvRoute.DiagnosticsReport.ROUTE && !diagnosticsSurfaceVisible
 
 /**
  * Upper bound on re-navigations for one queued deep link. Arrival-gated
@@ -1445,11 +1447,12 @@ fun TvAppNavigation(
                 onOpenBoxSet = { boxSet ->
                     navController.navigate(TvRoute.BoxSet(boxSet.id, boxSet.libraryId).route) { launchSingleTop = true }
                 },
-                onOpenItemDetailSelection = { contentId, seasonNumber, episodeContentId ->
+                onOpenItemDetailSelection = { contentId, seasonNumber, episodeContentId, libraryId ->
                     navController.navigateToTvItemDetail(
                         contentId = contentId,
                         seasonNumber = seasonNumber,
                         episodeContentId = episodeContentId,
+                        libraryId = libraryId,
                     )
                 },
                 onOpenWatchParty = {
@@ -1522,7 +1525,7 @@ fun TvAppNavigation(
                 onPlayShuffle = { shuffle, libraryId ->
                     navController.navigateToTvShufflePlayback(shuffle, libraryId, lastPlaybackNavigation)
                 },
-                onPlayItem = { playContentId, itemType, resumePositionSeconds ->
+                onPlayItem = { playContentId, itemType, resumePositionSeconds, libraryId ->
                     // A fast double Select otherwise stacks a second player,
                     // starting two sessions and leaving Back on a duplicate.
                     watchPartyPlayGuard.requestPlay {
@@ -1532,6 +1535,7 @@ fun TvAppNavigation(
                                 contentId = playContentId,
                                 fileId = null,
                                 resumePositionSeconds = resumePositionSeconds,
+                                libraryId = libraryId,
                             ),
                             contentId = playContentId,
                             lastPlaybackNavigation = lastPlaybackNavigation,
@@ -2332,6 +2336,7 @@ fun TvAppNavigation(
             onAlwaysSend = { diagnosticsViewModel.alwaysSendPrompt(prompt) },
             onDontSend = { diagnosticsViewModel.declinePrompt(prompt) },
             allowAlwaysSend = diagnosticsState.allowsAutomaticUpload,
+            canManageConsent = !diagnosticsState.isChild,
         )
     }
     }

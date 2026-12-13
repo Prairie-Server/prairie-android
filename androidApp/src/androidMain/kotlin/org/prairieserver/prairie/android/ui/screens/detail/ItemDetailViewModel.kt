@@ -14,6 +14,7 @@ import org.prairieserver.prairie.common.downloads.DownloadEnqueuer
 import org.prairieserver.prairie.model.catalog.withEpisodeDescription
 import org.prairieserver.prairie.model.catalog.withTranslatedDescription
 import org.prairieserver.prairie.model.catalog.EpisodeListItem
+import org.prairieserver.prairie.model.catalog.EpisodeRange
 import org.prairieserver.prairie.model.catalog.FileVersion
 import org.prairieserver.prairie.model.catalog.ItemDetail
 import org.prairieserver.prairie.model.catalog.LeafItemUserData
@@ -1130,9 +1131,11 @@ class ItemDetailViewModel(
     private fun ensureSeriesEpisodeSelection(episodes: List<EpisodeListItem>) {
         if (episodes.isEmpty()) return
         val current = _uiState.value.selectedEpisodeContentId
-        if (episodes.any { it.contentId == current }) return
+        // An episode folded into a row's video (opened from search or an old
+        // link) stays selected though it is no row of its own.
+        if (episodes.any { it.contentId == current } || EpisodeRange.anchorOf(episodes, current) != null) return
         val routedEpisode = pendingInitialEpisodeContentId?.let { requestedContentId ->
-            episodes.firstOrNull { it.contentId == requestedContentId }
+            EpisodeRange.rowFor(episodes, requestedContentId)
         }
         // The route's target applies only to its initial season load. If stale
         // metadata names an episode outside that season, fall back normally

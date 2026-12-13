@@ -98,6 +98,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -115,6 +116,8 @@ import androidx.tv.material3.Text
 import kotlinx.coroutines.launch
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.LocaleFormat
+import org.prairieserver.prairie.common.player.ArabicSubtitleTypeface
+import org.prairieserver.prairie.common.ui.withSubtitleBrightness
 import org.prairieserver.prairie.common.player.AudioOutputPath
 import org.prairieserver.prairie.common.player.PlayerStatsSnapshot
 import org.prairieserver.prairie.common.player.healthRows
@@ -122,6 +125,8 @@ import org.prairieserver.prairie.playback.stats.displayLine
 import org.prairieserver.prairie.playback.stats.planRows
 import org.prairieserver.prairie.common.player.SleepTimerState
 import org.prairieserver.prairie.domain.player.IntroSkipMode
+import org.prairieserver.prairie.model.settings.SubtitleBrightness
+import org.prairieserver.prairie.model.settings.SubtitleDynamicRange
 import org.prairieserver.prairie.model.settings.QualityChoices
 import org.prairieserver.prairie.model.catalog.VersionChapter
 import org.prairieserver.prairie.model.playback.PLAYBACK_QUALITY_AUTO
@@ -261,6 +266,8 @@ internal fun TvPlayerHud(
     onSubtitleAppearanceChanged: (SubtitleAppearance) -> Unit,
     /** False when the server is known to discard subtitle text opacity. */
     subtitleTextOpacitySupported: Boolean = true,
+    /** Null hides the brightness rows (a server older than revision 32). */
+    subtitleBrightness: TvHudSubtitleBrightness? = null,
     onSubtitlesPaneShown: () -> Unit,
     onSearchSubtitles: (() -> Unit)?,
     onTranslateWithAi: (() -> Unit)?,
@@ -673,6 +680,7 @@ internal fun TvPlayerHud(
                         appearance = subtitleAppearance,
                         onAppearanceChanged = onSubtitleAppearanceChanged,
                         showTextOpacity = subtitleTextOpacitySupported,
+                        brightness = subtitleBrightness,
                         onPaneShown = onSubtitlesPaneShown,
                         onSearchSubtitles = onSearchSubtitles,
                         onTranslateWithAi = onTranslateWithAi,
@@ -716,7 +724,22 @@ internal fun TvPlayerHud(
 }
 
 /** Where the Subtitles pane's right column is: its root, or a drill-in page. */
-internal enum class HudSubtitlePage { Root, Appearance, Timing }
+internal enum class HudSubtitlePage { Root, Appearance, Timing, Brightness }
+
+/**
+ * The HUD's subtitle brightness: the stored per-range values, the range on
+ * screen, the brightness the layer draws at, and this setting's own "Only on
+ * This Device". [enabled] is false while captions follow the system style.
+ */
+internal data class TvHudSubtitleBrightness(
+    val brightness: SubtitleBrightness,
+    val activeRange: SubtitleDynamicRange,
+    val effectivePercent: Int,
+    val deviceOverride: Boolean,
+    val enabled: Boolean,
+    val onChange: (SubtitleDynamicRange, Int) -> Unit,
+    val onDeviceOverrideChanged: (Boolean) -> Unit,
+)
 
 /** The rail floats on the picture, so it carries its own smoked ground. */
 private val HudRailFill = TvPlayerChrome.Smoke.copy(alpha = 0.78f)
@@ -1753,6 +1776,7 @@ private fun HudSubtitlesPane(
     appearance: SubtitleAppearance,
     onAppearanceChanged: (SubtitleAppearance) -> Unit,
     showTextOpacity: Boolean,
+    brightness: TvHudSubtitleBrightness?,
     onPaneShown: () -> Unit,
     onSearchSubtitles: (() -> Unit)?,
     onTranslateWithAi: (() -> Unit)?,
@@ -1774,6 +1798,9 @@ private fun HudSubtitlesPane(
     )
     val geometryEnabled = enabled && applicability.geometryApplies
     val stylingEnabled = enabled && applicability.stylingApplies
+    // Brightness reaches text, image and ASS tracks alike; only a burn-in and
+    // system-styled captions are out of its reach.
+    val brightnessEnabled = enabled && applicability.brightnessApplies && brightness?.enabled == true
     val labelResources = tvLabelResources()
     val fontSizes = TvSubtitleAppearanceOptions.fontSizes(labelResources)
     val fontFamilies = TvSubtitleAppearanceOptions.fontFamilies(labelResources)
@@ -1785,6 +1812,7 @@ private fun HudSubtitlesPane(
     // opened it. Observed through the rows' own focus, not the pane's.
     val appearanceRowFocus = remember { FocusRequester() }
     val timingRowFocus = remember { FocusRequester() }
+    val brightnessRowFocus = remember { FocusRequester() }
     val pageEntryFocus = remember { FocusRequester() }
     var focusedPageRow by remember { mutableStateOf<String?>(null) }
     var lastPage by remember { mutableStateOf(page) }
@@ -1795,6 +1823,7 @@ private fun HudSubtitlesPane(
         val (target, key) = when (page) {
             HudSubtitlePage.Root -> when (previous) {
                 HudSubtitlePage.Timing -> timingRowFocus to "root:timing"
+                HudSubtitlePage.Brightness -> brightnessRowFocus to "root:brightness"
                 else -> appearanceRowFocus to "root:appearance"
             }
             else -> pageEntryFocus to "page:entry"
@@ -1840,7 +1869,7 @@ private fun HudSubtitlesPane(
             }
         },
         right = {
-            HudSubtitlePreview(appearance = appearance)
+            HudSubtitlePreview(appearance = appearance, brightness = brightness?.effectivePercent ?: 100)
             when (page) {
                 HudSubtitlePage.Root -> {
                     HudEyebrow(stringResource(CommonR.string.player_hud_subtitleStyle))
@@ -1882,6 +1911,26 @@ private fun HudSubtitlesPane(
                         modifier = Modifier.trackPageFocus("root:timing"),
                         onActivate = { onPageChange(HudSubtitlePage.Timing) },
                     )
+                    if (brightness != null) {
+                        val activeRangeName = stringResource(hudBrightnessRangeLabel(brightness.activeRange))
+                        HudBrightnessRow(
+                            label = stringResource(CommonR.string.player_subtitles_brightnessActiveRange, activeRangeName),
+                            range = brightness.activeRange,
+                            brightness = brightness,
+                            enabled = brightnessEnabled,
+                            onPresentPicker = onPresentPicker,
+                        )
+                        HudFocusedSettingRow(
+                            label = stringResource(CommonR.string.player_subtitles_brightness),
+                            value = TvSubtitleAppearanceOptions.BRIGHTNESS_RANGES.joinToString(" · ") { (range, _, _) ->
+                                "${brightness.brightness.forRange(range)}%"
+                            },
+                            enabled = brightnessEnabled,
+                            focusRequester = brightnessRowFocus,
+                            modifier = Modifier.trackPageFocus("root:brightness"),
+                            onActivate = { onPageChange(HudSubtitlePage.Brightness) },
+                        )
+                    }
                     applicability.note?.let { note -> HudNote(stringResource(note)) }
                     if (onSearchSubtitles != null || onTranslateWithAi != null) {
                         HudSectionSpacer()
@@ -2057,6 +2106,36 @@ private fun HudSubtitlesPane(
                         },
                     )
                     applicability.note?.let { note -> HudNote(stringResource(note)) }
+                }
+
+                HudSubtitlePage.Brightness -> if (brightness != null) {
+                    HudEyebrow(stringResource(CommonR.string.player_subtitles_brightness))
+                    // The range on screen first, as on the root page.
+                    val ranges = listOf(brightness.activeRange) +
+                        SubtitleDynamicRange.entries.filter { it != brightness.activeRange }
+                    ranges.forEachIndexed { index, range ->
+                        // Keyed by range so focus stays on the range the user
+                        // is on when the active range changes and rows reorder.
+                        key(range) {
+                            HudBrightnessRow(
+                                label = stringResource(hudBrightnessRangeLabel(range)),
+                                range = range,
+                                brightness = brightness,
+                                enabled = brightnessEnabled,
+                                focusRequester = pageEntryFocus.takeIf { index == 0 },
+                                modifier = if (index == 0) Modifier.trackPageFocus("page:entry") else Modifier,
+                                onPresentPicker = onPresentPicker,
+                            )
+                        }
+                    }
+                    HudFocusedSettingRow(
+                        label = stringResource(CommonR.string.settings_subtitles_onlyOnThisDevice),
+                        value = onOffLabel(brightness.deviceOverride),
+                        enabled = brightnessEnabled,
+                        showsChevron = false,
+                        onActivate = { brightness.onDeviceOverrideChanged(!brightness.deviceOverride) },
+                    )
+                    HudNote(stringResource(CommonR.string.player_subtitles_brightnessNote))
                 }
 
                 HudSubtitlePage.Timing -> {
@@ -2327,22 +2406,25 @@ private fun HudSubtitleTrackRow(
 private fun HudSubtitlePreview(
     appearance: SubtitleAppearance,
     modifier: Modifier = Modifier,
+    /** Percent; the sample dims the way the player dims the cue. */
+    brightness: Int = 100,
 ) {
     val safe = appearance.sanitized()
     val decoration = TvSubtitleAppearanceOptions.previewDecoration(safe)
     val fontSize = TvSubtitleAppearanceOptions.previewFontSizeSp(safe.fontSize).coerceAtMost(22f).sp
-    val fontFamily = TvSubtitleAppearanceOptions.previewFontFamily(safe.fontFamily)
+    val previewText = stringResource(CommonR.string.player_hud_subtitlePreview)
+    val fontFamily = ArabicSubtitleTypeface.previewFontFamily(LocalContext.current, safe.fontFamily, previewText)
     val foreground = hexToColor(safe.fontColor).copy(
         alpha = TvSubtitleAppearanceOptions.previewOpacityAlpha(safe.textOpacity, floor = 1),
-    )
-    val outline = hexToColor(safe.textOutlineColor)
+    ).withSubtitleBrightness(brightness)
+    val outline = hexToColor(safe.textOutlineColor).withSubtitleBrightness(brightness)
     val backgroundColor = hexToColor(safe.backgroundColor).copy(
         alpha = if (safe.backgroundStyle == SubtitleBackgroundStylePreset.Box) {
             TvSubtitleAppearanceOptions.previewOpacityAlpha(safe.backgroundOpacity, floor = 0)
         } else {
             0f
         },
-    )
+    ).withSubtitleBrightness(brightness)
     val textStyle = TvPlayerType.Row.copy(
         fontSize = fontSize,
         lineHeight = fontSize * 1.18f,
@@ -2380,7 +2462,7 @@ private fun HudSubtitlePreview(
             if (decoration.outline) {
                 listOf(-1 to -1, -1 to 1, 1 to -1, 1 to 1).forEach { (x, y) ->
                     Text(
-                        text = stringResource(CommonR.string.player_hud_subtitlePreview),
+                        text = previewText,
                         color = outline,
                         style = textStyle.copy(shadow = null),
                         maxLines = 1,
@@ -2389,7 +2471,7 @@ private fun HudSubtitlePreview(
                 }
             }
             Text(
-                text = stringResource(CommonR.string.player_hud_subtitlePreview),
+                text = previewText,
                 color = foreground,
                 style = textStyle,
                 maxLines = 1,
@@ -2500,6 +2582,43 @@ private fun StyleColorSwatch(
         }
     }
 }
+
+/** One range's brightness; Select opens a 10–100% picker. */
+@Composable
+private fun HudBrightnessRow(
+    label: String,
+    range: SubtitleDynamicRange,
+    brightness: TvHudSubtitleBrightness,
+    enabled: Boolean,
+    onPresentPicker: (HudPickerPresentation) -> Unit,
+    focusRequester: FocusRequester? = null,
+    modifier: Modifier = Modifier,
+) {
+    val current = brightness.brightness.forRange(range)
+    HudFocusedSettingRow(
+        label = label,
+        value = "$current%",
+        enabled = enabled,
+        focusRequester = focusRequester,
+        modifier = modifier,
+        onActivate = {
+            onPresentPicker(
+                HudPickerPresentation(
+                    title = label,
+                    options = TvSubtitleAppearanceOptions.percentOptions(
+                        TvSubtitleAppearanceOptions.BRIGHTNESS_PERCENT_STEPS,
+                        current,
+                    ).reversed().map { HudPickerOption(it.toString(), "$it%") },
+                    selectedId = current.toString(),
+                    onSelect = { id -> id.toIntOrNull()?.let { brightness.onChange(range, it) } },
+                ),
+            )
+        },
+    )
+}
+
+private fun hudBrightnessRangeLabel(range: SubtitleDynamicRange): Int =
+    TvSubtitleAppearanceOptions.BRIGHTNESS_RANGES.first { it.first == range }.third
 
 /** A line of explanation under the rows it qualifies. Never takes focus. */
 @Composable

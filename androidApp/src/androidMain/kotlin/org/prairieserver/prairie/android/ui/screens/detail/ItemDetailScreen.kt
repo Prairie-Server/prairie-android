@@ -115,6 +115,7 @@ import org.prairieserver.prairie.android.cast.engagedStatus
 import org.prairieserver.prairie.android.ui.components.PrairieMenuHeader
 import org.prairieserver.prairie.common.audiobook.AudiobookText
 import org.prairieserver.prairie.model.catalog.EpisodeLabel
+import org.prairieserver.prairie.model.catalog.EpisodeRange
 import org.prairieserver.prairie.model.catalog.EpisodeCodeStyle
 
 internal data class SeriesDetailRedirect(
@@ -739,9 +740,7 @@ fun ItemDetailScreen(
                         } else {
                             playbackResumePosition(detail.userData)
                         }
-                        val selectedEpisode = state.episodes.firstOrNull {
-                            it.contentId == state.selectedEpisodeContentId
-                        }
+                        val selectedEpisode = EpisodeRange.rowFor(state.episodes, state.selectedEpisodeContentId)
                         val selectedEpisodeDetail = state.selectedEpisodeDetail
                         // Auto resolves like the movie page and playback, so
                         // the version shown is the one Play and Download use.

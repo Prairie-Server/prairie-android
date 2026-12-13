@@ -14,7 +14,8 @@ import org.prairieserver.prairie.network.localroute.localRoute
  * traffic from queueing behind each other.
  *
  * Every client can take the active server's local route
- * ([org.prairieserver.prairie.network.localroute.LocalRouteInterceptor]).
+ * ([org.prairieserver.prairie.network.localroute.LocalRouteInterceptor]), and
+ * sends the app's [PrairieUserAgent] in place of Ktor's `ktor-client`.
  */
 actual fun createPlatformHttpClient(retryOnConnectionFailure: Boolean): HttpClient {
     return HttpClient(OkHttp) {
@@ -26,5 +27,6 @@ actual fun createPlatformHttpClient(retryOnConnectionFailure: Boolean): HttpClie
                 localRoute()
             }
         }
+        install(PrairieUserAgentPlugin)
     }
 }

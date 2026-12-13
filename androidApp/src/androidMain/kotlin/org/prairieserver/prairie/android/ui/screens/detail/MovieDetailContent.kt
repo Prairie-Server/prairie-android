@@ -42,6 +42,7 @@ import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.cards.LocalEpisodeSpoilerPrefs
 import org.prairieserver.prairie.common.ui.movieDirectorCredit
 import org.prairieserver.prairie.model.catalog.EpisodeListItem
+import org.prairieserver.prairie.model.catalog.EpisodeRange
 import org.prairieserver.prairie.model.catalog.ItemDetail
 import org.prairieserver.prairie.model.catalog.ItemExtra
 import org.prairieserver.prairie.model.catalog.Season
@@ -327,7 +328,8 @@ fun MovieDetailContent(
                         onEpisodePlayClick = null,
                         onEpisodeDetailClick = onEpisodeDetailClick,
                         onEpisodeWatchedChange = onEpisodeWatchedChange,
-                        highlightContentId = detail.contentId,
+                        // A folded episode has no card; its row is the current one.
+                        highlightContentId = EpisodeRange.rowIdFor(episodes, detail.contentId),
                         showsSeasonSelector = false,
                         allowsSeasonPaging = false,
                         episodeLabels = detail.episodeLabels,

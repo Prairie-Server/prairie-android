@@ -219,7 +219,7 @@ val androidTvModule = module {
             subtitleManager = get(),
         )
     }
-    single { AudioCapabilityManager(androidContext()) }
+    single { AudioCapabilityManager(androidContext(), appPackedPassthrough = get()) }
     single { PlaybackCapabilityDetector(androidContext(), get(), get(), get()) }
     single(AUDIOBOOK_PLAYBACK_SESSION_MANAGER_QUALIFIER) {
         PlaybackSessionManager(
@@ -240,6 +240,8 @@ val androidTvModule = module {
             reachabilityMonitor = get(),
             userItemStatePort = get(),
             seriesTrackChoiceWriter = get(),
+            activeProfileStore = get(),
+            mediaTransportClient = get(org.prairieserver.prairie.common.di.PLAYER_TRANSPORT_OKHTTP_QUALIFIER),
         )
     }
     factory {
@@ -709,6 +711,8 @@ val androidTvModule = module {
             // auto-skip controller, lifecycle, sleep timer).
             playerSettingsStore = get(),
             introAutoSkipController = get(),
+            // A factory binding: this is a second, independent instance.
+            segmentSkipController = get(),
             sessionLifecycle = get(),
             sleepTimer = get(),
             subtitlesRepository = get(),

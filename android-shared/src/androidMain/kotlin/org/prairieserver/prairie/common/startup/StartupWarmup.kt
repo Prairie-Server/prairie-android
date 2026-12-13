@@ -19,9 +19,16 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import org.prairieserver.prairie.viewmodel.hydrateHomeSections
 import org.prairieserver.prairie.util.ArtworkUrl
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
+import okhttp3.OkHttpClient
+import org.prairieserver.prairie.common.player.PlaybackCapabilityDetector
+import org.prairieserver.prairie.common.player.prewarmMediaConnections
+import org.prairieserver.prairie.common.settings.PlayerSettingsStore
+import org.prairieserver.prairie.repository.PlaybackRepository
 import kotlin.math.roundToInt
 
 /**
@@ -103,6 +110,12 @@ suspend fun warmAuthenticatedStartup(
      * Must not suspend on the network: it gates every first-row warm.
      */
     showTitleArt: () -> Boolean = { true },
+    /**
+     * Optional best-effort playback warmup (settings, playback capabilities,
+     * native codec/subtitle probes) overlapped on IO so the first Play tap
+     * starts immediately.
+     */
+    warmPlayback: (suspend () -> Unit)? = null,
 ) {
     val homeGeneration = identityTransitions.generation.value
     val homeOwner = sectionRepository.captureHomeAuthority()
@@ -141,7 +154,46 @@ suspend fun warmAuthenticatedStartup(
                 }
                 Unit
             },
+            async {
+                runCatching { warmPlayback?.invoke() }
+                Unit
+            },
         ).awaitAll()
+    }
+}
+
+/**
+ * The playback half of [warmAuthenticatedStartup] (its `warmPlayback`): stale
+ * player settings, playback admission metadata, the device's codec and
+ * subtitle probes, and idle media connections to [serverUrl], so the first
+ * Play tap pays for none of them. Every step is best
+ * effort and runs on its own; one failing never stops the others.
+ */
+suspend fun warmPlaybackStartup(
+    playerSettingsStore: PlayerSettingsStore,
+    playbackRepository: PlaybackRepository,
+    capabilityDetector: PlaybackCapabilityDetector,
+    mediaClient: OkHttpClient,
+    serverUrl: String?,
+    /** Phone only: opens the downloads database a first online Play would otherwise open. */
+    warmOfflineMedia: (suspend () -> Unit)? = null,
+) {
+    supervisorScope {
+        fun step(block: suspend () -> Unit) = launch {
+            try {
+                block()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                // Best effort: the first start does this work itself.
+            }
+        }
+        step { playerSettingsStore.refreshFromServerIfStale() }
+        step { playbackRepository.warmStartupMetadata() }
+        step { capabilityDetector.warmStaticProbes() }
+        if (warmOfflineMedia != null) step(warmOfflineMedia)
+        val url = serverUrl?.takeIf { it.isNotBlank() }
+        if (url != null) step { prewarmMediaConnections(client = mediaClient, originUrl = url, count = 2) }
     }
 }
 
@@ -303,5 +355,5 @@ private fun ResolvedSection.rendersEpisodeStills(): Boolean {
 
 private const val maxProfileArtworkUrls = 8
 
-/** DiceBear presets already resolve at 256px; server avatars decode fine at it too. */
+/** Farm presets and uploaded avatar thumbnails are both 256px. */
 private const val profileAvatarWarmSizePx = 256
