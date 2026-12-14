@@ -46,6 +46,7 @@ import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.cast.PrairieCastLaunchRequest
 import org.prairieserver.prairie.cast.PrairieCastProtocol
 import org.prairieserver.prairie.common.cast.PrairieCastTarget
+import org.prairieserver.prairie.common.cast.pickerNames
 import org.prairieserver.prairie.network.AndroidServerRegistry
 import org.prairieserver.prairie.network.ServerRegistry
 
@@ -145,9 +146,11 @@ fun PrairieCastTargetPickerSheet(
 
             when {
                 displayedTargets.isNotEmpty() -> {
+                    val names = displayedTargets.pickerNames()
                     displayedTargets.forEach { target ->
                         TargetRow(
                             target = target,
+                            pickerName = names.getValue(target.deviceId),
                             launchRequest = launchRequest,
                             activeServerId = activeServerId,
                             activeServerIdentity = activeServerIdentity,
@@ -236,6 +239,7 @@ fun PrairieCastTargetPickerSheet(
 @Composable
 private fun TargetRow(
     target: PrairieCastTarget,
+    pickerName: String,
     launchRequest: PrairieCastLaunchRequest?,
     activeServerId: String?,
     activeServerIdentity: String?,
@@ -277,7 +281,7 @@ private fun TargetRow(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                target.name,
+                pickerName,
                 style = MaterialTheme.typography.titleSmall,
                 color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -299,8 +303,13 @@ private fun TargetRow(
                     stringResource(CommonR.string.cast_picker_temporaryServer) to MaterialTheme.colorScheme.onSurfaceVariant
                 else -> null
             }
-            subtitle?.let { (text, color) ->
-                Text(text, style = MaterialTheme.typography.bodySmall, color = color)
+            val detail = listOfNotNull(target.deviceLabel, subtitle?.first).joinToString(" · ")
+            if (detail.isNotEmpty()) {
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = subtitle?.second ?: MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
 
@@ -310,7 +319,7 @@ private fun TargetRow(
             IconButton(onClick = onForget) {
                 Icon(
                     Icons.Outlined.Close,
-                    contentDescription = stringResourceWithNames(CommonR.string.cast_picker_forget, target.name),
+                    contentDescription = stringResourceWithNames(CommonR.string.cast_picker_forget, pickerName),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )
