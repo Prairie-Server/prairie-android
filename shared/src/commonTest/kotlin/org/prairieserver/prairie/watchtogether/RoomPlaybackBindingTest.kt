@@ -726,14 +726,16 @@ class RoomPlaybackBindingTest {
     }
 
     @Test
-    fun `a paused room without a command aligns to its snapshot anchor`() = runTest {
-        val room = FakeRoom().apply {
-            roomSnapshot.value = playing(state = RoomPlaybackState.Paused, paused = true, anchor = 140.0)
-        }
-        val player = FakePlayer().apply {
-            update { copy(isPlaying = false, playWhenReady = false, sourcePositionSeconds = 100.0) }
-        }
+    fun `a viewer resuming into a paused room aligns to its snapshot anchor`() = runTest {
+        val room = FakeRoom()
+        val player = FakePlayer()
         bind(room, player)
+        player.update { copy(suspended = true) }
+        advanceTimeBy(300)
+
+        room.roomSnapshot.value = playing(state = RoomPlaybackState.Paused, paused = true, anchor = 140.0)
+        player.update { copy(isPlaying = false, playWhenReady = false, sourcePositionSeconds = 100.0, suspended = false) }
+        advanceTimeBy(300)
 
         assertEquals(listOf(140.0), player.seeks)
         assertEquals(false, player.playing.last())
