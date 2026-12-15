@@ -9,6 +9,7 @@ import org.prairieserver.prairie.model.watchtogether.RoomSelectionMode
 import org.prairieserver.prairie.model.watchtogether.RoomSnapshot
 import org.prairieserver.prairie.model.watchtogether.Suggestion
 import org.prairieserver.prairie.network.ApiResult
+import org.prairieserver.prairie.repository.WatchPartyEndReason
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -202,7 +203,7 @@ class WatchPartyEntryRulesTest {
         )
 
         cases.forEach { (result, expected) ->
-            assertEquals(expected.text, WatchPartyError.of(result, fallback).text, result)
+            assertEquals(expected.text, WatchPartyError.of(result, fallback).text, result.toString())
         }
     }
 }
