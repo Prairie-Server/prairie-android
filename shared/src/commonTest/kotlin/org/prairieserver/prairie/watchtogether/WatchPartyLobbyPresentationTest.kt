@@ -131,4 +131,44 @@ class WatchPartyLobbyPresentationTest {
         assertEquals("Waiting for\nAna", watchPartyLobbyHero(room(MemberRole.Guest, staged = false), emptyList()).title?.english())
         assertEquals("Ana chose this", watchPartyLobbyHero(room(MemberRole.Guest), emptyList()).supporting?.english())
     }
+
+    @Test
+    fun `secondary actions and lobby hints cover voting and multiple waiting guests`() {
+        val votingGuest = room(MemberRole.Guest, mode = RoomSelectionMode.Vote, staged = false)
+        val votingHost = room(MemberRole.Host, mode = RoomSelectionMode.Vote, staged = false)
+        val winner = listOf(suggestion("a", 1))
+        assertEquals(
+            WatchPartySecondaryAction.Suggest,
+            watchPartySecondaryAction(votingHost, WatchPartyPrimaryAction.Start("A")),
+        )
+        assertEquals(
+            WatchPartySecondaryAction.Suggest,
+            watchPartySecondaryAction(votingGuest, WatchPartyPrimaryAction.WaitingForVotes),
+        )
+        assertEquals(
+            "Ana starts A when voting settles.",
+            watchPartyLobbyHint(votingGuest, winner)?.english(),
+        )
+        assertEquals(
+            "Ana starts the winner when voting settles.",
+            watchPartyLobbyHint(votingGuest, emptyList())?.english(),
+        )
+
+        val waiting = room(MemberRole.Host).copy(
+            members = listOf(
+                host.copy(isSelf = true),
+                guest.copy(displayName = "Ben"),
+                guest.copy(userId = "3", displayName = "Cal"),
+                guest.copy(userId = "4", displayName = "Dee"),
+            ),
+        )
+        assertEquals(
+            "Ben and Cal haven't marked ready. You can still start.",
+            watchPartyLobbyHint(waiting.copy(members = waiting.members.take(3)), emptyList())?.english(),
+        )
+        assertEquals(
+            "Ben and Cal and others haven't marked ready. You can still start.",
+            watchPartyLobbyHint(waiting, emptyList())?.english(),
+        )
+    }
 }

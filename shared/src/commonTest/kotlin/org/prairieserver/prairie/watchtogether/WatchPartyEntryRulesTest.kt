@@ -183,4 +183,26 @@ class WatchPartyEntryRulesTest {
         )
         assertEquals("fallback", watchPartyErrorText(ApiResult.Error(500, "internal", ""), UiText.Raw("fallback")).english())
     }
+
+    @Test
+    fun `watch party API errors map to their specific shared copy`() {
+        val fallback = UiText.Raw("fallback")
+        val cases = listOf(
+            ApiResult.Error(409, WatchPartyEndReason.Ended, "") to WatchPartyError.Ended,
+            ApiResult.Error(409, "obsolete_room_request", "") to WatchPartyError.ProfileChanged,
+            ApiResult.Error(400, "invalid_response", "") to WatchPartyError.UnexpectedAnswer,
+            ApiResult.Error(401, "unauthorized", "") to WatchPartyError.SignInAgain,
+            ApiResult.Error(403, "profile_verification_required", "") to WatchPartyError.ProfileLocked,
+            ApiResult.Error(403, "forbidden", "") to WatchPartyError.HostOnly,
+            ApiResult.Error(404, "missing", "") to WatchPartyError.NotFound,
+            ApiResult.Error(409, "conflict", "") to WatchPartyError.PartyChanged,
+            ApiResult.Error(422, "unplayable", "") to WatchPartyError.NotPlayable,
+            ApiResult.Error(429, "slow_down", "") to WatchPartyError.RateLimited,
+            ApiResult.Error(503, "offline", "") to WatchPartyError.ServerUnavailable,
+        )
+
+        cases.forEach { (result, expected) ->
+            assertEquals(expected.text, WatchPartyError.of(result, fallback).text, result)
+        }
+    }
 }
