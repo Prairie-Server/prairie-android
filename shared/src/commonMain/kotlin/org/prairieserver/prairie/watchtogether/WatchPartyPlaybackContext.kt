@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.watchtogether
 
+import org.prairieserver.prairie.model.playback.WatchPartyPreparation
 import org.prairieserver.prairie.model.watchtogether.RoomPhase
 import org.prairieserver.prairie.model.watchtogether.RoomPlaybackState
 import org.prairieserver.prairie.model.watchtogether.RoomSnapshot
@@ -18,6 +19,7 @@ data class WatchPartyPlaybackContext(
     val libraryId: Int?,
     val positionSeconds: Double,
     val paused: Boolean,
+    val preparation: WatchPartyPreparation? = null,
 )
 
 /**
@@ -30,6 +32,7 @@ fun RoomSnapshot.playbackContext(): WatchPartyPlaybackContext? {
     val file = selectedFileId?.takeIf { it > 0 } ?: return null
     return WatchPartyPlaybackContext(
         roomId = roomId,
+        preparation = upNext?.let { WatchPartyPreparation(roomId, it.transitionId) },
         selectionRevision = selectionRevision,
         contentId = content,
         fileId = file,

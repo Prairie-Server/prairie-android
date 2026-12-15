@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.common.player
 
+import org.prairieserver.prairie.model.playback.WatchPartyPreparation
 import org.prairieserver.prairie.common.diagnostics.DiagnosticsPlaybackLogger
 import android.os.SystemClock
 import android.util.Log
@@ -895,6 +896,7 @@ open class PlaybackSessionManager(
          * phone and TV video players do; Cast and audiobook starts keep false.
          */
         pausedTimeout: Boolean = false,
+        watchPartyPreparation: WatchPartyPreparation? = null,
     ): ApiResult<VideoSessionStartV3> = contentStartMutex.withLock {
         if (!tokenManager.acceptsMetadataOwner(expectedMetadataOwner, profileId))
             return@withLock ApiResult.Error(0, "identity_changed", "The metadata viewer changed before playback admission.")
@@ -988,6 +990,7 @@ open class PlaybackSessionManager(
                 capabilities = capabilities,
                 clientPlaybackContext = clientPlaybackContext,
                 allowAlternateVersions = allowAlternateVersions,
+                watchPartyPreparation = watchPartyPreparation,
             )
             if (!tokenManager.acceptsMetadataOwner(expectedMetadataOwner, profileId))
                 return@withLock ApiResult.Error(0, "identity_changed", "The metadata viewer changed before playback admission.")

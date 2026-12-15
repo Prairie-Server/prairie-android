@@ -68,7 +68,7 @@ class ServerListViewModelRemovalTest {
         return ServerListViewModel(
             serverRegistry = registry(),
             tokenManager = tokens,
-            authRepository = AuthRepository(AuthApi(http, ApiV2Gate.Unrestricted), tokens),
+            authRepository = AuthRepository(AuthApi(http, ApiV2Gate.Unrestricted), tokens, servers),
             lanDiscovery = org.prairieserver.prairie.discovery.LanDiscovery(org.prairieserver.prairie.network.api.HealthApi(http)),
             activeProfileReset = ActiveProfileReset(
                 profiles, idle(), ProfileLaunchPreferences(launchPreferences), idle(),

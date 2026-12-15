@@ -809,6 +809,7 @@ val androidModule = module {
     viewModel {
         val catalog = get<org.prairieserver.prairie.repository.CatalogRepository>()
         org.prairieserver.prairie.viewmodel.WatchPartyPickerViewModel(
+            catalog = catalog,
             repository = get(),
             availability = get(),
             search = { query ->
