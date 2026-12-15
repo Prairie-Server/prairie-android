@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.home
 
+import org.prairieserver.prairie.android.ui.metadata.MetadataTarget
 import org.prairieserver.prairie.android.ui.components.areAllAudiobooks
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayCircle
@@ -97,6 +98,7 @@ fun HomeSectionRow(
         cardActions = { item ->
             val dismissal = if (offersRemoval) HomeDismissal.of(item) else null
             MediaCardActions(
+                metadata = MetadataTarget(item.contentId, item.type, item.title, section.libraryId, card = true),
                 onSetWatched = onSetWatched?.let { cb -> { watched -> cb(item.contentId, watched) } },
                 onToggleFavorite = onToggleFavorite?.let { cb -> { fav -> cb(item.contentId, fav) } },
                 onToggleWatchlist = onToggleWatchlist?.let { cb -> { wl -> cb(item.contentId, wl) } },

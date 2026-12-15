@@ -2,6 +2,7 @@
 
 package org.prairieserver.prairie.android.di
 
+import org.prairieserver.prairie.android.ui.metadata.ManagementViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
@@ -512,6 +513,7 @@ val androidModule = module {
     }
     viewModel { HomeViewModel(get(), get(), get(), get(), getOrNull(), get(), get(), catalogLanguage = get(), startShown = false, homeLayoutChanges = get(), homeLayouts = get()) }
     viewModel { MainHeaderViewModel(get()) }
+    viewModel { ManagementViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel {
         LibrariesViewModel(
             get(), get(), get(),
