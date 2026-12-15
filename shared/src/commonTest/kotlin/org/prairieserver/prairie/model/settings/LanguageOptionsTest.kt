@@ -98,6 +98,8 @@ class LanguageOptionsTest {
             LanguageOptions.UNSET to UiText.Key(SharedString.MetadataLanguageUnset),
             LanguageOptions.options(SettingKeys.CATALOG_METADATA_LANGUAGE).first(),
         )
+        assertEquals(UiText.Key(SharedString.AppLanguageUnset), LanguageOptions.label(null, SettingKeys.UI_APP_LANGUAGE))
+        assertEquals(UiText.Key(SharedString.LanguageUnset), LanguageOptions.label(null, "unknown-setting"))
     }
 
     @Test

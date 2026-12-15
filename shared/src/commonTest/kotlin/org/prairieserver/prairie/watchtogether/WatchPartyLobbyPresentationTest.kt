@@ -171,4 +171,23 @@ class WatchPartyLobbyPresentationTest {
             watchPartyLobbyHint(waiting, emptyList())?.english(),
         )
     }
+
+    @Test
+    fun `unknown modes and missing members expose no lobby actions`() {
+        val unknownHost = room(MemberRole.Host, mode = RoomSelectionMode.Unknown)
+        assertFalse(watchPartyCanStart(unknownHost, features, emptyList()))
+        assertEquals(
+            WatchPartyPrimaryAction.None,
+            watchPartyPrimaryAction(unknownHost, features, emptyList()),
+        )
+        assertNull(watchPartySecondaryAction(unknownHost, WatchPartyPrimaryAction.None))
+
+        val guestWithoutSelf = room(MemberRole.Guest).copy(members = emptyList())
+        assertEquals(
+            WatchPartyPrimaryAction.None,
+            watchPartyPrimaryAction(guestWithoutSelf, features, emptyList()),
+        )
+        val unknownMember = room(MemberRole.Unknown)
+        assertNull(watchPartySecondaryAction(unknownMember, WatchPartyPrimaryAction.None))
+    }
 }

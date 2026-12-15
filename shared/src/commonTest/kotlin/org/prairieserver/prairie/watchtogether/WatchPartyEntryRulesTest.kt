@@ -1,6 +1,7 @@
 package org.prairieserver.prairie.watchtogether
 
 import org.prairieserver.prairie.common.i18n.UiText
+import org.prairieserver.prairie.common.i18n.SharedString
 import org.prairieserver.prairie.common.i18n.english
 import org.prairieserver.prairie.model.watchtogether.MemberRole
 import org.prairieserver.prairie.model.watchtogether.RoomMember
@@ -205,5 +206,15 @@ class WatchPartyEntryRulesTest {
         cases.forEach { (result, expected) ->
             assertEquals(expected.text, WatchPartyError.of(result, fallback).text, result.toString())
         }
+    }
+
+    @Test
+    fun `successful and unrecognized API results use their fallback copy`() {
+        val fallback = UiText.Raw("fallback")
+        assertEquals(fallback, WatchPartyError.of(ApiResult.Success(Unit), fallback).text)
+        assertEquals(
+            UiText.Key(SharedString.WatchPartyErrorUnreachable),
+            watchPartyErrorText(ApiResult.Error(500, "unknown", ""), SharedString.WatchPartyErrorUnreachable),
+        )
     }
 }

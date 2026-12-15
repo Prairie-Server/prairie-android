@@ -726,6 +726,34 @@ class RoomPlaybackBindingTest {
     }
 
     @Test
+    fun `a paused room without a command aligns to its snapshot anchor`() = runTest {
+        val room = FakeRoom().apply {
+            roomSnapshot.value = playing(state = RoomPlaybackState.Paused, paused = true, anchor = 140.0)
+        }
+        val player = FakePlayer().apply {
+            update { copy(isPlaying = false, playWhenReady = false, sourcePositionSeconds = 100.0) }
+        }
+        bind(room, player)
+
+        assertEquals(listOf(140.0), player.seeks)
+        assertEquals(false, player.playing.last())
+    }
+
+    @Test
+    fun `disposing a binding restores normal playback rate`() = runTest {
+        val room = FakeRoom()
+        val player = FakePlayer()
+        val binding = bind(room, player)
+        player.update { copy(sourcePositionSeconds = 99.0) }
+        command(room, "drift", TransportAction.Play, 100.0, RoomPlaybackState.Playing)
+        advanceTimeBy(50)
+        assertEquals(1.04, player.rates.last()!!, 0.0001)
+
+        binding.dispose()
+        assertNull(player.rates.last())
+    }
+
+    @Test
     fun `a play from rest seeks a reachable one second gap and plays at exactly 1x`() = runTest {
         val room = FakeRoom()
         val player = FakePlayer()
@@ -1284,6 +1312,7 @@ class RoomPlaybackBindingTest {
         }
         assertTrue(binding.offerLowerQuality.value)
         binding.onQualityChanged()
+        runCurrent()
         assertFalse(binding.offerLowerQuality.value)
     }
 
