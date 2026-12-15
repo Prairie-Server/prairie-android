@@ -65,8 +65,9 @@ class ServerListViewModelRemovalTest {
         val tokens = TokenManagerImpl()
         val profiles = ProfileRepository(ProfileApi(http, ApiV2Gate.Unrestricted), tokens)
         val launchPreferences = RuntimeEnvironment.getApplication().getSharedPreferences("launch", Context.MODE_PRIVATE)
+        val servers = registry()
         return ServerListViewModel(
-            serverRegistry = registry(),
+            serverRegistry = servers,
             tokenManager = tokens,
             authRepository = AuthRepository(AuthApi(http, ApiV2Gate.Unrestricted), tokens, servers),
             lanDiscovery = org.prairieserver.prairie.discovery.LanDiscovery(org.prairieserver.prairie.network.api.HealthApi(http)),
