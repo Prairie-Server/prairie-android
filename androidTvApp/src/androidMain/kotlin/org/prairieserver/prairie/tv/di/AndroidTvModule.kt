@@ -2,11 +2,12 @@
 
 package org.prairieserver.prairie.tv.di
 
+import org.prairieserver.prairie.tv.ui.util.visibleOnTv
+import org.prairieserver.prairie.network.getOrNull
 import org.prairieserver.prairie.network.ApiResult
 import org.prairieserver.prairie.repository.SettingsRepository
 import org.prairieserver.prairie.tv.BuildConfig
 import org.prairieserver.prairie.tv.data.preferences.LegacyTvPrefsMigration
-import org.prairieserver.prairie.tv.data.preferences.TvHomeSectionPreferences
 import org.prairieserver.prairie.tv.data.preferences.TvLibrarySelectionStore
 import org.prairieserver.prairie.common.network.AndroidDeviceMetadataProvider
 import org.prairieserver.prairie.common.pairing.TvDeviceName
@@ -311,9 +312,18 @@ val androidTvModule = module {
         org.prairieserver.prairie.common.settings.BrowsePrefsStore(androidContext(), get(), keyPrefix = "androidtv")
     }
 
-    // tvOS-parity Home row visibility/order, local to this TV and partitioned
-    // by active server + profile.
-    single { TvHomeSectionPreferences(androidContext(), get()) }
+    // Home Sections editor: the active profile's Home row order and
+    // visibility, read from and saved to the server.
+    single<org.prairieserver.prairie.repository.LegacyHomeLayoutStore> {
+        org.prairieserver.prairie.tv.ui.screens.settings.LegacyTvHomeLayout(androidContext())
+    }
+    viewModel {
+        val data = get<org.prairieserver.prairie.repository.PersonalDataRepository>()
+        org.prairieserver.prairie.viewmodel.HomeSectionsEditorViewModel(get(), get()) {
+            val libraries = data.knownUserLibraries().getOrNull().orEmpty()
+            org.prairieserver.prairie.tv.ui.screens.settings.tvHomeRowFilter(libraries)
+        }
+    }
 
     // One-shot legacy `tv_prefs` import (playback settings → server device
     // overrides; selected-library id → active profile's selection store).
@@ -574,7 +584,13 @@ val androidTvModule = module {
 
     // Content ViewModels
     // Starts hidden: the screens that show its rows report when they are on screen.
-    viewModel { HomeViewModel(get(), get(), get(), get(), getOrNull(), get(), get(), catalogLanguage = get(), startShown = false) }
+    viewModel {
+        HomeViewModel(
+            get(), get(), get(), get(), getOrNull(), get(), get(),
+            catalogLanguage = get(), startShown = false, homeLayoutChanges = get(), homeLayouts = get(),
+            hasVisibleCards = { rows -> rows.visibleOnTv().isNotEmpty() },
+        )
+    }
     viewModel { org.prairieserver.prairie.tv.ui.screens.home.TvUpcomingViewModel(get()) }
     viewModel { RecommendationsViewModel(get(), catalogLanguage = get()) }
     // The Requests page loads its view models when it composes.

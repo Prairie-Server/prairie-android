@@ -122,6 +122,8 @@ val repositoryModule = module {
         )
     }
     single { RecommendationRepository(get(), get()) }
+    single { org.prairieserver.prairie.repository.HomeLayoutChanges(get()) }
+    single { org.prairieserver.prairie.repository.ProfileHomeLayoutRepository(get(), get(), legacy = getOrNull()) }
     single {
         RequestsRepository(
             api = get(),
