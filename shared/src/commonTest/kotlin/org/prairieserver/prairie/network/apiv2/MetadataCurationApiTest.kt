@@ -158,4 +158,89 @@ class MetadataCurationApiTest {
             assertEquals("completed", session.translation(accepted)?.status)
         } finally { client.close() }
     }
+
+    @Test fun metadataValueTypesKeepFallbackAndArtworkState() {
+        val candidate = MatchCandidate(
+            title = "Original", year = 2020, ids = mapOf("tmdb" to "42"),
+            matched = "Provider title", fallback = true,
+        )
+        assertEquals("Provider title", candidate.displayTitle)
+        assertEquals("Original", candidate.copy(matched = " ").displayTitle)
+        assertEquals("Original", candidate.copy(fallback = false).displayTitle)
+
+        val image = CurationImage("poster", "url", "original", "tmdb", "en", 100, 150)
+        assertFalse(image.textless)
+        assertTrue(image.isCurrent(mapOf("poster_url" to "original")))
+        assertFalse(image.isCurrent(mapOf("poster_url" to "different")))
+        assertTrue(image.copy(language = " ").textless)
+        assertTrue(image.copy(language = "XX").textless)
+        assertTrue(image.copy(original = "upload://local").isCurrent(emptyMap()))
+
+        val hints = MatchHints("Example", 2020, mapOf("tmdb" to "42"))
+        val results = MatchResults(listOf(candidate), truncated = false)
+        val file = CurationFile("library", "/media/example.mkv", "/media")
+        assertEquals("Example", hints.title)
+        assertEquals(candidate, results.candidates.single())
+        assertEquals("/media/example.mkv", file.path)
+
+        val completed = RefreshJob("done", "succeeded", terminal = false)
+        val failed = RefreshJob("failed", "cancelled", terminal = false)
+        assertTrue(completed.success && completed.finished)
+        assertFalse(failed.success)
+        assertTrue(failed.finished)
+    }
+
+    @Test fun adminSessionPagesFilesAndAppliesOrUploadsArtwork() = runTest {
+        var uploaded = false
+        val client = HttpClient(MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/api/v2/admin/items/a/files" -> {
+                    val body = if (request.url.parameters["cursor"] == null) {
+                        """{"items":[{"library_id":"2","file_path":"/one.mkv"}],"page":{"has_more":true,"next_cursor":"next"}}"""
+                    } else {
+                        """{"items":[{"library_id":"2","file_path":"/two.mkv"}],"page":{"has_more":false}}"""
+                    }
+                    respond(body, HttpStatusCode.OK)
+                }
+                "/api/v2/admin/items/a/images/apply" -> {
+                    assertEquals(HttpMethod.Post, request.method)
+                    val body = PrairieJson.parseToJsonElement(request.body.toByteArray().decodeToString())
+                    assertEquals(
+                        Json.parseToJsonElement("""{"type":"poster","original_url":"https://img/poster","provider_id":"tmdb"}"""),
+                        body,
+                    )
+                    respond("""{"content_id":"a"}""", HttpStatusCode.OK)
+                }
+                "/api/v2/admin/items/a/images/upload" -> {
+                    assertEquals(HttpMethod.Post, request.method)
+                    uploaded = true
+                    respond("""{"content_id":"a"}""", HttpStatusCode.OK)
+                }
+                else -> error("Unexpected request: ${request.url.encodedPath}")
+            }
+        }) { install(ContentNegotiation) { json(PrairieJson) } }
+        try {
+            val session = api(client).Session(owner, admin = true, capabilities = null)
+            assertEquals(listOf("/one.mkv", "/two.mkv"), session.files("a").map { it.path })
+            val image = CurationImage("poster", "https://img/poster", "https://img/poster", "tmdb", "en", 100, 150)
+            session.select("a", image)
+            session.upload("a", "poster", byteArrayOf(1, 2, 3), "image/png")
+            assertTrue(uploaded)
+        } finally { client.close() }
+    }
+
+    @Test fun refreshJobClampsTheRetryAfterHeader() = runTest {
+        val client = HttpClient(MockEngine { request ->
+            assertEquals("/api/v2/admin/items/a/refresh-metadata", request.url.encodedPath)
+            respond(
+                """{"id":"job","state":"queued","terminal":false}""",
+                HttpStatusCode.Accepted,
+                headers = headersOf(HttpHeaders.RetryAfter, "120", HttpHeaders.ContentType, "application/json"),
+            )
+        }) { install(ContentNegotiation) { json(PrairieJson) } }
+        try {
+            val job = api(client).Session(owner, admin = true, capabilities = null).refresh("a", null, "refresh")
+            assertEquals(60_000L, job.retryAfterMillis)
+        } finally { client.close() }
+    }
 }
