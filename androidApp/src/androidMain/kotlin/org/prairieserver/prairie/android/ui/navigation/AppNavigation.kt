@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.navigation
 
+import android.widget.Toast
 import org.prairieserver.prairie.android.ui.metadata.*
 import org.prairieserver.prairie.common.R as CommonR
 import androidx.compose.ui.res.stringResource
@@ -44,6 +45,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import org.prairieserver.prairie.android.ui.components.LoadingIndicator
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -59,6 +61,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import org.prairieserver.prairie.common.ui.marquee.MarqueeBackdrop
@@ -293,6 +298,18 @@ fun AppNavigation(
     val nativeSignInCoordinator: org.prairieserver.prairie.android.auth.NativeSignInCoordinator = koinInject()
     val profileSwitchTeardown: org.prairieserver.prairie.android.auth.ProfileSwitchTeardown = koinInject()
     val siloCastController: PrairieCastController = koinInject()
+    val prairieCastContext = LocalContext.current
+    val prairieCastLifecycle = LocalLifecycleOwner.current.lifecycle
+    // App-wide so the notice shows with only the mini bar up, too. Only while
+    // Prairie is on screen: the TV also ends sessions nobody is watching (an idle
+    // profile hand-back), and the toast must not land over another app.
+    LaunchedEffect(siloCastController, prairieCastLifecycle) {
+        prairieCastLifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            siloCastController.endedByTv.collect { notice ->
+                Toast.makeText(prairieCastContext, notice.resolve(prairieCastContext.resources), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
     // Activity-scoped: the audiobook session outlives its player route, so a
     // minimized book keeps playing under the mini player.
     val audiobookSession: AudiobookSessionViewModel = koinViewModel()
@@ -1690,8 +1707,16 @@ fun AppNavigation(
                 onBackClick = { navController.popBackStack() },
             )
         }
-        composable(Route.PrairieCastRemote.route) {
-            PrairieCastRemoteScreen(onBack = { navController.popBackStack() })
+        composable(Route.PrairieCastRemote.route) { backStackEntry ->
+            PrairieCastRemoteScreen(
+                onBack = {
+                    // Only while the remote is on top: a TV goodbye during its
+                    // exit fade must not pop the screen underneath.
+                    if (navController.currentBackStackEntry?.id == backStackEntry.id) {
+                        navController.popBackStack()
+                    }
+                },
+            )
         }
         composable(
             route = Route.Search.ROUTE,
