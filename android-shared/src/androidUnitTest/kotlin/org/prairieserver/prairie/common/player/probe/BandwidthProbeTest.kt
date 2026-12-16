@@ -10,6 +10,7 @@ import org.prairieserver.prairie.domain.player.SpeedTestMeter
 import org.prairieserver.prairie.domain.player.SpeedTestMode
 import org.prairieserver.prairie.domain.player.SpeedTestResult
 import org.prairieserver.prairie.network.apiv2.BandwidthProbeResponseV2
+import org.prairieserver.prairie.network.apiv2.ParallelProbeDownload
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -123,6 +124,24 @@ class BandwidthProbeTest {
         val result = probe().measure(SpeedTestMode.QUICK, null) { read -> read(body(emptyList(), hangAfter = true)) }
         assertEquals(SpeedTestMeter.FIRST_BYTE_DEADLINE_MS, currentTime)
         assertIs<BandwidthProbeResult.NetworkError>(result)
+    }
+
+    @Test
+    fun aRefusedMemberCancelsTheWholeGroupAndPreservesRetryAfter() = runTest {
+        var opened = 0
+        var closed = 0
+        val parallel = ParallelProbeDownload { _, consume ->
+            opened++
+            try {
+                if (opened == 4) consume(BandwidthProbeResponseV2.RateLimited(17))
+                else consume(BandwidthProbeResponseV2.Body { awaitCancellation() })
+            } finally {
+                closed++
+            }
+        }
+        val result = probe().measureParallel(parallel)
+        assertEquals(BandwidthProbeResult.RateLimited(17), result)
+        assertEquals(4, closed)
     }
 
     @Test

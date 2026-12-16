@@ -3,6 +3,8 @@
 package org.prairieserver.prairie.common.di
 
 import org.prairieserver.prairie.common.player.parallelRangeFactory
+import org.prairieserver.prairie.network.apiv2.PlaybackV2Api
+import org.prairieserver.prairie.network.createPrairieClient
 import org.prairieserver.prairie.common.i18n.AppLanguageStore
 import org.prairieserver.prairie.common.network.ServerReachabilityMonitor
 import org.prairieserver.prairie.common.pip.PrairiePictureInPictureCoordinator
@@ -82,7 +84,18 @@ val playerInfraModule = module {
     single<org.prairieserver.prairie.repository.PlaybackJournalStore> {
         org.prairieserver.prairie.common.player.AndroidPlaybackJournalStore(androidContext())
     }
-    single { org.prairieserver.prairie.network.apiv2.PlaybackV2Api(get(), get()) }
+    single {
+        val parallelClient = createPrairieClient(
+            tokenManager = get(),
+            deviceMetadataProvider = getOrNull(),
+            diagnosticsObserver = getOrNull(),
+            cleartextOriginConsent = getOrNull(),
+            accessChangeSignals = get(),
+            retryOnConnectionFailure = false,
+            http1Only = true,
+        )
+        PlaybackV2Api(get(), get(), parallelClient)
+    }
     // The plan summaries in flight, which playback starts and connection reads wait for.
     single { org.prairieserver.prairie.common.player.PlanSummaryWrites() }
     // The buffering-quality connection state and learned-limit reset Settings shows.

@@ -1,6 +1,5 @@
 package org.prairieserver.prairie.tv.ui.screens.detail
 
-import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.localizedResources
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -57,10 +56,9 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import org.prairieserver.prairie.model.catalog.Season
-import org.prairieserver.prairie.model.catalog.isSpecialsForDisplay
+import org.prairieserver.prairie.common.ui.seasonLabel
 import org.prairieserver.prairie.tv.ui.theme.TvControlCorner
 import android.content.res.Resources
-import org.prairieserver.prairie.common.R as CommonR
 
 /**
  * Horizontal scroll of season chips. Mirrors `TVSeasonChipRow` on tvOS:
@@ -411,8 +409,5 @@ private fun TvSeasonChip(
     }
 }
 
-internal fun tvSeasonPickerLabel(resources: Resources, season: Season): String {
-    if (season.isSpecialsForDisplay()) return resources.getString(CommonR.string.detail_specials)
-    return season.title?.takeIf { it.isNotBlank() }
-        ?: resources.getString(CommonR.string.detail_season, LocaleFormat.integer(season.seasonNumber))
-}
+internal fun tvSeasonPickerLabel(resources: Resources, season: Season): String =
+    resources.seasonLabel(season)

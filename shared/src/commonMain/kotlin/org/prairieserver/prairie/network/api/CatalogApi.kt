@@ -1,6 +1,7 @@
 package org.prairieserver.prairie.network.api
 
 import io.ktor.client.*
+import org.prairieserver.prairie.model.request.SeasonRequestOffer
 import org.prairieserver.prairie.model.catalog.*
 import org.prairieserver.prairie.network.ApiResult
 import org.prairieserver.prairie.network.ArtworkWidths
@@ -83,6 +84,14 @@ class CatalogApi(client: HttpClient, private val v2: CatalogV2Api = CatalogV2Api
     suspend fun getItemVersions(id: String, libraryId: Int? = null): ApiResult<List<FileVersion>> = v2.itemVersions(id, libraryId)
 
     suspend fun getItemEpisodes(id: String, libraryId: Int? = null): ApiResult<EpisodesResponse> = v2.itemEpisodes(id, libraryId)
+
+    suspend fun unavailableEpisodesAvailable(): ApiResult<Boolean> = v2.unavailableEpisodesAvailable()
+
+    suspend fun getItemUnavailableEpisodes(id: String, libraryId: Int? = null, widths: ArtworkWidths? = null): ApiResult<EpisodesResponse> =
+        v2.itemUnavailableEpisodes(id, libraryId, widths)
+
+    suspend fun getItemRequestState(id: String, libraryId: Int? = null): ApiResult<SeasonRequestOffer> =
+        v2.itemRequestState(id, libraryId)
 
     suspend fun getSeasons(seriesId: String, libraryId: Int? = null): ApiResult<SeasonsResponse> = v2.seriesSeasons(seriesId, libraryId)
 
