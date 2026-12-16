@@ -71,6 +71,8 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+import org.prairieserver.prairie.android.ui.components.PrairieDialog
+import org.prairieserver.prairie.android.ui.components.PrairieDialogAction
 import org.prairieserver.prairie.android.ui.components.marquee.MarqueeHeadline
 import org.prairieserver.prairie.android.ui.components.marquee.MarqueeIconButton
 import org.prairieserver.prairie.android.ui.components.marquee.MarqueeTopBarSpacer
@@ -130,6 +132,10 @@ fun ChangeAccountScreen(
         }
     }
     BackHandler(enabled = onBack != null && !state.isWorking) { onBack?.invoke() }
+
+    if (state.failedSwitch != null) {
+        AccountSwitchFailureDialog(viewModel::retrySwitch, viewModel::dismissSwitchFailure)
+    }
 
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -432,4 +438,16 @@ private fun MoreBelowPill(onClick: () -> Unit, modifier: Modifier = Modifier) {
         Text(stringResource(CommonR.string.changeAccount_moreBelow), color = MarqueeColors.Ink, fontSize = 13.sp, fontWeight = FontWeight.Medium)
         Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = null, tint = MarqueeColors.Ink, modifier = Modifier.size(18.dp))
     }
+}
+
+@Composable
+internal fun AccountSwitchFailureDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
+    PrairieDialog(
+        title = stringResource(CommonR.string.accounts_error_change),
+        onDismissRequest = onDismiss,
+        actions = listOf(
+            PrairieDialogAction(stringResource(CommonR.string.common_retry), onRetry),
+            PrairieDialogAction(stringResource(CommonR.string.common_cancel), onDismiss),
+        ),
+    )
 }

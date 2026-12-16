@@ -2,6 +2,7 @@
 
 package org.prairieserver.prairie.common.di
 
+import org.prairieserver.prairie.common.player.parallelRangeFactory
 import org.prairieserver.prairie.common.i18n.AppLanguageStore
 import org.prairieserver.prairie.common.network.ServerReachabilityMonitor
 import org.prairieserver.prairie.common.pip.PrairiePictureInPictureCoordinator
@@ -145,6 +146,7 @@ val playerInfraModule = module {
             throughputMeter = get(),
             sidecarSubtitleHttpDataSourceFactory = get(PLAYER_SIDECAR_SUBTITLE_HTTP_DATA_SOURCE_FACTORY_QUALIFIER),
             appPackedPassthrough = get(),
+            rangeFactory = parallelRangeFactory(get(PLAYER_TRANSPORT_OKHTTP_QUALIFIER)),
         )
     }
     // Video starts send the bandwidth probe's estimate, and plan summaries the

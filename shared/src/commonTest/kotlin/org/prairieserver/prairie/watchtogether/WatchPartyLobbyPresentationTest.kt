@@ -9,6 +9,7 @@ import org.prairieserver.prairie.model.watchtogether.RoomSnapshot
 import org.prairieserver.prairie.model.watchtogether.Suggestion
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 
 class WatchPartyLobbyPresentationTest {
@@ -59,6 +60,18 @@ class WatchPartyLobbyPresentationTest {
         assertEquals(WatchPartyPrimaryAction.Ready(true), watchPartyPrimaryAction(room(MemberRole.Guest, guestReady = true), features, none))
         // Ready is advisory, so guests can mark it before the host picks, as on Apple.
         assertEquals(WatchPartyPrimaryAction.Ready(false), watchPartyPrimaryAction(room(MemberRole.Guest, staged = false), features, none))
+    }
+
+    @Test
+    fun `joining a countdown does not offer lobby controls during feature negotiation`() {
+        for (role in listOf(MemberRole.Host, MemberRole.Guest)) {
+            val pending = room(role).copy(preparationPending = true)
+            val primary = watchPartyPrimaryAction(pending, features, emptyList())
+            assertEquals(WatchPartyPrimaryAction.None, primary)
+            assertNull(watchPartySecondaryAction(pending, primary))
+            val actions = watchPartyEligibility(pending, features, busy = false, personalVotesKnown = true)
+            assertFalse(actions.canStart || actions.canStage || actions.canLobbyReady)
+        }
     }
 
     @Test
@@ -117,5 +130,64 @@ class WatchPartyLobbyPresentationTest {
         assertNull(watchPartyLobbyBanner(room(MemberRole.Host), selectionUnavailable = false, reconnecting = false))
         assertEquals("Waiting for\nAna", watchPartyLobbyHero(room(MemberRole.Guest, staged = false), emptyList()).title?.english())
         assertEquals("Ana chose this", watchPartyLobbyHero(room(MemberRole.Guest), emptyList()).supporting?.english())
+    }
+
+    @Test
+    fun `secondary actions and lobby hints cover voting and multiple waiting guests`() {
+        val votingGuest = room(MemberRole.Guest, mode = RoomSelectionMode.Vote, staged = false)
+        val votingHost = room(MemberRole.Host, mode = RoomSelectionMode.Vote, staged = false)
+        val winner = listOf(suggestion("a", 1))
+        assertEquals(
+            WatchPartySecondaryAction.Suggest,
+            watchPartySecondaryAction(votingHost, WatchPartyPrimaryAction.Start("A")),
+        )
+        assertEquals(
+            WatchPartySecondaryAction.Suggest,
+            watchPartySecondaryAction(votingGuest, WatchPartyPrimaryAction.WaitingForVotes),
+        )
+        assertEquals(
+            "Ana starts A when voting settles.",
+            watchPartyLobbyHint(votingGuest, winner)?.english(),
+        )
+        assertEquals(
+            "Ana starts the winner when voting settles.",
+            watchPartyLobbyHint(votingGuest, emptyList())?.english(),
+        )
+
+        val waiting = room(MemberRole.Host).copy(
+            members = listOf(
+                host.copy(isSelf = true),
+                guest.copy(displayName = "Ben"),
+                guest.copy(userId = "3", displayName = "Cal"),
+                guest.copy(userId = "4", displayName = "Dee"),
+            ),
+        )
+        assertEquals(
+            "Ben and Cal haven't marked ready. You can still start.",
+            watchPartyLobbyHint(waiting.copy(members = waiting.members.take(3)), emptyList())?.english(),
+        )
+        assertEquals(
+            "Ben and Cal and others haven't marked ready. You can still start.",
+            watchPartyLobbyHint(waiting, emptyList())?.english(),
+        )
+    }
+
+    @Test
+    fun `unknown modes and missing members expose no lobby actions`() {
+        val unknownHost = room(MemberRole.Host, mode = RoomSelectionMode.Unknown)
+        assertFalse(watchPartyCanStart(unknownHost, features, emptyList()))
+        assertEquals(
+            WatchPartyPrimaryAction.None,
+            watchPartyPrimaryAction(unknownHost, features, emptyList()),
+        )
+        assertNull(watchPartySecondaryAction(unknownHost, WatchPartyPrimaryAction.None))
+
+        val guestWithoutSelf = room(MemberRole.Guest).copy(members = emptyList())
+        assertEquals(
+            WatchPartyPrimaryAction.None,
+            watchPartyPrimaryAction(guestWithoutSelf, features, emptyList()),
+        )
+        val unknownMember = room(MemberRole.Unknown)
+        assertNull(watchPartySecondaryAction(unknownMember, WatchPartyPrimaryAction.None))
     }
 }

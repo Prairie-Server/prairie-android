@@ -2,6 +2,7 @@
 
 package org.prairieserver.prairie.android.di
 
+import org.prairieserver.prairie.android.ui.metadata.ManagementViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
@@ -510,8 +511,9 @@ val androidModule = module {
             trickplayManifests = get(),
         )
     }
-    viewModel { HomeViewModel(get(), get(), get(), get(), getOrNull(), get(), get(), catalogLanguage = get(), startShown = false) }
+    viewModel { HomeViewModel(get(), get(), get(), get(), getOrNull(), get(), get(), catalogLanguage = get(), startShown = false, homeLayoutChanges = get(), homeLayouts = get()) }
     viewModel { MainHeaderViewModel(get()) }
+    viewModel { ManagementViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel {
         LibrariesViewModel(
             get(), get(), get(),
@@ -529,12 +531,10 @@ val androidModule = module {
             serverRegistry = get(),
         )
     }
-    single {
-        org.prairieserver.prairie.android.ui.screens.home.HomeSectionPreferencesStore(
-            context = get(),
-            serverRegistry = get(),
-        )
+    single<org.prairieserver.prairie.repository.LegacyHomeLayoutStore> {
+        org.prairieserver.prairie.android.ui.screens.home.LegacyPhoneHomeLayout(androidContext())
     }
+    viewModel { org.prairieserver.prairie.viewmodel.HomeSectionsEditorViewModel(get(), get()) }
     viewModel { params ->
         BrowseViewModel(
             get(),
@@ -809,6 +809,7 @@ val androidModule = module {
     viewModel {
         val catalog = get<org.prairieserver.prairie.repository.CatalogRepository>()
         org.prairieserver.prairie.viewmodel.WatchPartyPickerViewModel(
+            catalog = catalog,
             repository = get(),
             availability = get(),
             search = { query ->

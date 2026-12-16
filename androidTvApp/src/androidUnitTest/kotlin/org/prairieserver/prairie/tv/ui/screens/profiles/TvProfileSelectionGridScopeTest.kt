@@ -13,6 +13,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.prairieserver.prairie.model.profile.Profile
+import org.prairieserver.prairie.model.server.ServerContract
 import org.prairieserver.prairie.network.ApiResult
 import org.prairieserver.prairie.network.AuthScopeSnapshot
 import org.prairieserver.prairie.network.DefaultIdentityTransitionBarrier
@@ -32,6 +33,34 @@ class TvProfileSelectionGridScopeTest {
     @AfterTest
     fun tearDown() {
         Dispatchers.resetMain()
+    }
+
+    @Test
+    fun accountChangeDuringListingReloadsTheOpenAccount() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        val barrier = DefaultIdentityTransitionBarrier()
+        val tokens = TvScopeTokenManager(barrier)
+        val registry = MutableContractRegistry(ServerContract.V2)
+        registry.activeAccountId.value = "old"
+        val current = Profile(id = "new-profile", name = "New profile")
+        val repository = TvQueueProfileRepository(
+            tokens, barrier,
+            ArrayDeque(
+                listOf(
+                    ApiResult.Success(listOf(Profile(id = "old-profile", name = "Old profile"))),
+                    ApiResult.Success(listOf(current)),
+                ),
+            ),
+        ) { call ->
+            if (call == 1) {
+                barrier.changing(IdentityTransitionKind.SERVER_SWITCH) {
+                    registry.activeAccountId.value = "new"
+                }
+            }
+        }
+        val picker = TvProfileSelectionViewModel(repository, serverRegistry = registry)
+        advanceUntilIdle()
+        assertEquals(listOf(current), picker.uiState.value.profiles)
     }
 
     @Test

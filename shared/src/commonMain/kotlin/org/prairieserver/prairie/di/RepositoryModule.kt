@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.di
 
+import org.prairieserver.prairie.watchtogether.WatchPartyAvailabilityRepository
 import org.prairieserver.prairie.domain.MediaActionsCoordinator
 import org.prairieserver.prairie.model.feature.LiveTvFeatureStore
 import org.prairieserver.prairie.model.feature.RequestsFeatureStore
@@ -121,6 +122,8 @@ val repositoryModule = module {
         )
     }
     single { RecommendationRepository(get(), get()) }
+    single { org.prairieserver.prairie.repository.HomeLayoutChanges(get()) }
+    single { org.prairieserver.prairie.repository.ProfileHomeLayoutRepository(get(), get(), legacy = getOrNull()) }
     single {
         RequestsRepository(
             api = get(),
@@ -188,6 +191,7 @@ val repositoryModule = module {
         val tokenManager: TokenManager = get()
         WatchTogetherRepository(
             api = get(),
+            supportsPartyUpgrades = { get<WatchPartyAvailabilityRepository>().features?.partyUpgrades == true },
             authScopeProvider = { tokenManager.snapshotCurrentScope() },
             realtimeFactory = {
                 org.prairieserver.prairie.network.DefaultWatchTogetherRealtimeClient(

@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.detail
 
+import org.prairieserver.prairie.common.i18n.localizedResources
+import org.prairieserver.prairie.android.ui.metadata.*
 import android.content.res.Resources
 import androidx.compose.ui.res.stringResource
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenuItem
@@ -210,7 +212,7 @@ private fun EpisodeRailCard(
             .width(cardWidth)
             .combinedClickable(
                 onClick = onSelect,
-                onLongClick = onWatchedChange?.let { { menuExpanded = true } },
+                onLongClick = if (LocalManagement.current != null || onWatchedChange != null) ({ menuExpanded = true }) else null,
             ),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -373,7 +375,11 @@ private fun EpisodeRailCard(
             expanded = menuExpanded,
             onDismissRequest = { menuExpanded = false },
         ) {
-            PrairieDropdownMenuItem(
+            val part = LocalPart.current?.takeIf { isCurrent }
+            val code = episodeCode(localizedResources(), episode.seasonNumber, part?.episodeNumber ?: episode.episodeNumber)
+            val title = listOfNotNull(code, part?.title ?: episode.title).joinToString(" · ")
+            ManageRow(MetadataTarget(part?.contentId ?: episode.contentId, "episode", title, series = LocalSeries.current)) { menuExpanded = false }
+            if (onWatchedChange != null) PrairieDropdownMenuItem(
                 text = {
                     Text(
                         stringResource(

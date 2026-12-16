@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.navigation
 
+import android.widget.Toast
+import org.prairieserver.prairie.android.ui.metadata.*
 import org.prairieserver.prairie.common.R as CommonR
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +45,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import org.prairieserver.prairie.android.ui.components.LoadingIndicator
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +61,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import org.prairieserver.prairie.common.ui.marquee.MarqueeBackdrop
@@ -292,6 +298,18 @@ fun AppNavigation(
     val nativeSignInCoordinator: org.prairieserver.prairie.android.auth.NativeSignInCoordinator = koinInject()
     val profileSwitchTeardown: org.prairieserver.prairie.android.auth.ProfileSwitchTeardown = koinInject()
     val siloCastController: PrairieCastController = koinInject()
+    val prairieCastContext = LocalContext.current
+    val prairieCastLifecycle = LocalLifecycleOwner.current.lifecycle
+    // App-wide so the notice shows with only the mini bar up, too. Only while
+    // Prairie is on screen: the TV also ends sessions nobody is watching (an idle
+    // profile hand-back), and the toast must not land over another app.
+    LaunchedEffect(siloCastController, prairieCastLifecycle) {
+        prairieCastLifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            siloCastController.endedByTv.collect { notice ->
+                Toast.makeText(prairieCastContext, notice.resolve(prairieCastContext.resources), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
     // Activity-scoped: the audiobook session outlives its player route, so a
     // minimized book keeps playing under the mini player.
     val audiobookSession: AudiobookSessionViewModel = koinViewModel()
@@ -785,6 +803,7 @@ fun AppNavigation(
     LaunchedEffect(currentEntry?.destination?.route) {
         DiagnosticsLifecycleLogger.route(currentEntry?.destination?.route)
     }
+    val metadata: ManagementViewModel = koinViewModel()
     val overlaySessionKey by produceState<String?>(
         initialValue = null,
         currentEntry?.destination?.route,
@@ -805,6 +824,7 @@ fun AppNavigation(
     // deck used by the horizontally paged detail sheet.
     val heroSourceHandoff = remember { HeroSourceHandoff() }
     CompositionLocalProvider(
+        LocalManagement provides metadata.management,
         LocalSharedTransitionScope provides this,
         LocalHeroSourceHandoff provides heroSourceHandoff,
         LocalProfileSwitch provides switchProfile,
@@ -1687,8 +1707,16 @@ fun AppNavigation(
                 onBackClick = { navController.popBackStack() },
             )
         }
-        composable(Route.PrairieCastRemote.route) {
-            PrairieCastRemoteScreen(onBack = { navController.popBackStack() })
+        composable(Route.PrairieCastRemote.route) { backStackEntry ->
+            PrairieCastRemoteScreen(
+                onBack = {
+                    // Only while the remote is on top: a TV goodbye during its
+                    // exit fade must not pop the screen underneath.
+                    if (navController.currentBackStackEntry?.id == backStackEntry.id) {
+                        navController.popBackStack()
+                    }
+                },
+            )
         }
         composable(
             route = Route.Search.ROUTE,
@@ -1999,7 +2027,8 @@ fun AppNavigation(
             // The reverse: a series opened for one of its episodes that cannot
             // load shows that episode, which then stays put.
             var fallbackEpisodeId by rememberSaveable(initialContentId) { mutableStateOf<String?>(null) }
-            val resolvedContentId = fallbackEpisodeId ?: resolvedSeriesId ?: initialContentId
+            var rematchedId by rememberSaveable(initialContentId) { mutableStateOf<String?>(null) }
+            val resolvedContentId = rematchedId ?: fallbackEpisodeId ?: resolvedSeriesId ?: initialContentId
             SideEffect {
                 // A redirected episode now displays Series. External links
                 // must compare against this identity, not the original args.
@@ -2022,7 +2051,21 @@ fun AppNavigation(
                     },
                 )
             }
-            CompositionLocalProvider(LocalHeroSourceHandoff provides heroSourceHandoff) {
+            OnMetadataChange { change ->
+                val replacement = change.replacement(resolvedContentId, libraryId?.toString())
+                if (replacement != null) {
+                    resolvedSeason = null
+                    resolvedEpisodeId = null
+                    rematchedId = replacement
+                } else if (resolvedContentId == change.target.id || resolvedContentId == change.target.series) {
+                    detailViewModel.refreshAfterMetadataChange()
+                }
+            }
+            CompositionLocalProvider(
+                LocalHeroSourceHandoff provides heroSourceHandoff,
+                LocalLibrary provides libraryId?.toString(),
+                LocalSeries provides resolvedContentId,
+            ) {
             key(resolvedContentId) {
             ItemDetailScreen(
                 openingArtworkUrl = openingArtworkUrl,
@@ -2562,6 +2605,8 @@ fun AppNavigation(
             enabled = currentRoute != null && currentRoute !in companionHiddenRoutes,
         )
         org.prairieserver.prairie.android.ui.screens.profiles.HouseholdReverifyHost()
+
+        if (!profileSwitching && currentRoute !in companionHiddenRoutes) ManagementHost(metadata.management)
 
         // While a profile switch pushes pending settings (bounded at a few
         // seconds), show that it is under way and take input, so nothing else
