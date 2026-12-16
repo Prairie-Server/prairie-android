@@ -235,7 +235,10 @@ class MetadataCurationApiTest {
             respond(
                 """{"id":"job","state":"queued","terminal":false}""",
                 HttpStatusCode.Accepted,
-                headers = headersOf(HttpHeaders.RetryAfter, "120", HttpHeaders.ContentType, "application/json"),
+                headers = Headers.build {
+                    append(HttpHeaders.RetryAfter, "120")
+                    append(HttpHeaders.ContentType, "application/json")
+                },
             )
         }) { install(ContentNegotiation) { json(PrairieJson) } }
         try {
