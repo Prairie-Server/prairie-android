@@ -17,12 +17,14 @@ import org.prairieserver.prairie.network.localroute.localRoute
  * ([org.prairieserver.prairie.network.localroute.LocalRouteInterceptor]), and
  * sends the app's [PrairieUserAgent] in place of Ktor's `ktor-client`.
  */
-actual fun createPlatformHttpClient(retryOnConnectionFailure: Boolean): HttpClient {
+actual fun createPlatformHttpClient(retryOnConnectionFailure: Boolean, http1Only: Boolean): HttpClient {
     return HttpClient(OkHttp) {
         engine {
             config {
                 dispatcher(PrairieOkHttp.newDispatcher())
-                connectionPool(PrairieOkHttp.connectionPool)
+                // Four HTTP/2 streams could otherwise measure a single TCP connection.
+                if (http1Only) protocols(listOf(okhttp3.Protocol.HTTP_1_1))
+                else connectionPool(PrairieOkHttp.connectionPool)
                 retryOnConnectionFailure(retryOnConnectionFailure)
                 localRoute()
             }
