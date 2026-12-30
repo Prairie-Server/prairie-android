@@ -10,6 +10,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Shapes
 import androidx.tv.material3.darkColorScheme
+import org.prairieserver.prairie.common.episodegaps.LocalGapAccent
 import org.prairieserver.prairie.common.ui.components.LocalDefaultArtworkMarkMaxSize
 
 private val PrairieTvDarkColorScheme = darkColorScheme(
@@ -84,6 +85,7 @@ fun PrairieTvTheme(
         CompositionLocalProvider(
             LocalDensity provides tvDensity,
             LocalDefaultArtworkMarkMaxSize provides TvDefaultArtworkMarkMaxSize,
+            LocalGapAccent provides MaterialTheme.colorScheme.primary,
         ) {
             content()
         }

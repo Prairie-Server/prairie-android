@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.prairieserver.prairie.model.feature.RequestsFeatureStore
-import org.prairieserver.prairie.model.request.CreateMediaRequest
+import org.prairieserver.prairie.model.request.toCreateMediaRequest
 import org.prairieserver.prairie.model.request.MediaRequest
 import org.prairieserver.prairie.model.request.RequestActionHold
 import org.prairieserver.prairie.model.request.RequestActionMessage
@@ -515,17 +515,5 @@ class RequestDetailViewModel(
     private fun RequestDetailUiState.releasingSubmissionHold(): RequestDetailUiState = copy(
         isSubmissionUnconfirmed = false,
         actionErrorMessage = actionErrorMessage.takeUnless { it == RequestActionMessage.UnconfirmedSubmit },
-    )
-
-    private fun RequestMediaDetail.toCreateMediaRequest(): CreateMediaRequest = CreateMediaRequest(
-        mediaType = mediaType,
-        tmdbId = tmdbId,
-        tvdbId = tvdbId,
-        imdbId = imdbId,
-        title = title,
-        year = year,
-        overview = overview,
-        posterPath = posterPath,
-        backdropPath = backdropPath,
     )
 }

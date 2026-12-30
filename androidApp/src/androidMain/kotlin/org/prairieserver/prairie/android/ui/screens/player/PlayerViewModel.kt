@@ -585,7 +585,7 @@ class PlayerViewModel(
      */
     data class ShuffleUiState(
         /** Null until the shuffle has been read. */
-        val scopeLabel: String? = null,
+        val scopeLabel: org.prairieserver.prairie.playback.ShuffleScopeLabel? = null,
         val pickingAnother: Boolean = false,
         /** A transient failure to continue or pick another. */
         @StringRes val message: Int? = null,

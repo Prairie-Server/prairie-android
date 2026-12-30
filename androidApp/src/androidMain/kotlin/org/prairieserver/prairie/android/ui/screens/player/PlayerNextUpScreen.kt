@@ -55,6 +55,8 @@ import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.displayUppercase
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
+import org.prairieserver.prairie.common.i18n.localizedResources
+import org.prairieserver.prairie.common.ui.seasonLabel
 import org.prairieserver.prairie.common.player.videoViewportBounds
 import org.prairieserver.prairie.common.ui.components.DeferImagePresentationWhileScrolling
 import org.prairieserver.prairie.common.cards.LocalEpisodeSpoilerPrefs
@@ -116,7 +118,7 @@ fun PlayerNextUpScreen(
                             modifier = Modifier.size(14.dp),
                         )
                         Text(
-                            text = stringResourceWithNames(CommonR.string.upNext_shuffling, scope),
+                            text = stringResourceWithNames(CommonR.string.upNext_shuffling, scope.text(localizedResources()::seasonLabel)),
                             color = Color.White.copy(alpha = 0.75f),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,

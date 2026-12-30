@@ -48,6 +48,7 @@ class CatalogSourceTest {
         "android-shared/src/androidMain/kotlin/org/prairieserver/prairie/common/diagnostics",
         "android-shared/src/androidMain/kotlin/org/prairieserver/prairie/common/downloads",
         "android-shared/src/androidMain/kotlin/org/prairieserver/prairie/common/ebook",
+        "android-shared/src/androidMain/kotlin/org/prairieserver/prairie/common/episodegaps",
         "android-shared/src/androidMain/kotlin/org/prairieserver/prairie/common/lan",
         "android-shared/src/androidMain/kotlin/org/prairieserver/prairie/common/overlays",
         "android-shared/src/androidMain/kotlin/org/prairieserver/prairie/common/pairing",
