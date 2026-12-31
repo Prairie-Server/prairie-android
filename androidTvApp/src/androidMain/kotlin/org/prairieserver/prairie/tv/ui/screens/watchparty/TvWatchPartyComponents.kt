@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -17,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -67,6 +70,7 @@ internal fun TvWatchPartyConfirmDialog(
     title: String,
     message: String?,
     confirmLabel: String,
+    confirmIcon: ImageVector,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     cancelLabel: String = stringResource(CommonR.string.common_cancel),
@@ -93,9 +97,10 @@ internal fun TvWatchPartyConfirmDialog(
                 title = title,
                 message = message,
                 actions = listOf(
-                    TvDialogAction(label = cancelLabel, onClick = onDismiss),
+                    TvDialogAction(label = cancelLabel, icon = Icons.Filled.Close, onClick = onDismiss),
                     TvDialogAction(
                         label = confirmLabel,
+                        icon = confirmIcon,
                         onClick = onConfirm,
                         style = if (destructive) TvDialogActionStyle.Destructive else TvDialogActionStyle.Primary,
                     ),

@@ -266,6 +266,7 @@ fun MovieDetailContent(
                             if (partyAction != null) {
                                 PrairieDropdownMenuItem(
                                     text = { Text(partyAction.label) },
+                                    leadingIcon = { Icon(partyAction.icon, contentDescription = null) },
                                     leadingIcon = {
                                         Icon(Icons.Outlined.Groups, contentDescription = null)
                                     },

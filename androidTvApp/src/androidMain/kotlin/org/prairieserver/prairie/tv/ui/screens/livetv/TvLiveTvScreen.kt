@@ -48,6 +48,7 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import org.koin.compose.viewmodel.koinViewModel
+import org.prairieserver.prairie.common.livetv.recordingStatusLabel
 import org.prairieserver.prairie.model.livetv.LiveTvChannel
 import org.prairieserver.prairie.model.livetv.LiveTvRecording
 import org.prairieserver.prairie.tv.ui.focus.TvContentInitialFocusMaxAttempts
@@ -264,7 +265,7 @@ private fun TvRecordingRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = recording.status.replaceFirstChar { it.uppercase() } +
+                text = recordingStatusLabel(recording.status) +
                     if (onCancel != null) " · Select to cancel" else "",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

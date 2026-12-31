@@ -1,5 +1,11 @@
 package org.prairieserver.prairie.android.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Icon
 import org.prairieserver.prairie.common.R as CommonR
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -884,12 +890,19 @@ private fun MobileServerOfflinePill(
         tonalElevation = 6.dp,
         shadowElevation = 6.dp,
     ) {
-        Text(
-            text = stringResource(CommonR.string.shell_offline_tapToRetry),
+        Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-        )
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+            Text(
+                text = stringResource(CommonR.string.shell_offline_tapToRetry),
+                modifier = Modifier.weight(1f, fill = false),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }

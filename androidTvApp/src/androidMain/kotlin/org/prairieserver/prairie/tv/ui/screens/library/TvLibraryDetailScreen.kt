@@ -1,5 +1,9 @@
 package org.prairieserver.prairie.tv.ui.screens.library
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
 import org.prairieserver.prairie.viewmodel.DetailSeeds
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.text
@@ -354,7 +358,11 @@ private fun RecommendedTab(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(message.text(), modifier = Modifier.weight(1f))
-                        Button(onClick = onRetry) { Text(stringResource(CommonR.string.common_retry)) }
+                        Button(onClick = onRetry) {
+                            Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(CommonR.string.common_retry))
+                        }
                     }
                 }
             }
@@ -431,6 +439,7 @@ private fun LibraryTab(
             message = state.browseError.text(),
             onRetry = onRetry,
             secondaryActionLabel = stringResource(CommonR.string.library_clearFilters).takeIf { canClearFilters },
+            secondaryActionIcon = Icons.Filled.Close,
             onSecondaryAction = { onFacetSelectionApplied(TvCatalogFacetSelection()) }.takeIf { canClearFilters },
             modifier = Modifier.padding(
                 start = Spacing.safeArea,

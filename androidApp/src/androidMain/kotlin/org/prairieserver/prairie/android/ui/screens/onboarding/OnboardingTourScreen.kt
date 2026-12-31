@@ -23,11 +23,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -116,7 +120,7 @@ fun OnboardingTourScreen(
                         .padding(horizontal = TourGutter),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    AuroraGhostButton(label = stringResource(CommonR.string.firstRun_tour_skip), onClick = viewModel::onSkip)
+                    AuroraGhostButton(icon = Icons.Default.SkipNext, label = stringResource(CommonR.string.firstRun_tour_skip), onClick = viewModel::onSkip)
                 }
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = Color(0xFFF3EFE9))
@@ -179,7 +183,7 @@ fun OnboardingTourScreen(
                         )
                     }
                 }
-                AuroraGhostButton(label = stringResource(CommonR.string.firstRun_tour_skip), onClick = viewModel::onSkip)
+                AuroraGhostButton(icon = Icons.Default.SkipNext, label = stringResource(CommonR.string.firstRun_tour_skip), onClick = viewModel::onSkip)
             }
 
             Spacer(Modifier.height(24.dp))
@@ -225,7 +229,7 @@ fun OnboardingTourScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 if (state.currentIndex > 0) {
-                    AuroraGhostButton(label = stringResource(CommonR.string.common_back), onClick = viewModel::onBack)
+                    AuroraGhostButton(icon = Icons.AutoMirrored.Filled.ArrowBack, label = stringResource(CommonR.string.common_back), onClick = viewModel::onBack)
                 }
                 AuroraPrimaryButton(
                     label = stringResource(
@@ -235,6 +239,7 @@ fun OnboardingTourScreen(
                             else -> CommonR.string.firstRun_tour_next
                         },
                     ),
+                    icon = if (isTerminal) Icons.Default.Check else Icons.AutoMirrored.Filled.ArrowForward,
                     onClick = if (isTerminal) viewModel::onFinish else viewModel::onAdvance,
                     modifier = Modifier.weight(1f),
                 )

@@ -1,6 +1,14 @@
 package org.prairieserver.prairie.android.ui.screens.auth
 
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SwitchAccount
 import androidx.compose.material.icons.rounded.Dns
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.ui.marquee.ServerBranding
 import org.prairieserver.prairie.android.ui.components.PrairieMenuItem
@@ -219,7 +227,7 @@ fun DevicePairingScreen(
                             onClick = { viewModel.selectServer(server.id) },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text(stringResource(CommonR.string.signInTv_tryServer, server.displayName))
+                            ButtonLabel(Icons.Default.Dns, stringResource(CommonR.string.signInTv_tryServer, server.displayName))
                         }
                     }
                 }
@@ -299,7 +307,7 @@ private fun CodeEntry(
         if (state.isLoading) {
             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
         } else {
-            Text(stringResource(CommonR.string.signInTv_continue))
+            ButtonLabel(Icons.AutoMirrored.Filled.ArrowForward, stringResource(CommonR.string.signInTv_continue))
         }
     }
 }
@@ -456,11 +464,11 @@ private fun ApprovalCard(
                     textAlign = TextAlign.Center,
                 )
                 TextButton(onClick = onRetryAccount) {
-                    Text(stringResource(CommonR.string.common_tryAgain))
+                    ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_tryAgain))
                 }
             }
             TextButton(onClick = { confirmsSwitchAccount = true }, enabled = !state.isSubmitting) {
-                Text(stringResource(CommonR.string.signInTv_switchAccount))
+                ButtonLabel(Icons.Default.SwitchAccount, stringResource(CommonR.string.signInTv_switchAccount))
             }
             if (confirmsSwitchAccount) {
                 // Another saved account on this server, or a new one; the
@@ -478,6 +486,7 @@ private fun ApprovalCard(
                             val name = account.username?.takeIf { it.isNotBlank() } ?: unnamedAccount
                             add(
                                 PrairieDialogAction(
+                                    icon = Icons.Default.SwitchAccount,
                                     label = if (account.needsSignIn) "$name · $signInAgain" else name,
                                     onClick = {
                                         confirmsSwitchAccount = false
@@ -488,6 +497,7 @@ private fun ApprovalCard(
                         }
                         add(
                             PrairieDialogAction(
+                                icon = Icons.Default.PersonAdd,
                                 label = stringResource(CommonR.string.signInTv_addAccount, switchServerName),
                                 onClick = {
                                     confirmsSwitchAccount = false
@@ -495,7 +505,7 @@ private fun ApprovalCard(
                                 },
                             ),
                         )
-                        add(PrairieDialogAction(stringResource(CommonR.string.common_cancel), { confirmsSwitchAccount = false }))
+                        add(PrairieDialogAction(stringResource(CommonR.string.common_cancel), { confirmsSwitchAccount = false }, Icons.Default.Close))
                     },
                 )
             }
@@ -529,11 +539,11 @@ private fun ApprovalCard(
                 if (state.isSubmitting) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text(stringResource(CommonR.string.signInTv_approve))
+                    ButtonLabel(Icons.Default.Check, stringResource(CommonR.string.signInTv_approve))
                 }
             }
             TextButton(onClick = onDeny, enabled = state.canDecide, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(CommonR.string.signInTv_notNow), color = AuthColors.OnSurfaceVariant)
+                ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.signInTv_notNow), color = AuthColors.OnSurfaceVariant)
             }
         }
     }
@@ -576,7 +586,7 @@ private fun DecisionResult(state: DevicePairingUiState, onDone: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
         colors = ButtonDefaults.buttonColors(containerColor = AuthColors.Primary),
     ) {
-        Text(stringResource(CommonR.string.common_done))
+        ButtonLabel(Icons.Default.Check, stringResource(CommonR.string.common_done))
     }
 }
 

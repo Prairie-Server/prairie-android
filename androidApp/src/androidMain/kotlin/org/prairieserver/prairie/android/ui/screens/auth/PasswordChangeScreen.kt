@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Text
@@ -138,6 +141,7 @@ fun PasswordChangeScreen(
                     )
                     state.error?.let { MarqueeErrorText(it.text.text(), Modifier.padding(top = 10.dp, start = 4.dp).then(announced)) }
                     MarqueeButton(
+                        icon = Icons.Default.Save,
                         text = stringResource(if (state.isBusy) CommonR.string.signIn_passwordChange_saving else CommonR.string.signIn_passwordChange_save),
                         onClick = save,
                         isLoading = state.isBusy,
@@ -163,7 +167,7 @@ private fun Outcome(
 ) {
     MarqueeHeadline(title = title, lead = lead)
     Column(Modifier.fillMaxWidth().padding(top = 24.dp)) {
-        MarqueeButton(text = action, onClick = onAction, isLoading = busy, enabled = !busy)
+        MarqueeButton(icon = Icons.Default.Refresh, text = action, onClick = onAction, isLoading = busy, enabled = !busy)
         SignOutButton(enabled = !busy, onSignOut = onSignOut)
     }
 }
@@ -171,6 +175,7 @@ private fun Outcome(
 @Composable
 private fun SignOutButton(enabled: Boolean, onSignOut: () -> Unit) {
     MarqueeButton(
+        icon = Icons.AutoMirrored.Filled.Logout,
         text = stringResource(CommonR.string.common_signOut),
         onClick = onSignOut,
         kind = MarqueeButtonKind.Plain,

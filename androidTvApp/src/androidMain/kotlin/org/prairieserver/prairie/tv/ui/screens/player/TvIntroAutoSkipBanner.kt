@@ -11,14 +11,19 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -40,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Icon
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.ui.components.rememberNoticeCountdownFill
 import org.prairieserver.prairie.domain.player.IntroAutoSkipController
@@ -129,6 +136,7 @@ fun TvIntroAutoSkipBanner(
             1 -> {
                 TvIntroPromptPill(
                     label = skipLabel,
+                    icon = Icons.Filled.SkipNext,
                     progress = fill.floatValue,
                     onSelect = onSelect,
                     onSeek = onSeek,
@@ -140,6 +148,7 @@ fun TvIntroAutoSkipBanner(
             3 -> {
                 TvIntroPromptPill(
                     label = skipLabel,
+                    icon = Icons.Filled.SkipNext,
                     progress = 0f,
                     onSelect = onSelect,
                     onSeek = onSeek,
@@ -149,6 +158,7 @@ fun TvIntroAutoSkipBanner(
             else -> {
                 TvIntroPromptPill(
                     label = stringResource(CommonR.string.introSkip_pill_undo),
+                    icon = Icons.AutoMirrored.Filled.Undo,
                     caption = stringResource(CommonR.string.introSkip_pill_undoCaption),
                     progress = fill.floatValue,
                     onSelect = onSelect,
@@ -174,6 +184,7 @@ fun TvIntroAutoSkipBanner(
 @Composable
 private fun TvIntroPromptPill(
     label: String,
+    icon: ImageVector,
     progress: Float,
     onSelect: () -> Unit,
     onSeek: (direction: Int, hold: Boolean) -> Unit,
@@ -255,13 +266,20 @@ private fun TvIntroPromptPill(
                         ),
                 )
             }
-            Text(
-                text = label,
-                color = if (isFocused) Color.White else Color.White.copy(alpha = 0.55f),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Medium,
+            val ink = if (isFocused) Color.White else Color.White.copy(alpha = 0.55f)
+            Row(
                 modifier = Modifier.padding(horizontal = 32.dp, vertical = 18.dp),
-            )
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(imageVector = icon, contentDescription = null, tint = ink, modifier = Modifier.size(22.dp))
+                Text(
+                    text = label,
+                    color = ink,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
         }
     }
 }

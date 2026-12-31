@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.notifications
 
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.compose.runtime.LaunchedEffect
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.components.PrairieTopBar
 import org.prairieserver.prairie.android.ui.components.EmptyStateView
 import org.prairieserver.prairie.android.ui.components.LoadingIndicator
@@ -145,7 +147,7 @@ fun InboxScreen(
             when {
                 isRefreshing && cards.isEmpty() -> LoadingIndicator()
                 error != null && cards.isEmpty() -> TextButton(onClick = { scope.launch { doRefresh() } }) {
-                    Text(stringResource(CommonR.string.notifications_inbox_errorRetry, error?.text?.text().orEmpty()))
+                    ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.notifications_inbox_errorRetry, error?.text?.text().orEmpty()))
                 }
                 cards.isEmpty() -> EmptyStateView(
                     title = stringResource(CommonR.string.notifications_inbox_emptyTitle),
@@ -159,7 +161,7 @@ fun InboxScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     if (error != null) item(key = "inbox-error") {
-                        TextButton(onClick = { scope.launch { doRefresh() } }) { Text(stringResource(CommonR.string.notifications_inbox_errorRetry, error?.text?.text().orEmpty())) }
+                        TextButton(onClick = { scope.launch { doRefresh() } }) { ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.notifications_inbox_errorRetry, error?.text?.text().orEmpty())) }
                     }
                     items(cards, key = { it.id }) { card ->
                         InboxCard(

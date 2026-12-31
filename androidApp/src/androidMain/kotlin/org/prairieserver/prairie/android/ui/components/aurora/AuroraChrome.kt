@@ -97,7 +97,7 @@ fun AuroraPrimaryButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
+    icon: ImageVector,
     isLoading: Boolean = false,
     enabled: Boolean = true,
 ) {
@@ -125,7 +125,7 @@ fun AuroraPrimaryButton(
                     strokeWidth = 2.dp,
                     modifier = Modifier.size(20.dp),
                 )
-            } else if (icon != null) {
+            } else {
                 Icon(imageVector = icon, contentDescription = null, tint = AuroraCreamInk, modifier = Modifier.size(22.dp))
             }
             Text(text = label, color = AuroraCreamInk, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
@@ -139,6 +139,7 @@ fun AuroraGhostButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    icon: ImageVector,
     fillMaxWidth: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -154,6 +155,7 @@ fun AuroraGhostButton(
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            Icon(imageVector = icon, contentDescription = null, tint = AuroraInkSecondary, modifier = Modifier.size(18.dp))
             Text(text = label, color = AuroraInkSecondary, fontWeight = FontWeight.Medium, fontSize = 15.sp)
             if (trailing != null) trailing()
         }

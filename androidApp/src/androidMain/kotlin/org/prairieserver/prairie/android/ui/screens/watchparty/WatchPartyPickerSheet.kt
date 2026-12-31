@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.watchparty
 
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.VisibilityOff
 import org.prairieserver.prairie.android.ui.components.MediaCardActions
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
@@ -593,6 +595,7 @@ private fun PickerShelvesPage(
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(CommonR.string.watchParty_next_hidden), color = PrairieOnSurface, modifier = Modifier.weight(1f))
                 WatchPartyButton(
+                    icon = Icons.AutoMirrored.Filled.Undo,
                     text = stringResource(CommonR.string.watchParty_next_undo),
                     kind = WatchPartyButtonKind.Secondary,
                     enabled = state.canHide,
@@ -886,6 +889,7 @@ private fun PickerChoicePage(
                     )
                 }
                 if (onHide != null) WatchPartyButton(
+                    icon = Icons.Default.VisibilityOff,
                     text = stringResource(CommonR.string.watchParty_next_hide),
                     kind = WatchPartyButtonKind.Secondary,
                     onClick = onHide,

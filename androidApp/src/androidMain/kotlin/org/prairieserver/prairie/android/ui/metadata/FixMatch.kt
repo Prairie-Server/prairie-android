@@ -2,6 +2,9 @@ package org.prairieserver.prairie.android.ui.metadata
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -9,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R.string as S
 import org.prairieserver.prairie.common.i18n.*
 import org.prairieserver.prairie.network.apiv2.*
@@ -182,7 +186,7 @@ internal fun ColumnScope.FixMatch(panel: Panel) {
         return
     }
     if (form.detail == null) {
-        TextButton(onClick = { retry++ }) { Text(stringResource(S.common_retry)) }
+        TextButton(onClick = { retry++ }) { ButtonLabel(Icons.Default.Refresh, stringResource(S.common_retry)) }
         return
     }
     val detail = form.detail!!
@@ -236,13 +240,13 @@ internal fun ColumnScope.FixMatch(panel: Panel) {
                         }
                     }
                 }
-                TextButton(onClick = { form.custom.add("" to "") }) { Text(stringResource(S.curation_addProviderIdButton)) }
+                TextButton(onClick = { form.custom.add("" to "") }) { ButtonLabel(Icons.Default.Add, stringResource(S.curation_addProviderIdButton)) }
             }
         }
         item {
             Button(onClick = ::search, enabled = !form.searching && form.request().keys.any { it !in setOf("year", "limit", "library_id") },
                 modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(if (form.searching) S.curation_searchingMatches else S.curation_searchButton))
+                ButtonLabel(Icons.Default.Search, stringResource(if (form.searching) S.curation_searchingMatches else S.curation_searchButton))
             }
         }
         form.results?.let { result ->

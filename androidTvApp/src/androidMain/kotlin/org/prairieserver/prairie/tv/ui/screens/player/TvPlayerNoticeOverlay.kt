@@ -29,6 +29,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Icon
@@ -219,9 +222,11 @@ private fun TvBufferingQualityPill(
                 title = stringResource(CommonR.string.bufferingQuality_prompt_title),
                 caption = null,
                 primaryLabel = stringResource(CommonR.string.bufferingQuality_prompt_lower),
+                primaryIcon = Icons.Filled.Tune,
                 primaryAction = TvBufferingPillAction.Lower,
                 onPrimary = onLower,
                 secondaryLabel = stringResource(CommonR.string.bufferingQuality_prompt_keep),
+                secondaryIcon = Icons.Filled.Check,
                 secondaryAction = TvBufferingPillAction.Keep,
                 onSecondary = onKeep,
                 progress = fill.floatValue,
@@ -232,9 +237,11 @@ private fun TvBufferingQualityPill(
                 title = null,
                 caption = stringResource(CommonR.string.bufferingQuality_lowered),
                 primaryLabel = stringResource(CommonR.string.bufferingQuality_restore),
+                primaryIcon = Icons.Filled.RestartAlt,
                 primaryAction = TvBufferingPillAction.Restore,
                 onPrimary = onRestore,
                 secondaryLabel = null,
+                secondaryIcon = null,
                 secondaryAction = null,
                 onSecondary = {},
                 progress = fill.floatValue,
@@ -257,9 +264,11 @@ private fun TvBufferingPillCard(
     title: String?,
     caption: String?,
     primaryLabel: String,
+    primaryIcon: ImageVector,
     primaryAction: TvBufferingPillAction,
     onPrimary: () -> Unit,
     secondaryLabel: String?,
+    secondaryIcon: ImageVector?,
     secondaryAction: TvBufferingPillAction?,
     onSecondary: () -> Unit,
     progress: Float,
@@ -344,14 +353,16 @@ private fun TvBufferingPillCard(
             ) {
                 TvBufferingPillButton(
                     label = primaryLabel,
+                    icon = primaryIcon,
                     emphasized = true,
                     focusRequester = primaryFocus,
                     onFocused = { reportFocus(primaryAction, it) },
                     onClick = onPrimary,
                 )
-                if (secondaryLabel != null && secondaryAction != null) {
+                if (secondaryLabel != null && secondaryIcon != null && secondaryAction != null) {
                     TvBufferingPillButton(
                         label = secondaryLabel,
+                        icon = secondaryIcon,
                         emphasized = false,
                         focusRequester = null,
                         onFocused = { reportFocus(secondaryAction, it) },
@@ -370,6 +381,7 @@ private fun TvBufferingPillCard(
 @Composable
 private fun TvBufferingPillButton(
     label: String,
+    icon: ImageVector,
     emphasized: Boolean,
     focusRequester: FocusRequester?,
     onFocused: (Boolean) -> Unit,
@@ -402,12 +414,18 @@ private fun TvBufferingPillButton(
             .border(BorderStroke(2.dp, borderColor), shape)
             .clickable(interactionSource = interactionSource, indication = null) { onClick() },
     ) {
-        Text(
-            text = label,
-            color = textColor,
-            fontSize = 18.sp,
-            fontWeight = if (emphasized) FontWeight.SemiBold else FontWeight.Medium,
+        Row(
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
-        )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(imageVector = icon, contentDescription = null, tint = textColor, modifier = Modifier.size(20.dp))
+            Text(
+                text = label,
+                color = textColor,
+                fontSize = 18.sp,
+                fontWeight = if (emphasized) FontWeight.SemiBold else FontWeight.Medium,
+            )
+        }
     }
 }

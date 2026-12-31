@@ -20,8 +20,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.outlined.Dns
@@ -326,7 +328,7 @@ fun TvProfileSelectionScreen(
                                 onClick = viewModel::toggleManageMode,
                                 kind = TvMarqueeButtonKind.Glass,
                                 compact = true,
-                                icon = if (state.isManageMode) null else Icons.Outlined.ManageAccounts,
+                                icon = if (state.isManageMode) Icons.Filled.Check else Icons.Outlined.ManageAccounts,
                             )
                         }
                         // Where "Change server" was: other accounts and servers.
@@ -416,9 +418,10 @@ fun TvProfileSelectionScreen(
             message = stringResource(CommonR.string.profiles_rememberOffer_body),
             onDismissRequest = { viewModel.answerRememberOffer(remember = false) },
             actions = listOf(
-                TvDialogAction(label = stringResource(CommonR.string.launch_offer_ask), onClick = { viewModel.answerRememberOffer(remember = false) }),
+                TvDialogAction(label = stringResource(CommonR.string.launch_offer_ask), icon = Icons.AutoMirrored.Filled.HelpOutline, onClick = { viewModel.answerRememberOffer(remember = false) }),
                 TvDialogAction(
                     label = stringResource(CommonR.string.launch_offer_remember),
+                    icon = Icons.Filled.Check,
                     onClick = { viewModel.answerRememberOffer(remember = true) },
                     style = TvDialogActionStyle.Primary,
                 ),

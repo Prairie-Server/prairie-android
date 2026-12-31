@@ -1,5 +1,11 @@
 package org.prairieserver.prairie.tv.ui.components
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.tv.material3.Icon
 import org.prairieserver.prairie.viewmodel.DetailSeeds
 import androidx.compose.ui.res.stringResource
 import org.prairieserver.prairie.common.R as CommonR
@@ -413,6 +419,8 @@ private fun TvLoadMoreRetryFooter(onRetry: () -> Unit) {
                 onClick = onRetry,
                 contentPadding = PaddingValues(horizontal = 32.dp, vertical = 12.dp),
             ) {
+                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
                 Text(stringResource(CommonR.string.common_retry), style = MaterialTheme.typography.labelLarge)
             }
         }

@@ -1,5 +1,12 @@
 package org.prairieserver.prairie.android.ui.screens.auth
 
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.SwitchAccount
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.components.PrairieDialogAction
 import org.prairieserver.prairie.android.ui.components.PrairieDialog
 import org.prairieserver.prairie.android.ui.components.PrairieDialogActionStyle
@@ -174,12 +181,14 @@ fun LoginScreen(
                 PrairieDialogAction(
                     stringResource(CommonR.string.loginReplace_confirm),
                     viewModel::onReplaceExpired,
+                    Icons.Default.SwapHoriz,
                     PrairieDialogActionStyle.Destructive,
                     enabled = !state.isLoading,
                 ),
                 PrairieDialogAction(
                     stringResource(CommonR.string.loginReplace_keep),
                     viewModel::onKeepExpired,
+                    Icons.Default.Check,
                     enabled = !state.isLoading,
                 ),
             ),
@@ -294,6 +303,7 @@ fun LoginScreen(
             }
             if (state.offersAccountChoice) {
                 MarqueeButton(
+                    icon = Icons.Default.SwitchAccount,
                     text = differentAccountLabel(state.providers).text(),
                     onClick = viewModel::onUseDifferentAccount,
                     kind = MarqueeButtonKind.Plain,
@@ -315,7 +325,7 @@ fun LoginScreen(
                 ) {
                     MarqueeErrorText(stringResource(CommonR.string.signIn_error_optionsUnavailable), Modifier.weight(1f).then(announced))
                     TextButton(onClick = viewModel::loadOptions, enabled = !state.signInBusy) {
-                        Text(stringResource(CommonR.string.common_retry), color = MarqueeColors.Ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_retry), color = MarqueeColors.Ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -394,6 +404,7 @@ fun LoginScreen(
 
             if (state.signupEnabled) {
                 MarqueeButton(
+                    icon = Icons.Default.PersonAdd,
                     text = stringResource(CommonR.string.signIn_createAccount),
                     onClick = onNavigateToSignup,
                     kind = MarqueeButtonKind.Plain,
@@ -481,7 +492,7 @@ private fun AccountProviderChooser(
         title = stringResource(CommonR.string.signIn_differentAccount),
         onDismissRequest = onDismiss,
         actions = providers.map { provider ->
-            PrairieDialogAction(label = signInWithLabel(provider).text(), onClick = { onChoose(provider) })
-        } + PrairieDialogAction(label = stringResource(CommonR.string.common_cancel), onClick = onDismiss),
+            PrairieDialogAction(icon = Icons.AutoMirrored.Filled.Login, label = signInWithLabel(provider).text(), onClick = { onChoose(provider) })
+        } + PrairieDialogAction(icon = Icons.Default.Close, label = stringResource(CommonR.string.common_cancel), onClick = onDismiss),
     )
 }

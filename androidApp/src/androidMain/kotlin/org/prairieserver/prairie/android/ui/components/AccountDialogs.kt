@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.android.ui.components
 
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -100,12 +103,13 @@ fun SignOutConfirmDialog(
         icon = Icons.AutoMirrored.Rounded.Logout,
         iconTint = PrairieDestructive,
         actions = buildList {
-            add(PrairieDialogAction(stringResource(CommonR.string.common_signOut), onConfirm, PrairieDialogActionStyle.DestructiveQuiet))
+            add(PrairieDialogAction(stringResource(CommonR.string.common_signOut), onConfirm, Icons.AutoMirrored.Filled.Logout, PrairieDialogActionStyle.DestructiveQuiet))
             if (onConfirmAndRemoveServer != null && server != null && !serverHasOtherAccount) {
                 add(
                     PrairieDialogAction(
                         stringResource(CommonR.string.account_signOut_removeServer),
                         onConfirmAndRemoveServer,
+                        Icons.Default.Delete,
                         PrairieDialogActionStyle.DestructiveQuiet,
                     ),
                 )
@@ -114,6 +118,7 @@ fun SignOutConfirmDialog(
                 PrairieDialogAction(
                     stringResource(CommonR.string.common_cancel),
                     onDismiss,
+                    Icons.Default.Close,
                     PrairieDialogActionStyle.Primary,
                     focusedByDefault = true,
                 ),

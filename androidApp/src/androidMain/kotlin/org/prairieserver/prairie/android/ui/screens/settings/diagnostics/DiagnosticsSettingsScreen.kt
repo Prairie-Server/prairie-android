@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.settings.diagnostics
 
+import androidx.compose.material.icons.filled.Send
 import org.prairieserver.prairie.android.ui.components.PrairieConfirmDialog
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -286,6 +287,7 @@ internal fun DiagnosticsSettingsContent(
 
     if (confirmAlways && !state.isChild && state.allowsAutomaticUpload) {
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Send,
             title = stringResource(CommonR.string.diagnostics_alwaysSend_title),
             body = stringResource(CommonR.string.diagnostics_alwaysSend_settingsBody),
             confirmLabel = stringResource(CommonR.string.diagnostics_alwaysSend_action),

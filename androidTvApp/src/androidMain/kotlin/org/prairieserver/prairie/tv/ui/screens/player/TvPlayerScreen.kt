@@ -2,6 +2,7 @@
 
 package org.prairieserver.prairie.tv.ui.screens.player
 
+import androidx.compose.material.icons.filled.PlayArrow
 import org.prairieserver.prairie.common.player.watchparty.WatchPartyOverlay
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.displayUppercase
@@ -2577,6 +2578,7 @@ fun TvPlayerScreen(
                     else viewModel.retry()
                 },
                 secondaryActionLabel = stringResource(CommonR.string.player_tryAnyway).takeIf { state.serverUnreachable },
+                secondaryActionIcon = Icons.Filled.PlayArrow,
                 onSecondaryAction = { viewModel.playIgnoringServerReachability() }
                     .takeIf { state.serverUnreachable },
             )

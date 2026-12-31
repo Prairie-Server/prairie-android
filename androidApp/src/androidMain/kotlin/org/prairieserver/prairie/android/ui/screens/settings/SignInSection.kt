@@ -1,5 +1,11 @@
 package org.prairieserver.prairie.android.ui.screens.settings
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.LinkOff
+import androidx.compose.ui.graphics.vector.ImageVector
 import org.prairieserver.prairie.android.ui.components.PrairieDialogActionStyle
 import org.prairieserver.prairie.android.ui.components.PrairieDialogAction
 import org.prairieserver.prairie.android.ui.components.PrairieDialog
@@ -117,6 +123,7 @@ fun SignInSection(
 
     state.passwordPrompt?.let { provider ->
         ConfirmPasswordDialog(
+            confirmIcon = Icons.AutoMirrored.Filled.ArrowForward,
             providerName = provider.displayName,
             body = SignInSettingsViewModel.connectPrompt(provider.displayName).resolve(),
             confirmLabel = stringResource(CommonR.string.settings_signIn_continue),
@@ -128,6 +135,7 @@ fun SignInSection(
     }
     state.networkPrompt?.let { provider ->
         ConfirmPasswordDialog(
+            confirmIcon = Icons.Default.Link,
             providerName = provider.displayName,
             body = SignInSettingsViewModel.connectNetworkPrompt(
                 provider.displayName,
@@ -152,6 +160,7 @@ fun SignInSection(
     }
     state.confirmDisconnect?.let { identity ->
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.LinkOff,
             title = settingsText(
                 CommonR.string.settings_signIn_disconnectConfirm_title,
                 SignInSettingsViewModel.providerLabel(identity),
@@ -187,6 +196,7 @@ private fun ConfirmPasswordDialog(
     providerName: String,
     body: String,
     confirmLabel: String,
+    confirmIcon: ImageVector,
     error: String?,
     busy: Boolean,
     onConfirm: (String) -> Unit,
@@ -199,12 +209,13 @@ private fun ConfirmPasswordDialog(
         onDismissRequest = onDismiss,
         actions = listOf(
             PrairieDialogAction(
+                icon = confirmIcon,
                 label = if (busy) stringResource(CommonR.string.settings_signIn_checking) else confirmLabel,
                 onClick = { onConfirm(password) },
                 style = PrairieDialogActionStyle.Primary,
                 enabled = !busy && password.isNotEmpty(),
             ),
-            PrairieDialogAction(stringResource(CommonR.string.common_cancel), onDismiss),
+            PrairieDialogAction(stringResource(CommonR.string.common_cancel), onDismiss, Icons.Default.Close),
         ),
     ) {
         OutlinedTextField(
@@ -240,12 +251,13 @@ private fun ConnectDirectoryDialog(
         onDismissRequest = onDismiss,
         actions = listOf(
             PrairieDialogAction(
+                icon = Icons.Default.Link,
                 label = stringResource(if (busy) CommonR.string.settings_signIn_checking else CommonR.string.common_connect),
                 onClick = { onConfirm(password, username, directoryPassword) },
                 style = PrairieDialogActionStyle.Primary,
                 enabled = complete,
             ),
-            PrairieDialogAction(stringResource(CommonR.string.common_cancel), onDismiss),
+            PrairieDialogAction(stringResource(CommonR.string.common_cancel), onDismiss, Icons.Default.Close),
         ),
     ) {
         OutlinedTextField(

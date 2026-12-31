@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -32,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlin.math.round
 import androidx.compose.ui.res.stringResource
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 
@@ -134,7 +137,8 @@ fun AudiobookSpeedSheet(
                 onClick = { onSetDefault(pending) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(
+                ButtonLabel(
+                    Icons.Default.Save,
                     stringResource(
                         CommonR.string.audiobook_speed_setDefault,
                         stringResource(CommonR.string.audiobook_speed_value, formatSpeedLabel(pending)),

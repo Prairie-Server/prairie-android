@@ -17,8 +17,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lan
@@ -394,6 +397,7 @@ fun TvLoginScreen(
                     network?.let { NetworkSignInButton(it, below = changeServerFocus, modifier = Modifier.padding(top = 20.dp)) }
                     TvMarqueeButton(
                         text = stringResource(CommonR.string.common_changeServer),
+                        icon = Icons.Outlined.Dns,
                         onClick = changeServer,
                         kind = TvMarqueeButtonKind.Plain,
                         focusRequester = changeServerFocus,
@@ -602,6 +606,7 @@ private fun CodeActions(
         }
         TvMarqueeButton(
             text = stringResource(CommonR.string.common_changeServer),
+            icon = Icons.Outlined.Dns,
             onClick = onChangeServer,
             kind = TvMarqueeButtonKind.Plain,
             focusRequester = changeServerFocus,
@@ -642,8 +647,8 @@ private fun NetworkSignInButton(action: NetworkSignInAction, below: FocusRequest
                 .height(if (via != null) 52.dp else TvMarqueeMetrics.ButtonHeight)
                 .then(action.focusTracking)
                 .focusProperties { down = below },
+            icon = { _ -> TvProviderMark(action.provider) },
         ) { ink ->
-            if (!action.busy) TvProviderMark(action.provider)
             Column {
                 Text(title, color = ink, maxLines = 1)
                 if (via != null) Text(via, color = ink.copy(alpha = 0.7f), fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1)
@@ -933,14 +938,15 @@ private fun PasswordScreen(
                             modifier = Modifier.semantics {
                                 contentDescription = toggleDescription
                             },
-                        ) { ink ->
-                            Icon(
-                                if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                contentDescription = null,
-                                tint = ink,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        }
+                            icon = { ink ->
+                                Icon(
+                                    if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                    contentDescription = null,
+                                    tint = ink,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            },
+                        )
                     }
                 }
                 state.error?.let { error ->
@@ -963,14 +969,17 @@ private fun PasswordScreen(
                         modifier = Modifier.width(380.dp).padding(top = 8.dp),
                     )
                 }
-                Row(
+                // Wraps: four labelled buttons with icons can outgrow the copy column.
+                FlowRow(
                     Modifier
                         .fillMaxWidth()
                         .padding(top = 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(11.dp),
+                    verticalArrangement = Arrangement.spacedBy(11.dp),
                 ) {
                     TvMarqueeButton(
                         text = stringResource(if (state.isLoading) CommonR.string.tvSignIn_form_submitting else CommonR.string.tvSignIn_form_submit),
+                        icon = Icons.AutoMirrored.Filled.Login,
                         onClick = onLoginClick,
                         isLoading = state.isLoading,
                         focusRequester = signInFocus,
@@ -980,6 +989,7 @@ private fun PasswordScreen(
                     if (signupEnabled) {
                         TvMarqueeButton(
                             text = stringResource(CommonR.string.tvSignIn_form_createAccount),
+                            icon = Icons.Filled.PersonAdd,
                             onClick = onCreateAccount,
                             kind = TvMarqueeButtonKind.Plain,
                             focusRequester = createAccountFocus,
@@ -990,6 +1000,7 @@ private fun PasswordScreen(
                         // Back to the device code (a fresh one if the old one lapsed).
                         TvMarqueeButton(
                             text = stringResource(CommonR.string.tvSignIn_form_usePhone),
+                            icon = Icons.Outlined.PhoneAndroid,
                             onClick = onBackToPhone,
                             kind = TvMarqueeButtonKind.Plain,
                             focusRequester = backToPhoneFocus,
@@ -998,6 +1009,7 @@ private fun PasswordScreen(
                     }
                     TvMarqueeButton(
                         text = stringResource(CommonR.string.common_changeServer),
+                        icon = Icons.Outlined.Dns,
                         onClick = onChangeServer,
                         kind = TvMarqueeButtonKind.Plain,
                         focusRequester = changeServerFocus,

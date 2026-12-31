@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.FiberManualRecord
 import androidx.compose.material.icons.outlined.LiveTv
@@ -45,9 +46,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import org.koin.compose.viewmodel.koinViewModel
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.components.EmptyStateView
 import org.prairieserver.prairie.android.ui.components.LoadingIndicator
 import org.prairieserver.prairie.android.ui.components.PrairieTopBar
+import org.prairieserver.prairie.common.livetv.recordingStatusLabel
 import org.prairieserver.prairie.model.livetv.LiveTvChannel
 import org.prairieserver.prairie.model.livetv.LiveTvProgram
 import org.prairieserver.prairie.model.livetv.LiveTvRecording
@@ -303,7 +306,7 @@ private fun LiveTvRecordingRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = recording.status.replaceFirstChar { it.uppercase() },
+                text = recordingStatusLabel(recording.status),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -318,7 +321,7 @@ private fun LiveTvRecordingRow(
             }
         }
         if (onCancel != null) {
-            TextButton(onClick = onCancel) { Text("Cancel") }
+            TextButton(onClick = onCancel) { ButtonLabel(Icons.Default.Close, "Cancel") }
         }
         if (onPlay != null) {
             TextButton(onClick = onPlay) {

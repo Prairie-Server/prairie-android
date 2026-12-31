@@ -1,5 +1,11 @@
 package org.prairieserver.prairie.tv.ui.screens.watchparty
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Stop
 import org.prairieserver.prairie.common.i18n.text
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -418,6 +424,7 @@ fun TvWatchPartyLobbyScreen(
             title = stringResource(CommonR.string.watchParty_end_confirmTitle),
             message = stringResource(CommonR.string.watchParty_end_bodyTv),
             confirmLabel = stringResource(CommonR.string.watchParty_end_button),
+            confirmIcon = Icons.Filled.Stop,
             destructive = true,
             onConfirm = {
                 confirmEnd = false
@@ -432,6 +439,7 @@ fun TvWatchPartyLobbyScreen(
             title = stringResource(CommonR.string.watchParty_leave_title),
             message = stringResource(CommonR.string.watchParty_leave_hostNote),
             confirmLabel = stringResource(CommonR.string.watchParty_options_leave),
+            confirmIcon = Icons.AutoMirrored.Filled.Logout,
             destructive = true,
             onConfirm = {
                 confirmLeave = false
@@ -530,6 +538,7 @@ private fun ConnectingRoom(focus: TvPartyFocus, onBack: () -> Unit) {
             Text(text = stringResource(CommonR.string.watchParty_connection_connectingToParty), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = PrairieOnSurface)
             TvPartyButton(
                 label = stringResource(CommonR.string.common_back),
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
                 kind = TvPartyButtonKind.Secondary,
                 onClick = onBack,
                 modifier = Modifier.partyFocus(focus, PARTY_KEY_BACK),
@@ -552,12 +561,13 @@ private fun SuggestionRetryRow(title: String, onRetry: () -> Unit, onDismiss: ()
         )
         TvPartyButton(
             label = stringResource(CommonR.string.common_tryAgain),
+            icon = Icons.Filled.Refresh,
             kind = TvPartyButtonKind.Secondary,
             onClick = onRetry,
             height = 32.dp,
             fontSize = 14.sp,
         )
-        TvPartyButton(label = stringResource(CommonR.string.watchParty_action_dismiss), kind = TvPartyButtonKind.Secondary, onClick = onDismiss, height = 32.dp, fontSize = 14.sp)
+        TvPartyButton(label = stringResource(CommonR.string.watchParty_action_dismiss), icon = Icons.Filled.Close, kind = TvPartyButtonKind.Secondary, onClick = onDismiss, height = 32.dp, fontSize = 14.sp)
     }
 }
 

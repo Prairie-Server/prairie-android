@@ -33,6 +33,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.CircularProgressIndicator
@@ -446,8 +448,8 @@ internal fun AccountSwitchFailureDialog(onRetry: () -> Unit, onDismiss: () -> Un
         title = stringResource(CommonR.string.accounts_error_change),
         onDismissRequest = onDismiss,
         actions = listOf(
-            PrairieDialogAction(stringResource(CommonR.string.common_retry), onRetry),
-            PrairieDialogAction(stringResource(CommonR.string.common_cancel), onDismiss),
+            PrairieDialogAction(stringResource(CommonR.string.common_retry), onRetry, Icons.Default.Refresh),
+            PrairieDialogAction(stringResource(CommonR.string.common_cancel), onDismiss, Icons.Default.Close),
         ),
     )
 }

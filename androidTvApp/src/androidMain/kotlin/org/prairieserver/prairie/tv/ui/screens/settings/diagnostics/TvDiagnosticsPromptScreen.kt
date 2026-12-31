@@ -8,6 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,6 +26,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -97,10 +103,12 @@ fun TvDiagnosticsPromptScreen(
                         Text(stringResource(CommonR.string.diagnostics_alwaysSend_tvBody))
                         TvDiagnosticsAction(
                             stringResource(CommonR.string.diagnostics_alwaysSend_action),
+                            icon = Icons.AutoMirrored.Filled.Send,
                             onClick = onAlwaysSend,
                         )
                         TvDiagnosticsAction(
                             stringResource(CommonR.string.common_cancel),
+                            icon = Icons.Filled.Close,
                             onClick = { confirmAlways = false },
                             modifier = Modifier.focusRequester(safeFocus),
                         )
@@ -117,16 +125,18 @@ fun TvDiagnosticsPromptScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        TvDiagnosticsAction(stringResource(CommonR.string.diagnostics_prompt_review), onClick = onReview)
-                        TvDiagnosticsAction(stringResource(CommonR.string.diagnostics_consent_confirm), onClick = onSend)
+                        TvDiagnosticsAction(stringResource(CommonR.string.diagnostics_prompt_review), icon = Icons.Filled.Visibility, onClick = onReview)
+                        TvDiagnosticsAction(stringResource(CommonR.string.diagnostics_consent_confirm), icon = Icons.AutoMirrored.Filled.Send, onClick = onSend)
                         if (allowAlwaysSend && canManageConsent) {
                             TvDiagnosticsAction(
                                 stringResource(CommonR.string.diagnostics_alwaysSend_action),
+                                icon = Icons.AutoMirrored.Filled.Send,
                                 onClick = { confirmAlways = true },
                             )
                         }
                         TvDiagnosticsAction(
                             stringResource(CommonR.string.diagnostics_prompt_dontSend),
+                            icon = Icons.Filled.Block,
                             onClick = onDontSend,
                             modifier = Modifier.focusRequester(safeFocus),
                         )
@@ -142,6 +152,7 @@ internal fun TvDiagnosticsConfirmation(
     title: String,
     message: String,
     confirmLabel: String,
+    confirmIcon: ImageVector,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -175,9 +186,10 @@ internal fun TvDiagnosticsConfirmation(
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(message)
-                TvDiagnosticsAction(confirmLabel, onClick = onConfirm)
+                TvDiagnosticsAction(confirmLabel, icon = confirmIcon, onClick = onConfirm)
                 TvDiagnosticsAction(
                     stringResource(CommonR.string.common_cancel),
+                    icon = Icons.Filled.Close,
                     onClick = onDismiss,
                     modifier = Modifier.focusRequester(cancelFocus),
                 )

@@ -1,5 +1,10 @@
 package org.prairieserver.prairie.android.ui.screens.auth
 
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Refresh
 import org.prairieserver.prairie.android.ui.components.PrairieConfirmDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,6 +76,7 @@ fun InviteClaimScreen(
 
     state.pendingCleartextOrigin?.let { origin ->
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Link,
             title = stringResource(CommonR.string.setup_cleartext_title),
             body = stringResourceWithNames(CommonR.string.account_invite_cleartextBody, ServerBranding.hostLabel(origin)),
             confirmLabel = stringResource(CommonR.string.setup_cleartext_connect),
@@ -95,7 +101,7 @@ fun InviteClaimScreen(
                         stringResourceWithNames(CommonR.string.account_invite_createdLead, serverUrl, username)
                     } ?: state.error?.text().orEmpty(),
                 )
-                MarqueeButton(stringResource(CommonR.string.account_invite_goToSignIn), onClick = onNavigateToLogin, modifier = Modifier.padding(top = 24.dp))
+                MarqueeButton(stringResource(CommonR.string.account_invite_goToSignIn), icon = Icons.AutoMirrored.Filled.Login, onClick = onNavigateToLogin, modifier = Modifier.padding(top = 24.dp))
             }
 
             state.acceptanceUnavailable || state.invitation?.acceptanceAvailable == false -> {
@@ -104,6 +110,7 @@ fun InviteClaimScreen(
                     lead = stringResource(CommonR.string.account_invite_unavailableLead),
                 )
                 MarqueeButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     stringResource(CommonR.string.account_backToSignIn),
                     onClick = onNavigateToLogin,
                     kind = MarqueeButtonKind.Glass,
@@ -122,8 +129,9 @@ fun InviteClaimScreen(
                     title = stringResource(CommonR.string.account_invite_lookupFailedTitle),
                     lead = stringResource(CommonR.string.account_invite_lookupFailedLead),
                 )
-                MarqueeButton(stringResource(CommonR.string.common_tryAgain), onClick = viewModel::onRetryLookup, modifier = Modifier.padding(top = 24.dp))
+                MarqueeButton(stringResource(CommonR.string.common_tryAgain), icon = Icons.Default.Refresh, onClick = viewModel::onRetryLookup, modifier = Modifier.padding(top = 24.dp))
                 MarqueeButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     stringResource(CommonR.string.account_backToSignIn),
                     onClick = onNavigateToLogin,
                     kind = MarqueeButtonKind.Plain,
@@ -137,6 +145,7 @@ fun InviteClaimScreen(
                     lead = stringResource(CommonR.string.account_invite_invalidLead),
                 )
                 MarqueeButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     stringResource(CommonR.string.account_backToSignIn),
                     onClick = onNavigateToLogin,
                     kind = MarqueeButtonKind.Glass,
@@ -190,6 +199,7 @@ fun InviteClaimScreen(
                 }
                 state.error?.let { MarqueeErrorText(it.text(), Modifier.padding(top = 10.dp)) }
                 MarqueeButton(
+                    icon = Icons.Default.PersonAdd,
                     text = stringResource(if (state.isSubmitting) CommonR.string.account_create_creating else CommonR.string.account_create_submit),
                     onClick = viewModel::onClaimClick,
                     isLoading = state.isSubmitting,

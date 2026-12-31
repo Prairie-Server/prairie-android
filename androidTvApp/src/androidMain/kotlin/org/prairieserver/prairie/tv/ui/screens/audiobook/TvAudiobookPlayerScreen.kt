@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Bookmark
@@ -372,6 +373,7 @@ fun TvAudiobookPlayerScreen(
                     message = state.errorText().orEmpty(),
                     onRetry = if (state.canRetryPlayback) viewModel::retryPlayback else null,
                     secondaryActionLabel = stringResource(CommonR.string.common_back),
+                    secondaryActionIcon = Icons.AutoMirrored.Filled.ArrowBack,
                     onSecondaryAction = exitPlayer,
                     // Requesting focus here lands on the screen's first button,
                     // so the remote has somewhere to start.

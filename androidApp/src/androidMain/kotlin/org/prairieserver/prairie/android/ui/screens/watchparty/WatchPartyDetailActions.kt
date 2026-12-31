@@ -1,5 +1,11 @@
 package org.prairieserver.prairie.android.ui.screens.watchparty
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Group
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.ui.graphics.vector.ImageVector
 import org.prairieserver.prairie.common.i18n.UiText
 import org.prairieserver.prairie.common.i18n.text
 import android.content.Context
@@ -45,7 +51,7 @@ import org.prairieserver.prairie.watchtogether.watchPartyErrorText
 import org.prairieserver.prairie.watchtogether.watchPartyHostingOffered
 
 /** The detail page's one Watch Party overflow action. */
-data class DetailPartyAction(val label: String, val onClick: () -> Unit)
+data class DetailPartyAction(val label: String, val icon: ImageVector, val onClick: () -> Unit)
 
 /**
  * A toast from [WatchPartyDetailViewModel], resolved where it is shown: a
@@ -152,15 +158,15 @@ class WatchPartyDetailActions internal constructor(
     /** The action for [item], or null when Watch Party is off or nothing applies. */
     fun actionFor(item: WatchPartyItem?): DetailPartyAction? {
         if (!enabled || item == null) return null
-        val party = room ?: return if (canHost) DetailPartyAction(labels.host) { onHost(item) } else null
+        val party = room ?: return if (canHost) DetailPartyAction(labels.host, Icons.Default.Group) { onHost(item) } else null
         val host = party.selfRole == MemberRole.Host && party.selfCanManageRoom
         return when {
             host && party.confirmedLobby && canStage ->
-                DetailPartyAction(labels.stage) { viewModel.stage(item) }
+                DetailPartyAction(labels.stage, Icons.Default.SwapHoriz) { viewModel.stage(item) }
             // The server refuses a direct selection in a voting room; those suggest instead.
             host && party.phase == RoomPhase.Playing && party.selectionMode == RoomSelectionMode.HostPick ->
-                DetailPartyAction(labels.select) { confirmSelect(item) }
-            canSuggest -> DetailPartyAction(labels.suggest) { viewModel.suggest(item) }
+                DetailPartyAction(labels.select, Icons.Default.PlayArrow) { confirmSelect(item) }
+            canSuggest -> DetailPartyAction(labels.suggest, Icons.Default.Add) { viewModel.suggest(item) }
             else -> null
         }
     }
@@ -215,6 +221,7 @@ fun rememberWatchPartyDetailActions(
     val dialogs: @Composable () -> Unit = {
         selecting?.let { item ->
             PrairieConfirmDialog(
+                confirmIcon = Icons.Default.PlayArrow,
                 title = stringResource(CommonR.string.watchParty_select_title),
                 body = stringResource(CommonR.string.watchParty_select_body),
                 confirmLabel = stringResource(CommonR.string.watchParty_confirm_playForEveryone),

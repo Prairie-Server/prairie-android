@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.cast
 
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.clip
@@ -98,6 +99,7 @@ fun PrairieCastButton(
                 if (castState.isConnected) {
                     add(
                         PrairieDialogAction(
+                            icon = Icons.Default.Stop,
                             label = stringResource(CommonR.string.cast_stopCasting),
                             style = PrairieDialogActionStyle.Destructive,
                             onClick = {
@@ -107,7 +109,7 @@ fun PrairieCastButton(
                         ),
                     )
                 }
-                add(PrairieDialogAction(stringResource(CommonR.string.cast_picker_close), { showPicker = false }))
+                add(PrairieDialogAction(stringResource(CommonR.string.cast_picker_close), { showPicker = false }, Icons.Default.Close))
             },
         ) {
             if (routes.isNotEmpty()) {

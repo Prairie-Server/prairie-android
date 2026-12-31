@@ -240,10 +240,10 @@ internal enum class TvPartyButtonKind { Primary, Secondary, Outlined }
 @Composable
 internal fun TvPartyButton(
     label: String,
+    icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     kind: TvPartyButtonKind = TvPartyButtonKind.Primary,
-    icon: ImageVector? = null,
     state: TvControlState = TvControlState.structural(true),
     trailing: String? = null,
     fontSize: TextUnit = if (kind == TvPartyButtonKind.Primary) 17.sp else 15.sp,
@@ -292,10 +292,8 @@ internal fun TvPartyButton(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
-            if (icon != null) {
-                Icon(imageVector = icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
-                Spacer(modifier = Modifier.width(10.dp))
-            }
+            Icon(imageVector = icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
+            Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = label,
                 fontSize = fontSize,

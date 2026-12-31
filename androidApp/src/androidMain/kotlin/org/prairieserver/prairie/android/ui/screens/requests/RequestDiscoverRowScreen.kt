@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.requests
 
+import androidx.compose.material.icons.filled.Refresh
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.i18n.text
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -113,7 +115,7 @@ fun RequestDiscoverRowScreen(
                     item(key = "more") {
                         Box(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) {
                             if (state.moreFailed) {
-                                TextButton(onClick = viewModel::loadMore) { Text(stringResource(CommonR.string.requests_discoverRow_loadMoreFailed)) }
+                                TextButton(onClick = viewModel::loadMore) { ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.requests_discoverRow_loadMoreFailed)) }
                             } else {
                                 // Composed once scrolled into view: read the next page.
                                 LaunchedEffect(state.results.size) { viewModel.loadMore() }

@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.detail
 
+import androidx.compose.material.icons.filled.Delete
 import org.prairieserver.prairie.common.i18n.localizedResources
 import org.prairieserver.prairie.common.ui.withSeasonDisplayTitle
 import org.prairieserver.prairie.common.i18n.text
@@ -1221,6 +1222,7 @@ fun ItemDetailScreen(
 
         pendingCancelDownloadAction?.let { confirmAction ->
             PrairieConfirmDialog(
+                confirmIcon = Icons.Default.Delete,
                 title = stringResource(CommonR.string.detail_cancelDownload_title),
                 body = stringResource(CommonR.string.detail_cancelDownload_body),
                 confirmLabel = stringResource(CommonR.string.detail_cancelDownload_discard),

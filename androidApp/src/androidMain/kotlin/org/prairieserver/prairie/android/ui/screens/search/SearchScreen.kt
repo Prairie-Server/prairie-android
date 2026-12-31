@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.search
 
+import androidx.compose.material.icons.filled.Refresh
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.i18n.text
 import org.prairieserver.prairie.model.catalog.CatalogBoxSet
 import androidx.compose.foundation.layout.Arrangement
@@ -270,7 +272,7 @@ fun SearchScreen(
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                             FilledTonalButton(onClick = { viewModel.retry() }) {
-                                Text(stringResource(CommonR.string.common_retry))
+                                ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_retry))
                             }
                         }
                     }

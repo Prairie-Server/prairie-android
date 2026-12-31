@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.android.ui.screens.servers
 
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Save
 import org.prairieserver.prairie.network.localroute.LocalRoute
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenuItem
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenu
@@ -274,6 +277,7 @@ fun ServerListScreen(
 
     removeTarget?.let { target ->
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Delete,
             title = "Remove this server?",
             body = "Sign-in credentials for ${target.displayName} will be forgotten on this device.",
             confirmLabel = "Remove",
@@ -565,11 +569,11 @@ private fun RenameDialog(
         message = "Override the server-provided name with a label just for this device.",
         onDismissRequest = onDismiss,
         actions = buildList {
-            add(PrairieDialogAction("Save", { onConfirm(input) }, PrairieDialogActionStyle.Primary))
+            add(PrairieDialogAction("Save", { onConfirm(input) }, Icons.Default.Save, PrairieDialogActionStyle.Primary))
             if (hasOverride) {
-                add(PrairieDialogAction("Reset to server-provided name", { onConfirm("") }))
+                add(PrairieDialogAction("Reset to server-provided name", { onConfirm("") }, Icons.Default.RestartAlt))
             }
-            add(PrairieDialogAction("Cancel", onDismiss))
+            add(PrairieDialogAction("Cancel", onDismiss, Icons.Default.Close))
         },
     ) {
         OutlinedTextField(

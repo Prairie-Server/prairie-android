@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.android.ui.screens.watchparty
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -44,6 +47,7 @@ internal fun rememberWatchPartyReconnectNotice(disconnected: Boolean, since: Lon
 @Composable
 internal fun WatchPartyEndDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     PrairieConfirmDialog(
+        confirmIcon = Icons.Default.Stop,
         title = stringResource(CommonR.string.watchParty_end_titleEveryone),
         body = stringResource(CommonR.string.watchParty_end_body),
         confirmLabel = stringResource(CommonR.string.watchParty_end_button),
@@ -56,6 +60,7 @@ internal fun WatchPartyEndDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
 @Composable
 internal fun WatchPartyHostLeaveDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     PrairieConfirmDialog(
+        confirmIcon = Icons.AutoMirrored.Filled.Logout,
         title = stringResource(CommonR.string.watchParty_leave_title),
         body = stringResource(CommonR.string.watchParty_leave_hostBody),
         confirmLabel = stringResource(CommonR.string.watchParty_leave_confirm),
@@ -110,6 +115,7 @@ fun rememberWatchPartySoloGuard(): WatchPartySoloGuard {
 fun WatchPartySoloGuardDialog(guard: WatchPartySoloGuard) {
     if (guard.pending == null) return
     PrairieConfirmDialog(
+        confirmIcon = Icons.AutoMirrored.Filled.Logout,
         title = stringResource(CommonR.string.watchParty_soloGuard_title),
         body = if (guard.pendingFromHost) {
             stringResource(CommonR.string.watchParty_leave_hostBody)

@@ -38,6 +38,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Devices
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Tv
 import androidx.compose.material.icons.outlined.Warning
@@ -63,12 +68,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.model.auth.DeviceCodeFormat
 import androidx.compose.ui.input.pointer.pointerInput
@@ -332,6 +339,7 @@ private fun PairingCard(
                         else -> companionSummaryLines(status.outcomes).joinToString("\n")
                     },
                     primaryLabel = stringResource(CommonR.string.common_done),
+                    primaryIcon = Icons.Default.Check,
                     onPrimary = onDismiss,
                 )
                 status is CompanionPairingStatus.Failed -> TerminalStep(
@@ -343,6 +351,7 @@ private fun PairingCard(
                     },
                     message = status.message,
                     primaryLabel = stringResource(CommonR.string.common_tryAgain),
+                    primaryIcon = Icons.Default.Refresh,
                     onPrimary = onPair,
                     onSecondary = onDismiss,
                 )
@@ -473,7 +482,7 @@ private fun AccountPicker(
             )
         }
         TextButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(CommonR.string.common_cancel))
+            ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.common_cancel))
         }
     }
 }
@@ -648,6 +657,7 @@ private fun DiscoveryStep(
             }
         }
         PrimaryAction(
+            icon = if (signIn) Icons.AutoMirrored.Filled.Login else Icons.Default.Devices,
             label = stringResource(
                 if (signIn) CommonR.string.companion_offerSigninAction else CommonR.string.companion_offerSetupAction,
             ),
@@ -655,7 +665,7 @@ private fun DiscoveryStep(
             modifier = Modifier.padding(top = 14.dp),
         )
         TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(CommonR.string.companion_offerNotNow))
+            ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.companion_offerNotNow))
         }
     }
 }
@@ -721,12 +731,13 @@ private fun MatchConfirmation(
             textAlign = TextAlign.Center,
         )
         PrimaryAction(
+            icon = Icons.Default.Check,
             label = stringResource(CommonR.string.companion_confirmYes),
             onClick = onApprove,
             modifier = Modifier.padding(top = 14.dp),
         )
         TextButton(onClick = onDecline, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(CommonR.string.companion_confirmNo))
+            ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.companion_confirmNo))
         }
     }
 }
@@ -789,7 +800,7 @@ private fun ProgressStep(status: CompanionPairingStatus, signIn: Boolean, onCanc
             strokeWidth = 3.dp,
         )
         TextButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(CommonR.string.common_cancel))
+            ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.common_cancel))
         }
     }
 }
@@ -800,6 +811,7 @@ private fun TerminalStep(
     title: String,
     message: String,
     primaryLabel: String,
+    primaryIcon: ImageVector,
     onPrimary: () -> Unit,
     onSecondary: (() -> Unit)? = null,
 ) {
@@ -821,10 +833,10 @@ private fun TerminalStep(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        PrimaryAction(label = primaryLabel, onClick = onPrimary, modifier = Modifier.padding(top = 8.dp))
+        PrimaryAction(icon = primaryIcon, label = primaryLabel, onClick = onPrimary, modifier = Modifier.padding(top = 8.dp))
         onSecondary?.let { secondary ->
             TextButton(onClick = secondary, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(CommonR.string.companion_close))
+                ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.companion_close))
             }
         }
     }
@@ -833,6 +845,7 @@ private fun TerminalStep(
 @Composable
 private fun PrimaryAction(
     label: String,
+    icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -842,7 +855,7 @@ private fun PrimaryAction(
             .fillMaxWidth()
             .height(48.dp),
     ) {
-        Text(label, style = MaterialTheme.typography.titleMedium)
+        ButtonLabel(icon, label, style = MaterialTheme.typography.titleMedium)
     }
 }
 

@@ -35,7 +35,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Today
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material3.Button
@@ -60,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -79,6 +84,7 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.navigation.LocalBottomNavPageMovedItself
 import org.prairieserver.prairie.android.ui.navigation.ReportBottomNavPageTop
 import org.prairieserver.prairie.android.ui.theme.prairiePageBackdrop
@@ -359,8 +365,9 @@ private fun TodayPill(onClick: () -> Unit) {
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = stringResource(CommonR.string.calendar_today),
+        ButtonLabel(
+            Icons.Default.Today,
+            stringResource(CommonR.string.calendar_today),
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -829,6 +836,12 @@ private fun BadgePill(label: String) {
  * screen (silo-server #1494, silo-apple #513). "all" is the legacy spelling of
  * Everything; any other legacy filter links to all three views.
  */
+private fun emptyStateLinkIcon(filter: String): ImageVector = when (filter) {
+    CalendarFilter.Following -> Icons.Default.Bookmark
+    CalendarFilter.Trending -> Icons.AutoMirrored.Filled.TrendingUp
+    else -> Icons.Default.CalendarMonth
+}
+
 private fun emptyStateLinks(filter: String): List<Pair<String, Int>> {
     val view = if (filter == CalendarFilter.All) CalendarFilter.Everything else filter
     return listOf(
@@ -889,7 +902,7 @@ private fun EmptyState(filter: String, onSelectFilter: (String) -> Unit) {
                         contentColor = MaterialTheme.colorScheme.background,
                     ),
                 ) {
-                    Text(stringResource(label), fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    ButtonLabel(emptyStateLinkIcon(value), stringResource(label), fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
             }
         }

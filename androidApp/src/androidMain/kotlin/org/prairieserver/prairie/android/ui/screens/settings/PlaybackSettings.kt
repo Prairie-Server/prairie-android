@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.android.ui.screens.settings
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.RestartAlt
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.i18n.text
 import androidx.annotation.StringRes
 import androidx.compose.material3.Text
@@ -214,7 +217,7 @@ fun PlaybackStreamingSection(
         if (learnedLimit != null) {
             SettingsRow(label = learnedLimitLabel(learnedLimit)) {
                 TextButton(onClick = onResetLearnedLimit) {
-                    Text(stringResource(CommonR.string.settings_learnedLimit_reset))
+                    ButtonLabel(Icons.Default.RestartAlt, stringResource(CommonR.string.settings_learnedLimit_reset))
                 }
             }
             if (learnedLimitResetFailed) {
@@ -397,6 +400,7 @@ fun PlaybackResetSection(onResetPlaybackOverrides: () -> Unit, modifier: Modifie
     }
     if (confirming) {
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.RestartAlt,
             title = UseProfileSettingsCopy.confirmTitle,
             body = UseProfileSettingsCopy.confirmMessage,
             confirmLabel = UseProfileSettingsCopy.confirmButton,

@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Backspace
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -202,6 +205,7 @@ fun TvJoinCodeDialog(
                 ) {
                     TvPartyButton(
                         label = stringResource(CommonR.string.watchParty_code_delete),
+                        icon = Icons.AutoMirrored.Filled.Backspace,
                         kind = TvPartyButtonKind.Secondary,
                         state = TvControlState.transient(!isBusy && state.code.isNotEmpty()),
                         onClick = { state = state.backspace() },
@@ -209,6 +213,7 @@ fun TvJoinCodeDialog(
                     )
                     TvPartyButton(
                         label = stringResource(if (isBusy) CommonR.string.watchParty_code_joining else CommonR.string.watchParty_code_joinParty),
+                        icon = Icons.Filled.Group,
                         state = TvControlState.transient(state.isComplete && !isBusy),
                         onClick = { state.normalized?.let(onJoin) },
                         height = 34.dp,

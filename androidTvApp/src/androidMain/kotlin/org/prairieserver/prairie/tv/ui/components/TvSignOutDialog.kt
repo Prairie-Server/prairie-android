@@ -1,5 +1,9 @@
 package org.prairieserver.prairie.tv.ui.components
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -50,14 +54,16 @@ fun TvSignOutDialog(
         // Wide enough for the third label to sit on the same row.
         width = if (offerRemoveServer) 640.dp else TvDialogDefaults.Width,
         actions = listOfNotNull(
-            TvDialogAction(label = stringResource(CommonR.string.common_cancel), onClick = onDismiss),
+            TvDialogAction(label = stringResource(CommonR.string.common_cancel), icon = Icons.Filled.Close, onClick = onDismiss),
             TvDialogAction(
                 label = stringResource(CommonR.string.shell_signOut_confirm),
+                icon = Icons.AutoMirrored.Filled.Logout,
                 onClick = { onSignOut(false) },
                 style = TvDialogActionStyle.Destructive,
             ),
             TvDialogAction(
                 label = stringResource(CommonR.string.shell_signOut_confirmRemoveServer),
+                icon = Icons.Filled.Delete,
                 onClick = { onSignOut(true) },
                 style = TvDialogActionStyle.Destructive,
             ).takeIf { offerRemoveServer },
