@@ -29,17 +29,13 @@ import org.prairieserver.prairie.repository.DownloadSubscriptionRepository
 import org.prairieserver.prairie.repository.CatalogRepository
 import org.prairieserver.prairie.repository.DownloadsRepository
 import org.prairieserver.prairie.repository.ProfileRepository
+import org.prairieserver.prairie.repository.loadItemUserData
 import org.prairieserver.prairie.repository.port.UserItemStatePort
 import org.prairieserver.prairie.repository.port.LocalContentState
 import org.prairieserver.prairie.repository.port.LocalPlaybackProgress
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -533,7 +529,7 @@ class DownloadsViewModel(
     private fun protectsEpisodeArtwork(): Boolean = episodeSpoilerStore.state.value.prefs.hideImages
 
     private suspend fun refreshEpisodeWatchState() {
-        // One read per downloaded episode: skip it unless it can change a tile.
+        // An older server needs one read per downloaded episode: skip it unless it can change a tile.
         if (!protectsEpisodeArtwork()) return
         // Entry and ON_RESUME can arrive together; share the in-flight refresh.
         if (!watchRefreshLock.tryLock()) return
@@ -544,16 +540,7 @@ class DownloadsViewModel(
                 .map { it.record.episodeId ?: it.record.contentId }.distinct()
             if (ids.isEmpty()) return
             val startedAt = System.currentTimeMillis()
-            val limit = Semaphore(4)
-            val snapshots = coroutineScope {
-                ids.map { id -> async {
-                    limit.withPermit {
-                        val response = catalogRepository.getWatchDetail(id, owner)
-                        val data = (response as? ApiResult.Success)?.data?.let { it.userData ?: LeafItemUserData() }
-                        data?.let { id to EpisodeWatchSnapshot(it, startedAt) }
-                    }
-                } }.awaitAll().filterNotNull().toMap()
-            }
+            val snapshots = catalogRepository.loadItemUserData(ids, owner).mapValues { EpisodeWatchSnapshot(it.value, startedAt) }
             if (activeDownloadScope() != scope || !catalogRepository.isWatchAuthorityCurrent(owner)) return
             serverEpisodeWatchState = ServerEpisodeWatchState(scope,
                 serverEpisodeWatchState?.takeIf { it.scope == scope }?.snapshots.orEmpty() + snapshots)

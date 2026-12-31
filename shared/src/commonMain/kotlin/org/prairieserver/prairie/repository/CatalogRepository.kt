@@ -384,6 +384,9 @@ class CatalogRepository(
     suspend fun isWatchAuthorityCurrent(owner: org.prairieserver.prairie.network.AuthScopeSnapshot) = catalogApi.isWatchAuthorityCurrent(owner)
     suspend fun getWatchDetail(contentId: String, owner: org.prairieserver.prairie.network.AuthScopeSnapshot, libraryId: Int? = null, fileId: Int? = null) = catalogApi.getWatchDetail(contentId, owner, libraryId, fileId)
 
+    suspend fun batchCarriesProgress(owner: org.prairieserver.prairie.network.AuthScopeSnapshot) = catalogApi.batchCarriesProgress(owner)
+    suspend fun batchUserData(ids: List<String>, owner: org.prairieserver.prairie.network.AuthScopeSnapshot) = catalogApi.batchUserData(ids, owner)
+
     suspend fun getWatchDetail(contentId: String, libraryId: Int? = null): ApiResult<WatchDetail> =
         catalogApi.getWatchDetail(contentId, libraryId)
 
