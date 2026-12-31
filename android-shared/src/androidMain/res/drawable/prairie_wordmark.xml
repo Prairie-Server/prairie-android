@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Prairie lockup: the app icon and the name, outlined from Inter SemiBold. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="274dp"
+    android:height="90dp"
+    android:viewportWidth="274"
+    android:viewportHeight="90">
+    <group
+        android:scaleX="0.087891"
+        android:scaleY="0.087891">
+        <path android:pathData="M204.8,0H819.2A204.8,204.8 0 0,1 1024,204.8V819.2A204.8,204.8 0 0,1 819.2,1024H204.8A204.8,204.8 0 0,1 0,819.2V204.8A204.8,204.8 0 0,1 204.8,0Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="0"
+                    android:endY="1024"
+                    android:startX="0"
+                    android:startY="0"
+                    android:type="linear">
+                    <item android:color="#FF9FC6E3" android:offset="0" />
+                    <item android:color="#FFB5C7CF" android:offset="0.2" />
+                    <item android:color="#FFD8C09A" android:offset="0.36" />
+                    <item android:color="#FFF4B058" android:offset="0.5" />
+                    <item android:color="#FFFFA420" android:offset="0.66" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillAlpha="0.72"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M430,448a18,18 0 0,1 28,-15L606,536a19,19 0 0,1 0,32L458,671a18,18 0 0,1 -28,-15Z" />
+        <path
+            android:fillColor="#FF0A605D"
+            android:pathData="M0,686C110,645 210,619 308,619C380,619 435,636 486,650C600,636 650,662 758,707C860,680 910,690 1024,727V819.2A204.8,204.8 0 0,1 819.2,1024H204.8A204.8,204.8 0 0,1 0,819.2Z" />
+    </group>
+    <path
+        android:fillColor="#FFF0EADF"
+        android:pathData="M109 64H115.65V51.45H122.77C131.34 51.45 135.94 46.3 135.94 39.17C135.94 32.1 131.41 26.9 122.87 26.9H109ZM115.65 45.97V32.48H121.85C126.93 32.48 129.14 35.22 129.14 39.17C129.14 43.13 126.93 45.97 121.9 45.97Z" />
+    <path
+        android:fillColor="#FFF0EADF"
+        android:pathData="M141.59 64H148.07V47.62C148.07 44.08 150.73 41.59 154.34 41.59C155.49 41.59 156.86 41.76 157.41 41.91V35.96C156.78 35.86 155.76 35.79 155.04 35.79C151.85 35.79 149.16 37.61 148.17 40.82H147.87V36.16H141.59Z" />
+    <path
+        android:fillColor="#FFF0EADF"
+        android:pathData="M169.61 64.57C173.94 64.57 176.58 62.56 177.8 60.17H178.05V64H184.25V45.4C184.25 37.98 178.12 35.81 172.89 35.81C167.32 35.81 162.73 38.18 161.09 43.08L167.09 44.3C167.76 42.46 169.68 40.79 172.92 40.79C176.08 40.79 177.77 42.39 177.77 45.1V45.23C177.77 47.14 175.73 47.22 170.9 47.74C165.52 48.31 160.29 49.91 160.29 56.18C160.29 61.66 164.3 64.57 169.61 64.57ZM171.27 59.77C168.54 59.77 166.57 58.52 166.57 56.11C166.57 53.57 168.76 52.5 171.67 52.1C173.34 51.87 176.95 51.43 177.82 50.73V54.02C177.82 57.1 175.26 59.77 171.27 59.77Z" />
+    <path
+        android:fillColor="#FFF0EADF"
+        android:pathData="M191.12 64H197.59V36.16H191.12ZM194.36 32.23C196.42 32.23 198.14 30.63 198.14 28.67C198.14 26.7 196.42 25.13 194.36 25.13C192.29 25.13 190.6 26.7 190.6 28.67C190.6 30.63 192.29 32.23 194.36 32.23Z" />
+    <path
+        android:fillColor="#FFF0EADF"
+        android:pathData="M204.47 64H210.94V47.62C210.94 44.08 213.6 41.59 217.22 41.59C218.36 41.59 219.73 41.76 220.28 41.91V35.96C219.66 35.86 218.63 35.79 217.91 35.79C214.73 35.79 212.04 37.61 211.04 40.82H210.74V36.16H204.47Z" />
+    <path
+        android:fillColor="#FFF0EADF"
+        android:pathData="M224.71 64H231.18V36.16H224.71ZM227.95 32.23C230.01 32.23 231.73 30.63 231.73 28.67C231.73 26.7 230.01 25.13 227.95 25.13C225.88 25.13 224.19 26.7 224.19 28.67C224.19 30.63 225.88 32.23 227.95 32.23Z" />
+    <path
+        android:fillColor="#FFF0EADF"
+        android:pathData="M250.36 64.57C256.56 64.57 260.89 61.61 262.23 57.1L256.28 55.88C255.41 58.25 253.27 59.49 250.43 59.49C246.27 59.49 243.46 56.85 243.29 51.9H262.66V49.86C262.66 40.1 256.73 35.81 249.93 35.81C241.97 35.81 236.84 41.69 236.84 50.26C236.84 58.97 241.97 64.57 250.36 64.57ZM243.31 47.49C243.61 43.78 246 40.89 249.96 40.89C253.82 40.89 255.98 43.51 256.36 47.49Z" />
+</vector>

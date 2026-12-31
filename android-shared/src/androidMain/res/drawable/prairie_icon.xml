@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Prairie app icon: a play mark rising over the hills. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path android:pathData="M204.8,0H819.2A204.8,204.8 0 0,1 1024,204.8V819.2A204.8,204.8 0 0,1 819.2,1024H204.8A204.8,204.8 0 0,1 0,819.2V204.8A204.8,204.8 0 0,1 204.8,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="0"
+                android:endY="1024"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#FF9FC6E3" android:offset="0" />
+                <item android:color="#FFB5C7CF" android:offset="0.2" />
+                <item android:color="#FFD8C09A" android:offset="0.36" />
+                <item android:color="#FFF4B058" android:offset="0.5" />
+                <item android:color="#FFFFA420" android:offset="0.66" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillAlpha="0.72"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M430,448a18,18 0 0,1 28,-15L606,536a19,19 0 0,1 0,32L458,671a18,18 0 0,1 -28,-15Z" />
+    <path
+        android:fillColor="#FF0A605D"
+        android:pathData="M0,686C110,645 210,619 308,619C380,619 435,636 486,650C600,636 650,662 758,707C860,680 910,690 1024,727V819.2A204.8,204.8 0 0,1 819.2,1024H204.8A204.8,204.8 0 0,1 0,819.2Z" />
+</vector>

@@ -32,7 +32,7 @@ import org.prairieserver.prairie.common.R
  * The server's mark: its branded `mark_url` image when there is one, else its
  * initial on a warm tile, else a plain dark tile. With [prairieIconFallback] (the
  * Change Account rail and the saved-servers list) a server without a mark
- * shows the Prairie project icon instead of its initial.
+ * shows the Prairie app icon instead of its initial.
  */
 @Composable
 fun MarqueeServerMark(
@@ -54,7 +54,7 @@ fun MarqueeServerMark(
         val initial = name?.trim()?.firstOrNull()?.uppercase()
         if (prairieIconFallback) {
             Image(
-                painter = painterResource(R.drawable.prairie_project_icon),
+                painter = painterResource(R.drawable.prairie_icon),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(size),

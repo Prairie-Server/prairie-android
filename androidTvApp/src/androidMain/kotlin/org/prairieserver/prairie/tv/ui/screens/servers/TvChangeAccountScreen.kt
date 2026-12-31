@@ -78,7 +78,6 @@ import org.prairieserver.prairie.common.ui.marquee.rememberSignInServer
 import org.prairieserver.prairie.model.server.AccountCard
 import org.prairieserver.prairie.model.server.AccountServerGroup
 import org.prairieserver.prairie.model.server.ServerEntry
-import org.prairieserver.prairie.tv.R
 import org.prairieserver.prairie.tv.ui.components.marquee.TvMarqueeBody
 import org.prairieserver.prairie.tv.ui.components.marquee.TvMarqueeHeadline
 import org.prairieserver.prairie.tv.ui.focus.TvFrameRelocationMaxAttempts
@@ -219,10 +218,10 @@ fun TvChangeAccountScreen(
                 .padding(horizontal = 45.dp, vertical = 30.dp),
         ) {
             Image(
-                painter = painterResource(R.drawable.prairie_wordmark),
+                painter = painterResource(CommonR.drawable.prairie_wordmark),
                 contentDescription = "Prairie", // i18n-ignore
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.height(32.dp).width(63.dp),
+                modifier = Modifier.width(75.dp),
             )
             TvMarqueeHeadline(
                 text = stringResource(CommonR.string.accounts_headline),

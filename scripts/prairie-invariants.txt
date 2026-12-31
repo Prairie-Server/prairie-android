@@ -110,3 +110,9 @@ androidTvApp/src/androidMain/kotlin/org/prairieserver/prairie/tv/ui/screens/play
 androidApp/src/androidMain/AndroidManifest.xml	1	networkSecurityConfig	phone network security config
 androidTvApp/src/androidMain/AndroidManifest.xml	1	networkSecurityConfig	TV network security config
 shared/src/androidMain/kotlin/org/prairieserver/prairie/network/AndroidServerRegistry.kt	2	clearLegacyUnprefixedKeys\(	drop orphan legacy tokens
+
+# --- Prairie loading animation, not the upstream spinner and splash video.
+androidApp/src/androidMain/kotlin/org/prairieserver/prairie/android/ui/components/LoadingIndicator.kt	1	RisingSunLoading\(	phone loading animation
+androidTvApp/src/androidMain/kotlin/org/prairieserver/prairie/tv/ui/components/StatusViews.kt	1	RisingSunLoading\(	TV loading animation
+androidApp/src/androidMain/kotlin/org/prairieserver/prairie/android/MainActivity.kt	1	StartupSplash\(	phone splash animation
+androidTvApp/src/androidMain/kotlin/org/prairieserver/prairie/tv/MainTvActivity.kt	1	StartupSplash\(	TV splash animation

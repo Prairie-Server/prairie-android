@@ -73,7 +73,6 @@ import org.prairieserver.prairie.common.ui.marquee.MarqueeScrim
 import org.prairieserver.prairie.common.ui.marquee.MarqueeScrimStyle
 import org.prairieserver.prairie.common.ui.marquee.MarqueeServerMark
 import org.prairieserver.prairie.common.ui.marquee.rememberReduceMotion
-import org.prairieserver.prairie.tv.R
 import org.prairieserver.prairie.tv.ui.theme.InterFamily
 
 /**
@@ -200,7 +199,7 @@ fun TvMarqueeScreen(
         Column(Modifier.fillMaxSize().padding(horizontal = 45.dp, vertical = 30.dp)) {
             Row(Modifier.fillMaxWidth().height(32.dp), verticalAlignment = Alignment.CenterVertically) {
                 Image(
-                    painter = painterResource(R.drawable.prairie_wordmark),
+                    painter = painterResource(CommonR.drawable.prairie_wordmark),
                     contentDescription = stringResource(CommonR.string.app_name),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.width(75.dp),

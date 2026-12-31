@@ -40,7 +40,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.prairieserver.prairie.android.ui.components.siloKeyboardActions
-import org.prairieserver.prairie.android.R
 import org.prairieserver.prairie.common.R as CommonR
 
 /** Silo brand colors used across auth screens. */
@@ -102,7 +101,7 @@ fun PrairieLogo(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(
-            painter = painterResource(id = R.drawable.prairie_wordmark),
+            painter = painterResource(id = CommonR.drawable.prairie_wordmark),
             contentDescription = "Prairie", // i18n-ignore
             modifier = Modifier
                 .fillMaxWidth()

@@ -63,7 +63,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.prairieserver.prairie.android.R
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.discovery.DiscoveryHit
 import org.prairieserver.prairie.discovery.normalizeDiscoveryUrl
@@ -294,7 +293,7 @@ private fun FirstRunHero() {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Image(
-            painter = painterResource(id = R.drawable.prairie_wordmark),
+            painter = painterResource(id = CommonR.drawable.prairie_wordmark),
             contentDescription = "Prairie", // i18n-ignore
             modifier = Modifier
                 .width(160.dp)

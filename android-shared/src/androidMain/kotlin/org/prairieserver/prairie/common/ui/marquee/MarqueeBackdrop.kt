@@ -35,11 +35,11 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 
-/** Prairie's mark colors and the first-run ink, matching the Apple apps. */
+/** Prairie's brand colors and the first-run ink, matching the web app. */
 object MarqueeColors {
-    val BrandBlue = Color(0xFF0034FB)
-    val BrandRed = Color(0xFFF50B4F)
-    val BrandOrange = Color(0xFFFD7403)
+    val BrandTeal = Color(0xFF0B6E6A)
+    val BrandClay = Color(0xFFB85C26)
+    val BrandAmber = Color(0xFFFFA420)
     val Ink = Color(0xFFEDEDED)
     val InkSecondary = Ink.copy(alpha = 0.62f)
     val InkTertiary = Ink.copy(alpha = 0.40f)
@@ -227,27 +227,27 @@ private class BrandLight {
         const val H = 32
 
         private fun Color.dimmed(amount: Float) = lerp(this, Color.Black, amount)
-        private val blue = MarqueeColors.BrandBlue
-        private val red = MarqueeColors.BrandRed
-        private val orange = MarqueeColors.BrandOrange
+        private val teal = MarqueeColors.BrandTeal
+        private val clay = MarqueeColors.BrandClay
+        private val amber = MarqueeColors.BrandAmber
         private val black = Color.Black
 
         /** Row-major 3x3 mesh colors per stage. */
         val PALETTES = arrayOf(
             arrayOf(
-                blue.dimmed(0.46f), blue.dimmed(0.7f), red.dimmed(0.8f),
-                blue.dimmed(0.8f), blue.dimmed(0.86f), red.dimmed(0.92f),
+                teal.dimmed(0.46f), teal.dimmed(0.7f), clay.dimmed(0.8f),
+                teal.dimmed(0.8f), teal.dimmed(0.86f), clay.dimmed(0.92f),
                 black, black, black,
             ),
             arrayOf(
-                blue.dimmed(0.5f), red.dimmed(0.58f), orange.dimmed(0.58f),
-                blue.dimmed(0.76f), red.dimmed(0.74f), orange.dimmed(0.82f),
+                teal.dimmed(0.5f), clay.dimmed(0.58f), amber.dimmed(0.58f),
+                teal.dimmed(0.76f), clay.dimmed(0.74f), amber.dimmed(0.82f),
                 black, black, black,
             ),
             arrayOf(
-                red.dimmed(0.56f), orange.dimmed(0.52f), blue.dimmed(0.56f),
-                orange.dimmed(0.7f), red.dimmed(0.66f), blue.dimmed(0.72f),
-                blue.dimmed(0.9f), red.dimmed(0.9f), orange.dimmed(0.92f),
+                clay.dimmed(0.56f), amber.dimmed(0.52f), teal.dimmed(0.56f),
+                amber.dimmed(0.7f), clay.dimmed(0.66f), teal.dimmed(0.72f),
+                teal.dimmed(0.9f), clay.dimmed(0.9f), amber.dimmed(0.92f),
             ),
         )
     }

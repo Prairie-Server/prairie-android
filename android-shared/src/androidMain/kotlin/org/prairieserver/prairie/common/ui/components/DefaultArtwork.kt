@@ -103,9 +103,9 @@ fun DefaultArtwork(
             val side = max(size.width, size.height)
             val glows = if (side > 0f) {
                 listOf(
-                    glow(MarqueeColors.BrandBlue, alpha = 0.176f, center = Offset.Zero, radius = side * 0.75f),
-                    glow(MarqueeColors.BrandOrange, alpha = 0.144f, center = Offset(size.width, size.height), radius = side * 0.6f),
-                    glow(MarqueeColors.BrandRed, alpha = 0.112f, center = Offset(size.width * 0.7f, size.height * 0.3f), radius = side * 0.5f),
+                    glow(MarqueeColors.BrandTeal, alpha = 0.176f, center = Offset.Zero, radius = side * 0.75f),
+                    glow(MarqueeColors.BrandAmber, alpha = 0.144f, center = Offset(size.width, size.height), radius = side * 0.6f),
+                    glow(MarqueeColors.BrandClay, alpha = 0.112f, center = Offset(size.width * 0.7f, size.height * 0.3f), radius = side * 0.5f),
                 )
             } else {
                 emptyList()
