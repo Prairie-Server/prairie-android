@@ -109,6 +109,8 @@ data class CatalogSearchCapabilitiesV2(
     @SerialName("max_sessions_per_account") val maxSessionsPerAccount: Int? = null,
     /** `listCatalogItemCollections` exists: a title page can show the collections holding it. */
     @SerialName("item_collections") val itemCollections: Boolean = false,
+    /** Batch cards carry the viewer's resume position, so a card without one means "not started". */
+    @SerialName("items_batch_progress") val itemsBatchProgress: Boolean = false,
 )
 
 /**

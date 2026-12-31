@@ -1139,23 +1139,24 @@ class TvNextUpSelectionHandoffTest {
         val tokenManager = FakeTokenManager(identityTransitions)
         val client = scenario.client(tokenManager)
         val userState = RecordingUserItemState(tokenManager)
-        // Queued snapshots below control handoff races. Personal writes capture
-        // the same current identity without consuming those handoff checkpoints.
-        val personalTokens = object : TokenManager by tokenManager {
+        // Queued snapshots control the view model's handoff races, so only the
+        // view model reads the raw fake. Repositories and their APIs get the
+        // current identity without consuming a reply queued for the view model.
+        val repositoryTokens = object : TokenManager by tokenManager {
             override suspend fun snapshotCurrentScope() = tokenManager.currentScope()
         }
         val catalogRepository = CatalogRepository(
-            catalogApi = CatalogApi(client, CatalogV2Api(client, ApiV2Gate.Unrestricted, tokenManager)),
+            catalogApi = CatalogApi(client, CatalogV2Api(client, ApiV2Gate.Unrestricted, repositoryTokens)),
             identityTransitions = identityTransitions,
         )
         val personalDataRepository = PersonalDataRepository(
-            personalDataApi = PersonalDataApi(client, tokenManager = personalTokens),
+            personalDataApi = PersonalDataApi(client, tokenManager = repositoryTokens),
             userItemStatePort = userState,
             identityTransitions = identityTransitions,
         )
         val profileRepository = ProfileRepository(
-            profileApi = ProfileApi(client, ApiV2Gate.Unrestricted, tokenManager),
-            tokenManager = tokenManager,
+            profileApi = ProfileApi(client, ApiV2Gate.Unrestricted, repositoryTokens),
+            tokenManager = repositoryTokens,
             identityTransitions = identityTransitions,
         )
         val viewModel = TvItemDetailViewModel(
