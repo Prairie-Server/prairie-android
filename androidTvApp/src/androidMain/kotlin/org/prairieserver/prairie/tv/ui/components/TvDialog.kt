@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -33,11 +34,13 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import org.prairieserver.prairie.tv.ui.focus.TvContentInitialFocusMaxAttempts
 import org.prairieserver.prairie.tv.ui.focus.requestFocusUntilObserved
@@ -50,6 +53,7 @@ enum class TvDialogActionStyle { Default, Primary, Destructive }
 
 data class TvDialogAction(
     val label: String,
+    val icon: ImageVector,
     val onClick: () -> Unit,
     val style: TvDialogActionStyle = TvDialogActionStyle.Default,
 )
@@ -169,6 +173,7 @@ fun TvDialogCard(
                 actions.forEachIndexed { index, action ->
                     TvDialogButton(
                         label = action.label,
+                        icon = action.icon,
                         onClick = action.onClick,
                         style = action.style,
                         modifier = Modifier
@@ -195,6 +200,7 @@ fun TvDialogCard(
 @Composable
 fun TvDialogButton(
     label: String,
+    icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     style: TvDialogActionStyle = TvDialogActionStyle.Default,
@@ -230,9 +236,15 @@ fun TvDialogButton(
                 onClick = onClick,
             )
             .alpha(if (enabled) 1f else 0.4f)
-            .padding(horizontal = 26.dp),
+            .padding(horizontal = 22.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = label, style = TvPlayerType.Button, color = textColor, maxLines = 1)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(imageVector = icon, contentDescription = null, tint = textColor, modifier = Modifier.size(18.dp))
+            Text(text = label, style = TvPlayerType.Button, color = textColor, maxLines = 1)
+        }
     }
 }

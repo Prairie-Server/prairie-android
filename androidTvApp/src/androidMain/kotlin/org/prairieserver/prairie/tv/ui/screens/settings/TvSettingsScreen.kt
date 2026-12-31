@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.focus.focusProperties
@@ -1690,6 +1692,7 @@ private fun TvPlaybackSettingsPane(
             title = UseProfileSettingsCopy.confirmTitle,
             message = UseProfileSettingsCopy.confirmMessage,
             confirmLabel = UseProfileSettingsCopy.confirmButton,
+            confirmIcon = Icons.Filled.RestartAlt,
             onConfirm = {
                 confirmingReset = false
                 onResetPlaybackOverrides()
@@ -2288,6 +2291,7 @@ private fun TvSubtitleSettingsPane(
             title = stringResource(CommonR.string.settings_subtitles_resetTitle),
             message = stringResource(CommonR.string.settings_subtitles_resetMessage),
             confirmLabel = stringResource(CommonR.string.settings_subtitles_resetConfirm),
+            confirmIcon = Icons.Filled.RestartAlt,
             onConfirm = {
                 showResetConfirmation = false
                 onResetSubtitleAppearance()
@@ -2762,6 +2766,7 @@ internal fun TvSettingsConfirmDialog(
     title: String,
     message: String,
     confirmLabel: String,
+    confirmIcon: ImageVector,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     destructive: Boolean = true,
@@ -2773,9 +2778,10 @@ internal fun TvSettingsConfirmDialog(
         message = message,
         onDismissRequest = onDismiss,
         actions = listOf(
-            TvDialogAction(label = stringResource(CommonR.string.common_cancel), onClick = onDismiss),
+            TvDialogAction(label = stringResource(CommonR.string.common_cancel), icon = Icons.Filled.Close, onClick = onDismiss),
             TvDialogAction(
                 label = confirmLabel,
+                icon = confirmIcon,
                 onClick = onConfirm,
                 style = if (destructive) TvDialogActionStyle.Destructive else TvDialogActionStyle.Primary,
             ),

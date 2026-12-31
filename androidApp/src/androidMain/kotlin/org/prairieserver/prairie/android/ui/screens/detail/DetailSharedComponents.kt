@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.detail
 
+import androidx.compose.material.icons.filled.Replay
 import org.prairieserver.prairie.android.ui.metadata.*
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.displayUppercase
@@ -1727,6 +1728,7 @@ fun HeroActionStack(
             onDismissRequest = { showResumeDialog = false },
             actions = listOf(
                 PrairieDialogAction(
+                    icon = Icons.Default.PlayArrow,
                     label = stringResource(CommonR.string.detail_resumeDialog_resume),
                     style = PrairieDialogActionStyle.Primary,
                     onClick = {
@@ -1735,6 +1737,7 @@ fun HeroActionStack(
                     },
                 ),
                 PrairieDialogAction(
+                    icon = Icons.Default.Replay,
                     label = stringResource(CommonR.string.detail_resumeDialog_playFromBeginning),
                     onClick = {
                         showResumeDialog = false

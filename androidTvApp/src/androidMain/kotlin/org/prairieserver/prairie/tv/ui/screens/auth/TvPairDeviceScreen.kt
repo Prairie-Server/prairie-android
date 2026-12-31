@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
@@ -182,7 +183,11 @@ fun TvPairDeviceScreen(
                 )
                 if (error == DevicePairingError.SignInFirst) {
                     Spacer(Modifier.height(12.dp))
-                    Button(onClick = onSignIn) { Text(stringResource(CommonR.string.common_signIn)) }
+                    Button(onClick = onSignIn) {
+                        Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(CommonR.string.common_signIn))
+                    }
                 }
             }
 
@@ -252,6 +257,8 @@ fun TvPairDeviceScreen(
                     onClick = onDone,
                     modifier = Modifier.focusRequester(doneFocus),
                 ) {
+                    Icon(Icons.Default.Check, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
                     Text(stringResource(CommonR.string.common_done))
                 }
             }

@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.tv.ui.screens.watchparty
 
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.SwapHoriz
 import org.prairieserver.prairie.common.watchparty.watchPartyTime
 import org.prairieserver.prairie.common.i18n.text
 import androidx.compose.foundation.BorderStroke
@@ -346,6 +349,7 @@ internal fun TvWatchPartyRoomView(
                     if (resume != null) {
                         TvPartyButton(
                             label = stringResource(CommonR.string.watchParty_next_restart),
+                            icon = Icons.Filled.Replay,
                             kind = TvPartyButtonKind.Secondary,
                             state = startState,
                             onClick = actions.onRestart,
@@ -479,6 +483,7 @@ private fun PrimaryButton(
     when (primary) {
         WatchPartyPrimaryAction.ChooseTitle -> TvPartyButton(
             label = stringResource(if (hasSelection) CommonR.string.watchParty_button_changeTitle else CommonR.string.watchParty_button_chooseTitle),
+            icon = if (hasSelection) Icons.Filled.SwapHoriz else Icons.Filled.Movie,
             onClick = actions.onChooseTitle,
             state = TvControlState.transient(eligibility.canStage),
             modifier = modifier,
@@ -529,6 +534,7 @@ private fun SecondaryButton(
     when (secondary) {
         WatchPartySecondaryAction.ChangeTitle -> TvPartyButton(
             label = stringResource(CommonR.string.watchParty_button_changeTitle),
+            icon = Icons.Filled.SwapHoriz,
             kind = TvPartyButtonKind.Secondary,
             onClick = actions.onChooseTitle,
             state = TvControlState.transient(eligibility.canStage),
@@ -1012,6 +1018,7 @@ internal fun TvWatchPartyInvitePage(
                     }
                     TvPartyButton(
                         label = stringResource(CommonR.string.common_done),
+                        icon = Icons.Filled.Check,
                         kind = TvPartyButtonKind.Secondary,
                         onClick = onDismiss,
                         modifier = Modifier.focusRequester(doneFocus),

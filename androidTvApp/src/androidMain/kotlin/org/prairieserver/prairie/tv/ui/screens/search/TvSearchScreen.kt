@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.tv.ui.screens.search
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material.icons.filled.Refresh
+import androidx.tv.material3.Icon
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.UiText
 import org.prairieserver.prairie.common.i18n.text
@@ -1363,6 +1366,8 @@ private fun SearchFeedbackMessage(
                         ),
                     contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp),
                 ) {
+                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text(actionLabel, style = MaterialTheme.typography.labelLarge)
                 }
             }

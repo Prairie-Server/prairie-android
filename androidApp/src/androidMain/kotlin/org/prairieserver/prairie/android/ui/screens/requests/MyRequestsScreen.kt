@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.requests
 
+import androidx.compose.material.icons.filled.Delete
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenuItem
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenu
 import org.prairieserver.prairie.common.requests.rememberRequestRouter
@@ -148,6 +149,7 @@ fun MyRequestsScreen(
 
     removeTarget?.let { record ->
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Delete,
             title = stringResource(CommonR.string.requests_remove_title),
             body = stringResourceWithNames(CommonR.string.requests_remove_message, record.title),
             confirmLabel = stringResource(CommonR.string.requests_remove_confirm),

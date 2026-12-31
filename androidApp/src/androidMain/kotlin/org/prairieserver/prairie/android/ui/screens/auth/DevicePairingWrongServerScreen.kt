@@ -7,13 +7,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
 import androidx.compose.ui.Alignment
@@ -41,6 +47,7 @@ fun DevicePairingWrongServerScreen(
         title = stringResource(CommonR.string.companion_wrongServer_title),
         body = stringResourceWithNames(CommonR.string.companion_wrongServer_body, serverName),
         primaryLabel = stringResourceWithNames(CommonR.string.companion_wrongServer_switch, serverName),
+        primaryIcon = Icons.Default.SwapHoriz,
         onPrimary = onSwitch,
         onCancel = onCancel,
     )
@@ -57,6 +64,7 @@ fun DevicePairingUnknownServerScreen(
         title = stringResource(CommonR.string.companion_unknownServer_title),
         body = stringResourceWithNames(CommonR.string.companion_unknownServer_body, origin),
         primaryLabel = stringResource(CommonR.string.companion_unknownServer_add),
+        primaryIcon = Icons.Default.Add,
         onPrimary = onAddServer,
         onCancel = onCancel,
     )
@@ -67,6 +75,7 @@ private fun DevicePairingNoticeStage(
     title: String,
     body: String,
     primaryLabel: String,
+    primaryIcon: ImageVector,
     onPrimary: () -> Unit,
     onCancel: () -> Unit,
 ) {
@@ -105,13 +114,13 @@ private fun DevicePairingNoticeStage(
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = AuthColors.Primary),
             ) {
-                Text(text = primaryLabel)
+                ButtonLabel(primaryIcon, primaryLabel)
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
             OutlinedButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
-                Text(text = stringResource(CommonR.string.common_cancel))
+                ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.common_cancel))
             }
         }
     }

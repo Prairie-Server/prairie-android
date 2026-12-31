@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -61,7 +65,7 @@ fun TvDiagnosticsReportScreen(
                     stringResource(CommonR.string.diagnostics_report_sentBody),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                TvDiagnosticsAction(label = stringResource(CommonR.string.common_done), onClick = onBack)
+                TvDiagnosticsAction(label = stringResource(CommonR.string.common_done), icon = Icons.Filled.Check, onClick = onBack)
             }
         } else if (report == null) {
             if (uploading) {
@@ -140,6 +144,7 @@ fun TvDiagnosticsReportScreen(
                                         CommonR.string.diagnostics_consent_confirm
                                     },
                                 ),
+                                icon = Icons.AutoMirrored.Filled.Send,
                                 enabled = state.availability == DiagnosticsAvailabilityUi.AVAILABLE && !uploading,
                                 onClick = {
                                     uploading = true
@@ -166,6 +171,7 @@ fun TvDiagnosticsReportScreen(
                             )
                             TvDiagnosticsAction(
                                 label = stringResource(CommonR.string.diagnostics_erase_confirm),
+                                icon = Icons.Filled.Delete,
                                 enabled = !uploading,
                                 onClick = { confirmDelete = true },
                                 modifier = Modifier.weight(1f),
@@ -187,6 +193,7 @@ fun TvDiagnosticsReportScreen(
                 },
             ),
             confirmLabel = stringResource(CommonR.string.diagnostics_erase_confirm),
+            confirmIcon = Icons.Filled.Delete,
             onConfirm = {
                 confirmDelete = false
                 viewModel.delete(report.id, onBack)

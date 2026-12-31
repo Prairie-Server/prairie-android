@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Person
@@ -123,6 +124,7 @@ fun TvSetupScreen(
                 state.error?.let { TvMarqueeErrorText(it.text(), Modifier.width(380.dp).padding(top = 8.dp)) }
                 TvMarqueeButton(
                     text = stringResource(if (state.isLoading) CommonR.string.tvSignIn_form_creatingAccount else CommonR.string.account_create_submit),
+                    icon = Icons.Filled.PersonAdd,
                     onClick = viewModel::onCreateAccountClick,
                     isLoading = state.isLoading,
                     enabled = !state.isLoading,

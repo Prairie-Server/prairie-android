@@ -15,6 +15,14 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -210,13 +218,13 @@ internal fun PartyCountdown(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.padding(top = 8.dp),
                 ) {
-                    CountdownButton(stringResource(R.string.watchParty_next_playNow), !tv, enabled, Modifier.focusRequester(focus)) {
+                    CountdownButton(stringResource(R.string.watchParty_next_playNow), Icons.Default.PlayArrow, !tv, enabled, Modifier.focusRequester(focus)) {
                         onAction(CountdownChoice.PlayNow)
                     }
-                    CountdownButton(stringResource(R.string.watchParty_next_cancel), false, enabled) { onAction(CountdownChoice.Cancel) }
-                    if (tv) CountdownButton(changeTitle, false, enabled) { onAction(CountdownChoice.ChangeTitle) }
+                    CountdownButton(stringResource(R.string.watchParty_next_cancel), Icons.Default.Close, false, enabled) { onAction(CountdownChoice.Cancel) }
+                    if (tv) CountdownButton(changeTitle, Icons.Default.SwapHoriz, false, enabled) { onAction(CountdownChoice.ChangeTitle) }
                 }
-                if (!tv) CountdownButton(changeTitle, false, enabled) { onAction(CountdownChoice.ChangeTitle) }
+                if (!tv) CountdownButton(changeTitle, Icons.Default.SwapHoriz, false, enabled) { onAction(CountdownChoice.ChangeTitle) }
             }
         }
     }
@@ -226,24 +234,30 @@ internal fun PartyCountdown(
 @Composable
 private fun CountdownButton(
     label: String,
+    icon: ImageVector,
     primary: Boolean,
     enabled: Boolean,
     modifier: Modifier = Modifier,
     action: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    BasicText(
-        label,
-        style = TextStyle(
-            color = if (focused || primary) Color.Black else Color.White,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold,
-        ),
+    val content = if (focused || primary) Color.Black else Color.White
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
         modifier = modifier.onFocusChanged { focused = it.isFocused }
             .background(if (focused || primary) Color.White else Color(0xFF303440), RoundedCornerShape(30.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = action)
             .padding(horizontal = 22.dp, vertical = 14.dp),
-    )
+    ) {
+        Image(
+            imageVector = icon,
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(content),
+            modifier = Modifier.size(18.dp),
+        )
+        BasicText(label, style = TextStyle(color = content, fontSize = 16.sp, fontWeight = FontWeight.SemiBold))
+    }
 }
 
 @Composable

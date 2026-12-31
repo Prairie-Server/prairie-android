@@ -480,7 +480,7 @@ internal fun WatchPartyButton(
     modifier: Modifier = Modifier,
     kind: WatchPartyButtonKind = WatchPartyButtonKind.Primary,
     enabled: Boolean = true,
-    icon: ImageVector? = null,
+    icon: ImageVector,
     // A caller that fixes the button's height keeps it to one line.
     maxLines: Int = 2,
     trailing: (@Composable RowScope.() -> Unit)? = null,
@@ -509,10 +509,8 @@ internal fun WatchPartyButton(
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-        }
+        Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(8.dp))
         // Two centred lines, so a longer translation such as "Iniciar una Watch
         // Party con votación de todos" wraps instead of ellipsizing.
         Text(

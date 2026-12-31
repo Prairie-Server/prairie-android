@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
@@ -43,6 +45,7 @@ fun TvErrorScreen(
     // Optional secondary action, e.g. the "Try Anyway" escape hatch shown when
     // the server is unreachable (issue #33).
     secondaryActionLabel: String? = null,
+    secondaryActionIcon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
     onSecondaryAction: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -81,6 +84,8 @@ fun TvErrorScreen(
                     onClick = onSecondaryAction,
                     contentPadding = PaddingValues(horizontal = 32.dp, vertical = 12.dp),
                 ) {
+                    Icon(imageVector = secondaryActionIcon, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(secondaryActionLabel, style = MaterialTheme.typography.labelLarge)
                 }
             }

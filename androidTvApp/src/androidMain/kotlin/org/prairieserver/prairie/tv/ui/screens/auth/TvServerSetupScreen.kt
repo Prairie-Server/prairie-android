@@ -13,9 +13,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.Circle
+import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Tag
@@ -51,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
@@ -193,6 +200,7 @@ fun TvServerSetupScreen(
             confirmButton = {
                 TvMarqueeButton(
                     text = stringResource(CommonR.string.setup_cleartext_connect),
+                    icon = Icons.AutoMirrored.Filled.ArrowForward,
                     onClick = viewModel::confirmCleartextConnection,
                     enabled = !state.isLoading,
                 )
@@ -200,6 +208,7 @@ fun TvServerSetupScreen(
             dismissButton = {
                 TvMarqueeButton(
                     text = stringResource(CommonR.string.common_cancel),
+                    icon = Icons.Filled.Close,
                     onClick = viewModel::cancelCleartextConnection,
                     kind = TvMarqueeButtonKind.Plain,
                 )
@@ -399,11 +408,13 @@ private fun AddressEntry(
             Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
                 TvMarqueeButton(
                     text = stringResource(if (state.isLoading) CommonR.string.setup_connecting else CommonR.string.common_connect),
+                    icon = Icons.AutoMirrored.Filled.ArrowForward,
                     onClick = connect,
                     isLoading = state.isLoading,
                 )
                 TvMarqueeButton(
                     text = stringResource(CommonR.string.common_back),
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     onClick = onBack,
                     kind = TvMarqueeButtonKind.Plain,
                 )
@@ -449,6 +460,9 @@ private fun FoundServerRows(
                     kind = TvMarqueeButtonKind.Glass,
                     isLoading = state.isLoading && state.connectingServerUrl == server.url,
                     modifier = Modifier.semantics { contentDescription = rowDescription },
+                    icon = { ink ->
+                        Icon(Icons.Outlined.Dns, contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
+                    },
                 ) { ink ->
                     Text(server.name, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
@@ -489,7 +503,7 @@ private fun AdvancedOptions(
                 onClick = { if (!state.isLoading) onSchemeSelected(scheme) },
                 kind = TvMarqueeButtonKind.Glass,
                 compact = true,
-                icon = if (selected) Icons.Filled.Check else null,
+                icon = if (selected) Icons.Filled.Check else Icons.Outlined.Circle,
                 modifier = Modifier.semantics { this.selected = selected },
             )
         }

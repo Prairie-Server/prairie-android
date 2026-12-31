@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -222,6 +223,7 @@ fun EditProfileScreen(
                 Spacer(modifier = Modifier.height(32.dp))
 
                 PrairieButton(
+                    icon = Icons.Default.Save,
                     text = stringResource(CommonR.string.profiles_edit_save),
                     onClick = viewModel::onSaveClick,
                     isLoading = state.isSaving,

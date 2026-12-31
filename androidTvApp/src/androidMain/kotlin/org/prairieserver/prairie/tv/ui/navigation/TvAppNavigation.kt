@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.tv.ui.navigation
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.res.stringResource
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.tv.ui.screens.boxset.TvBoxSetScreen
@@ -2296,10 +2299,12 @@ fun TvAppNavigation(
             actions = listOf(
                 org.prairieserver.prairie.tv.ui.components.TvDialogAction(
                     label = stringResource(CommonR.string.shell_notice_ok),
+                    icon = Icons.Filled.Check,
                     onClick = notice.onDismiss,
                 ),
                 org.prairieserver.prairie.tv.ui.components.TvDialogAction(
                     label = notice.actionLabel,
+                    icon = Icons.Filled.Refresh,
                     onClick = notice.onAction,
                     style = org.prairieserver.prairie.tv.ui.components.TvDialogActionStyle.Primary,
                 ),

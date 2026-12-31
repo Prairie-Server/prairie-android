@@ -182,6 +182,7 @@ internal fun WatchPartyInviteSheet(
                 }
             }
             WatchPartyButton(
+                icon = Icons.Default.Check,
                 text = stringResource(CommonR.string.common_done),
                 kind = WatchPartyButtonKind.Secondary,
                 onClick = onDismiss,

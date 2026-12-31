@@ -155,6 +155,7 @@ fun ServerSetupScreen(
 
     state.pendingCleartextUrl?.let { origin ->
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Link,
             title = stringResource(CommonR.string.setup_cleartext_title),
             body = stringResourceWithNames(CommonR.string.setup_cleartext_body, ServerBranding.hostLabel(origin)),
             confirmLabel = stringResource(CommonR.string.setup_cleartext_connect),

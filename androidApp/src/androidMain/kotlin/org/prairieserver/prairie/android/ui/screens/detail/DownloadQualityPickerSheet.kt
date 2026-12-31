@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -25,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.util.formatBytes
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.model.download.DownloadQuality
@@ -127,7 +129,7 @@ fun DownloadQualityPickerSheet(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             ) {
-                Text(stringResource(CommonR.string.common_cancel))
+                ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.common_cancel))
             }
         }
     }

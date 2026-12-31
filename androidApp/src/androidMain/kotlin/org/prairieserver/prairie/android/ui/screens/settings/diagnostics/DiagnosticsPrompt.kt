@@ -1,5 +1,10 @@
 package org.prairieserver.prairie.android.ui.screens.settings.diagnostics
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.DoneAll
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +32,7 @@ fun DiagnosticsPromptDialog(
     var confirmAlways by remember { mutableStateOf(false) }
     if (confirmAlways && allowAlwaysSend && canManageConsent) {
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Send,
             title = stringResource(CommonR.string.diagnostics_alwaysSend_title),
             body = stringResource(CommonR.string.diagnostics_alwaysSend_promptBody),
             confirmLabel = stringResource(CommonR.string.diagnostics_alwaysSend_action),
@@ -51,10 +57,10 @@ fun DiagnosticsPromptDialog(
             val alwaysSend = stringResource(CommonR.string.diagnostics_alwaysSend_action)
             val dontSend = stringResource(CommonR.string.diagnostics_prompt_dontSend)
             buildList {
-                add(PrairieDialogAction(review, onReview, PrairieDialogActionStyle.Primary))
-                add(PrairieDialogAction(send, onSend))
-                if (allowAlwaysSend && canManageConsent) add(PrairieDialogAction(alwaysSend, { confirmAlways = true }))
-                add(PrairieDialogAction(dontSend, onDontSend))
+                add(PrairieDialogAction(review, onReview, Icons.Default.Visibility, PrairieDialogActionStyle.Primary))
+                add(PrairieDialogAction(send, onSend, Icons.Default.Send))
+                if (allowAlwaysSend && canManageConsent) add(PrairieDialogAction(alwaysSend, { confirmAlways = true }, Icons.Default.DoneAll))
+                add(PrairieDialogAction(dontSend, onDontSend, Icons.Default.Block))
             }
         },
     )

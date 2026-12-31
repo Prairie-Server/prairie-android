@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -408,6 +410,7 @@ fun SettingsDownloadsScreen(
 
     if (showRemoveAllDownloadsConfirm) {
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Delete,
             title = stringResource(CommonR.string.settings_downloads_removeAllConfirm_title),
             body = stringResource(
                 CommonR.string.settings_downloads_removeAllConfirm_body,

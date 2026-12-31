@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.tv.ui.screens.requests
 
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import org.prairieserver.prairie.common.i18n.UiText
 import org.prairieserver.prairie.common.i18n.text
 import androidx.compose.runtime.rememberCoroutineScope
@@ -232,9 +234,10 @@ fun TvRequestsPage(
             message = stringResourceWithNames(CommonR.string.requests_remove_message, record.title),
             onDismissRequest = { removeTarget = null },
             actions = listOf(
-                TvDialogAction(label = stringResource(CommonR.string.requests_remove_keep), onClick = { removeTarget = null }),
+                TvDialogAction(label = stringResource(CommonR.string.requests_remove_keep), icon = Icons.Filled.Close, onClick = { removeTarget = null }),
                 TvDialogAction(
                     label = stringResource(CommonR.string.requests_remove_confirm),
+                    icon = Icons.Filled.Delete,
                     onClick = {
                         removeTarget = null
                         // The hub's list shows the row; it re-reads unless the removal is confirmed.
@@ -818,9 +821,13 @@ private fun TvRequestActionDialog(
         title = record.title,
         message = RequestProgress.of(record).longText.text(),
         onDismissRequest = onDismiss,
-        actions = listOf(TvDialogAction(label = stringResource(CommonR.string.requests_actionDialog_close), onClick = onDismiss)) + actions.map { action ->
+        actions = listOf(TvDialogAction(label = stringResource(CommonR.string.requests_actionDialog_close), icon = Icons.Filled.Close, onClick = onDismiss)) + actions.map { action ->
             TvDialogAction(
                 label = action.title(),
+                icon = when (action) {
+                    TvRequestAction.Cancel -> Icons.Filled.Close
+                    TvRequestAction.Remove -> Icons.Filled.Delete
+                },
                 onClick = { onAction(action, record) },
                 style = when (action) {
                     TvRequestAction.Cancel, TvRequestAction.Remove -> TvDialogActionStyle.Destructive

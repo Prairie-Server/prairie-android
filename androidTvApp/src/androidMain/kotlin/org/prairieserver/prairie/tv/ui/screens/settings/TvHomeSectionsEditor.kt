@@ -9,17 +9,23 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.CallSplit
+import androidx.compose.material.icons.automirrored.filled.MergeType
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Visibility
@@ -231,11 +237,13 @@ internal fun TvHomeSectionsEditor(
                         }
                         HomeSectionsControlButton(
                             label = if (isEditing) stringResource(CommonR.string.settings_homeSections_doneEditing) else stringResource(CommonR.string.settings_homeSections_edit),
+                            icon = if (isEditing) Icons.Filled.Check else Icons.Filled.Edit,
                             onClick = { isEditing = !isEditing },
                             enabled = rows.size >= 2,
                         )
                         HomeSectionsControlButton(
                             label = stringResource(CommonR.string.common_done),
+                            icon = Icons.Filled.Check,
                             onClick = ::close,
                             focusRequester = doneFocusRequester,
                         )
@@ -276,6 +284,7 @@ internal fun TvHomeSectionsEditor(
                                                     if (separate) CommonR.string.settingsManifest_ui_next_up_mode_option_separate
                                                     else CommonR.string.settingsManifest_ui_next_up_mode_option_combined,
                                                 ),
+                                                icon = if (separate) Icons.AutoMirrored.Filled.CallSplit else Icons.AutoMirrored.Filled.MergeType,
                                                 onClick = viewModel::toggleNextUp,
                                             )
                                         }
@@ -450,9 +459,9 @@ private fun HomeSectionEditorRow(
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun HomeSectionsControlButton(
+    icon: ImageVector,
     onClick: () -> Unit,
     label: String? = null,
-    icon: ImageVector? = null,
     contentDescription: String? = null,
     enabled: Boolean = true,
     compact: Boolean = false,
@@ -508,13 +517,11 @@ private fun HomeSectionsControlButton(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center,
             ) {
-                icon?.let {
-                    Icon(
-                        imageVector = it,
-                        contentDescription = contentDescription,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
+                Icon(
+                    imageVector = icon,
+                    contentDescription = contentDescription,
+                    modifier = Modifier.size(18.dp),
+                )
             }
         } else {
             Row(
@@ -529,14 +536,13 @@ private fun HomeSectionsControlButton(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
-                if (icon != null) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = contentDescription,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
+                Icon(
+                    imageVector = icon,
+                    contentDescription = contentDescription,
+                    modifier = Modifier.size(18.dp),
+                )
                 if (label != null) {
+                    Spacer(Modifier.width(6.dp))
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelLarge.copy(

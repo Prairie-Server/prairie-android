@@ -1,6 +1,9 @@
 package org.prairieserver.prairie.android.ui.navigation
 
 import android.widget.Toast
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Refresh
 import org.prairieserver.prairie.android.ui.metadata.*
 import org.prairieserver.prairie.common.R as CommonR
 import androidx.compose.ui.res.stringResource
@@ -2484,11 +2487,12 @@ fun AppNavigation(
             onDismissRequest = notice.onDismiss,
             actions = listOf(
                 org.prairieserver.prairie.android.ui.components.PrairieDialogAction(
+                    icon = Icons.Default.Refresh,
                     label = notice.actionLabel,
                     onClick = notice.onAction,
                     style = org.prairieserver.prairie.android.ui.components.PrairieDialogActionStyle.Primary,
                 ),
-                org.prairieserver.prairie.android.ui.components.PrairieDialogAction(label = stringResource(CommonR.string.shell_notice_ok), onClick = notice.onDismiss),
+                org.prairieserver.prairie.android.ui.components.PrairieDialogAction(icon = Icons.Default.Check, label = stringResource(CommonR.string.shell_notice_ok), onClick = notice.onDismiss),
             ),
         )
     }

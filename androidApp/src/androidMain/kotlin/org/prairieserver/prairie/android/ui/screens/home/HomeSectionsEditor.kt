@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
@@ -50,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.koin.compose.viewmodel.koinViewModel
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.components.EmptyStateView
 import org.prairieserver.prairie.android.ui.components.ErrorView
 import org.prairieserver.prairie.android.ui.components.PrairieTopBar
@@ -193,7 +195,7 @@ private fun HomeSectionReorderList(
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = onToggleNextUp) {
-                        Text(stringResource(
+                        ButtonLabel(Icons.Default.Tune, stringResource(
                             if (separateNextUp) CommonR.string.settingsManifest_ui_next_up_mode_option_separate
                             else CommonR.string.settingsManifest_ui_next_up_mode_option_combined,
                         ))

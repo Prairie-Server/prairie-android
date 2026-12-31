@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.android.ui.screens.downloads
 
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.navigation.ReportBottomNavPageTop
 import org.prairieserver.prairie.android.ui.components.ReportTabHeaderScrim
 import org.prairieserver.prairie.android.ui.components.PrairieDialogActionStyle
@@ -310,6 +311,7 @@ fun DownloadsScreen(
 
     pendingBulkDelete?.let { (ids, _) ->
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Delete,
             title = stringResource(CommonR.string.downloads_bulk_title),
             // English never prints the count, but Croatian and Ukrainian do: their
             // `one` form also covers 21, 31, ..., so the count goes in as an argument.
@@ -337,6 +339,7 @@ fun DownloadsScreen(
                 if (plan.count > 0) {
                     add(
                         PrairieDialogAction(
+                            icon = Icons.Default.Delete,
                             label = stringResource(CommonR.string.downloads_reclaim_confirm),
                             onClick = viewModel::reclaimWatched,
                             style = PrairieDialogActionStyle.Destructive,
@@ -348,6 +351,7 @@ fun DownloadsScreen(
                     PrairieDialogAction(
                         stringResource(if (plan.count == 0) CommonR.string.downloads_reclaim_close else CommonR.string.common_cancel),
                         viewModel::clearReclaimPlan,
+                        Icons.Default.Close,
                     ),
                 )
             },
@@ -547,7 +551,8 @@ private fun MonitoredDownloadsCard(
                 onClick = onRunNow,
                 enabled = subscriptions.isNotEmpty() && !isRunning,
             ) {
-                Text(
+                ButtonLabel(
+                    Icons.Default.Refresh,
                     stringResource(
                         if (isRunning) CommonR.string.downloads_monitored_checking else CommonR.string.downloads_monitored_checkNow,
                     ),

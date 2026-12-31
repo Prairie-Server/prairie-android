@@ -1,5 +1,11 @@
 package org.prairieserver.prairie.tv.ui.screens.browse
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.tv.material3.Icon
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.text
 import androidx.compose.foundation.BorderStroke
@@ -401,6 +407,7 @@ private fun FilterRow(
     ) {
         FilterEntryButton(
             label = stringResource(CommonR.string.library_filterPill),
+            icon = Icons.Filled.FilterList,
             onClick = onOpenFilters,
             modifier = filterOpenerModifier,
         )
@@ -419,6 +426,7 @@ private fun FilterRow(
 @Composable
 private fun FilterEntryButton(
     label: String,
+    icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -453,14 +461,20 @@ private fun FilterEntryButton(
         ),
         modifier = modifier,
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleSmall,
-            color = foreground,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
+        Row(
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp),
-        )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(imageVector = icon, contentDescription = null, tint = foreground, modifier = Modifier.size(18.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleSmall,
+                color = foreground,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+            )
+        }
     }
 }
 

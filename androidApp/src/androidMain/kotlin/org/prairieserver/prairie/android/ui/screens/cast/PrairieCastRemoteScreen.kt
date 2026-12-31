@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.cast
 
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SwapHoriz
 import org.prairieserver.prairie.android.ui.screens.player.mobileVideoGravityLabel
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
 import org.prairieserver.prairie.android.ui.components.LeftToRight
@@ -243,6 +245,7 @@ fun PrairieCastRemoteScreen(
     state.pendingReplace?.let { pending ->
         val replaceText = PrairieCastResourceReplaceText(LocalResources.current)
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.SwapHoriz,
             title = stringResource(CommonR.string.remote_replace_title),
             body = pending.message(replaceText),
             confirmLabel = pending.confirmLabel(replaceText),
@@ -259,6 +262,7 @@ fun PrairieCastRemoteScreen(
             showBatteryPrompt = false
         }
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Settings,
             title = stringResource(CommonR.string.remote_battery_title),
             body = stringResource(CommonR.string.remote_battery_message),
             confirmLabel = stringResource(CommonR.string.remote_battery_settings),

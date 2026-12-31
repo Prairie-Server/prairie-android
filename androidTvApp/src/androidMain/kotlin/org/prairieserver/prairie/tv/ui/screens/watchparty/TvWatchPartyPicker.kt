@@ -1,5 +1,9 @@
 package org.prairieserver.prairie.tv.ui.screens.watchparty
 
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -384,6 +388,7 @@ private fun TvWatchPartyPickerContent(
                 if (state.undo != null) {
                     TvPartyButton(
                         label = stringResource(CommonR.string.watchParty_next_undo),
+                        icon = Icons.AutoMirrored.Filled.Undo,
                         kind = TvPartyButtonKind.Secondary,
                         state = TvControlState.transient(state.canHide),
                         onClick = { viewModel.undoHide(membership) },
@@ -394,6 +399,7 @@ private fun TvWatchPartyPickerContent(
                 if (searching) {
                     TvPartyButton(
                         label = stringResource(CommonR.string.watchParty_picker_clearSearch),
+                        icon = Icons.Filled.Close,
                         kind = TvPartyButtonKind.Secondary,
                         onClick = {
                             pendingSeries?.cancel()
@@ -446,6 +452,7 @@ private fun TvWatchPartyPickerContent(
                             TvPartyBanner(message = message.text(), warning = true)
                             TvPartyButton(
                                 label = stringResource(CommonR.string.common_tryAgain),
+                                icon = Icons.Filled.Refresh,
                                 kind = TvPartyButtonKind.Secondary,
                                 onClick = viewModel::loadRows,
                             )
@@ -643,11 +650,13 @@ private fun TvPickerConfirmation(
                 )
                 if (onOpenSeries != null) TvPartyButton(
                     label = stringResource(CommonR.string.watchParty_confirm_allEpisodes),
+                    icon = Icons.AutoMirrored.Filled.List,
                     kind = TvPartyButtonKind.Secondary,
                     onClick = onOpenSeries,
                 )
                 if (onHide != null) TvPartyButton(
                     label = stringResource(CommonR.string.watchParty_next_hide),
+                    icon = Icons.Filled.VisibilityOff,
                     kind = TvPartyButtonKind.Secondary,
                     onClick = onHide,
                 )

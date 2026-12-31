@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -184,6 +186,7 @@ fun TvAccountsScreen(
             actions = listOf(
                 TvDialogAction(
                     label = stringResource(CommonR.string.account_signInAgain),
+                    icon = Icons.AutoMirrored.Filled.Login,
                     onClick = {
                         openAccount = null
                         viewModel.onSignInAgain(account)
@@ -191,6 +194,7 @@ fun TvAccountsScreen(
                 ),
                 TvDialogAction(
                     label = stringResource(CommonR.string.settings_signOut),
+                    icon = Icons.AutoMirrored.Filled.Logout,
                     onClick = {
                         openAccount = null
                         confirmSignOut = account
