@@ -25,6 +25,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Icon
@@ -193,11 +196,13 @@ private fun BufferingQualityPillSlot(
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     BufferingPillAction(
+                        icon = Icons.Default.ArrowDownward,
                         label = stringResource(CommonR.string.bufferingQuality_prompt_lower),
                         primary = true,
                         onClick = onLower,
                     )
                     BufferingPillAction(
+                        icon = Icons.Default.Check,
                         label = stringResource(CommonR.string.bufferingQuality_prompt_keep),
                         primary = false,
                         onClick = onKeep,
@@ -214,6 +219,7 @@ private fun BufferingQualityPillSlot(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 BufferingPillAction(
+                    icon = Icons.Default.Restore,
                     label = stringResource(CommonR.string.bufferingQuality_restore),
                     primary = true,
                     onClick = onRestore,
@@ -256,6 +262,7 @@ private fun BufferingPillCard(
 @Composable
 private fun BufferingPillAction(
     label: String,
+    icon: ImageVector,
     primary: Boolean,
     onClick: () -> Unit,
 ) {
@@ -269,11 +276,19 @@ private fun BufferingPillAction(
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        Text(
-            text = label,
-            color = if (primary) Color.Black else Color.White,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
+        val content = if (primary) Color.Black else Color.White
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
+            Text(
+                text = label,
+                color = content,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+        }
     }
 }

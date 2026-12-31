@@ -1,5 +1,9 @@
 package org.prairieserver.prairie.android.ui.screens.player
 
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Translate
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenuItem
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenu
 import androidx.compose.foundation.background
@@ -148,7 +152,7 @@ fun AiTranslateSheet(
                             onClick = onCancelJob,
                             modifier = Modifier.padding(top = 12.dp),
                         ) {
-                            Text(stringResource(CommonR.string.common_cancel))
+                            ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.common_cancel))
                         }
                     }
                 }
@@ -278,7 +282,8 @@ fun AiTranslateSheet(
                                 color = PlayerChrome.Ink,
                             )
                         } else {
-                            Text(
+                            ButtonLabel(
+                                if (mode == AiMode.Audio) Icons.Default.AutoAwesome else Icons.Default.Translate,
                                 stringResource(
                                     if (mode == AiMode.Audio) {
                                         CommonR.string.player_aiTranslate_generate

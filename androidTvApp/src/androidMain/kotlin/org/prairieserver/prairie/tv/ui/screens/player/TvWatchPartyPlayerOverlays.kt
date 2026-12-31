@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.tv.ui.screens.player
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Stop
 import org.prairieserver.prairie.common.i18n.uiText
 import org.prairieserver.prairie.common.i18n.text
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
@@ -363,6 +366,7 @@ private fun TvWatchPartyPanel(
             title = stringResource(CommonR.string.watchParty_end_confirmTitle),
             message = stringResource(CommonR.string.player_watchParty_endMessage),
             confirmLabel = stringResource(CommonR.string.player_watchParty_endConfirm),
+            confirmIcon = Icons.Filled.Stop,
             destructive = true,
             onConfirm = {
                 confirmEnd = false
@@ -376,6 +380,7 @@ private fun TvWatchPartyPanel(
             title = stringResource(CommonR.string.player_watchParty_leaveTitle),
             message = stringResource(CommonR.string.player_watchParty_hostLeaveNote),
             confirmLabel = stringResource(CommonR.string.watchParty_options_leave),
+            confirmIcon = Icons.AutoMirrored.Filled.Logout,
             destructive = true,
             onConfirm = {
                 confirmLeave = false

@@ -1,5 +1,11 @@
 package org.prairieserver.prairie.android.ui.screens.player
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Speed
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.player.watchparty.WatchPartyOverlay
 import org.prairieserver.prairie.common.i18n.uiText
 import org.prairieserver.prairie.common.i18n.text
@@ -1952,10 +1958,10 @@ fun PlayerScreen(
                     // Try Anyway escape hatch; generic errors keep the bare message.
                     if (uiState.serverUnreachable) {
                         Button(onClick = { viewModel.retryServerReachability() }) {
-                            Text(stringResource(CommonR.string.common_retry))
+                            ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_retry))
                         }
                         OutlinedButton(onClick = { viewModel.playIgnoringServerReachability() }) {
-                            Text(stringResource(CommonR.string.player_tryAnyway))
+                            ButtonLabel(Icons.Default.PlayArrow, stringResource(CommonR.string.player_tryAnyway))
                         }
                     }
                 }
@@ -2308,8 +2314,8 @@ fun PlayerScreen(
                     TextButton(onClick = {
                         lowerQualityDeclined = true
                         viewModel.lowerRoomQuality()
-                    }) { Text(stringResource(CommonR.string.player_watchParty_lowerQuality)) }
-                    TextButton(onClick = { lowerQualityDeclined = true }) { Text(stringResource(CommonR.string.player_watchParty_lowerQualityDecline)) }
+                    }) { ButtonLabel(Icons.Default.Speed, stringResource(CommonR.string.player_watchParty_lowerQuality)) }
+                    TextButton(onClick = { lowerQualityDeclined = true }) { ButtonLabel(Icons.Default.Close, stringResource(CommonR.string.player_watchParty_lowerQualityDecline)) }
                 }
             }
         }

@@ -113,7 +113,8 @@ fun TvMarqueeButton(
     enabled: Boolean = true,
     compact: Boolean = false,
     focusRequester: FocusRequester? = null,
-    label: @Composable RowScope.(ink: Color) -> Unit,
+    icon: @Composable (ink: Color) -> Unit,
+    label: @Composable RowScope.(ink: Color) -> Unit = {},
 ) {
     var focused by remember { mutableStateOf(false) }
     val reduceMotion = rememberReduceMotion()
@@ -151,7 +152,11 @@ fun TvMarqueeButton(
         horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (isLoading) CircularProgressIndicator(color = ink, strokeWidth = 1.5.dp, modifier = Modifier.size(14.dp))
+        if (isLoading) {
+            CircularProgressIndicator(color = ink, strokeWidth = 1.5.dp, modifier = Modifier.size(14.dp))
+        } else {
+            icon(ink)
+        }
         androidx.compose.runtime.CompositionLocalProvider(
             androidx.tv.material3.LocalTextStyle provides androidx.compose.ui.text.TextStyle(
                 fontSize = if (compact) TvMarqueeMetrics.ButtonFont * 0.85f else TvMarqueeMetrics.ButtonFont,
@@ -172,11 +177,21 @@ fun TvMarqueeButton(
     isLoading: Boolean = false,
     enabled: Boolean = true,
     compact: Boolean = false,
-    icon: ImageVector? = null,
+    icon: ImageVector,
     focusRequester: FocusRequester? = null,
 ) {
-    TvMarqueeButton(onClick, modifier, kind, isLoading, enabled, compact, focusRequester) { ink ->
-        if (icon != null) Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(if (compact) 14.dp else 16.dp))
+    TvMarqueeButton(
+        onClick = onClick,
+        modifier = modifier,
+        kind = kind,
+        isLoading = isLoading,
+        enabled = enabled,
+        compact = compact,
+        focusRequester = focusRequester,
+        icon = { ink ->
+            Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(if (compact) 14.dp else 16.dp))
+        },
+    ) { ink ->
         Text(text, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

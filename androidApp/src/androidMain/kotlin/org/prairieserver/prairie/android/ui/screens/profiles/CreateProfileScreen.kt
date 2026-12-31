@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.android.ui.screens.profiles
 
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Refresh
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.components.PrairieDropdownMenuItem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -137,7 +140,7 @@ fun CreateProfileScreen(
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = viewModel::loadProfiles) {
-                        Text(stringResource(CommonR.string.common_retry), color = AuthColors.Primary)
+                        ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_retry), color = AuthColors.Primary)
                     }
                 }
             }
@@ -221,6 +224,7 @@ fun CreateProfileScreen(
             PrairieButton(
                 text = stringResource(CommonR.string.newProfile_create),
                 onClick = viewModel::onCreateClick,
+                icon = Icons.Default.Add,
                 isLoading = state.isLoading,
             )
 

@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.tv.ui.screens.watchparty
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
 import org.prairieserver.prairie.common.i18n.uiText
 import org.prairieserver.prairie.common.i18n.text
 import android.widget.Toast
@@ -157,6 +159,7 @@ internal fun TvWatchPartyDetailEffects(
                 title = stringResource(CommonR.string.watchParty_select_title),
                 message = stringResourceWithNames(CommonR.string.watchParty_select_bodyTitle, request.item.title),
                 confirmLabel = stringResource(CommonR.string.watchParty_confirm_playForEveryone),
+                confirmIcon = Icons.Filled.PlayArrow,
                 focusConfirm = true,
                 onConfirm = { entry.selectConfirmed = true },
                 onDismiss = { entry.request = null },
@@ -377,6 +380,7 @@ internal fun TvWatchPartyPlayGuardDialog(guard: TvWatchPartyPlayGuard) {
         title = stringResource(CommonR.string.watchParty_soloGuard_title),
         message = stringResource(CommonR.string.watchParty_soloGuard_tvBody),
         confirmLabel = stringResource(CommonR.string.watchParty_soloGuard_confirm),
+        confirmIcon = Icons.Filled.PlayArrow,
         onConfirm = guard::confirm,
         onDismiss = guard::cancel,
     )

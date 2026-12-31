@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.cast
 
+import androidx.compose.material.icons.filled.Check
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -133,7 +135,7 @@ fun PrairieCastTargetPickerSheet(
                 TextButton(
                     onClick = onDismiss,
                     modifier = Modifier.align(Alignment.CenterStart),
-                ) { Text(stringResource(CommonR.string.common_done)) }
+                ) { ButtonLabel(Icons.Default.Check, stringResource(CommonR.string.common_done)) }
                 Text(
                     stringResource(
                         if (launchRequest == null) CommonR.string.cast_picker_remoteControl else CommonR.string.cast_picker_playOnPrairieTv,

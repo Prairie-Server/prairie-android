@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -410,6 +412,7 @@ internal fun TvDiagnosticsSettingsPane(
             title = stringResource(CommonR.string.diagnostics_alwaysSend_title),
             message = stringResource(CommonR.string.diagnostics_alwaysSend_tvBody),
             confirmLabel = stringResource(CommonR.string.diagnostics_alwaysSend_action),
+            confirmIcon = Icons.AutoMirrored.Filled.Send,
             destructive = false,
             onConfirm = {
                 confirmAlways = false

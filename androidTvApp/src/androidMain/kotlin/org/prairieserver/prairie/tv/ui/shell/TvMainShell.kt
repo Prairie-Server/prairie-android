@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.tv.ui.shell
 
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import org.prairieserver.prairie.common.R as CommonR
@@ -1802,6 +1803,7 @@ fun TvMainShell(
 
         if (reachabilityState.status == ServerReachabilityStatus.Unreachable) {
             TvServerOfflinePill(
+                icon = Icons.Filled.Refresh,
                 onRetry = { panelScope.launch { reachabilityMonitor.retryNow() } },
                 modifier = Modifier
                     .align(Alignment.TopCenter)
@@ -2389,6 +2391,7 @@ private fun ProfileDropdownDivider() {
 
 @Composable
 private fun TvServerOfflinePill(
+    icon: ImageVector,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -2411,14 +2414,20 @@ private fun TvServerOfflinePill(
             focusedBorder = Border(border = BorderStroke(1.dp, PrairieOnSurface), shape = pillShape),
         ),
     ) {
-        Text(
-            text = stringResource(CommonR.string.shell_offline_selectToRetry),
+        Row(
             modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Text(
+                text = stringResource(CommonR.string.shell_offline_selectToRetry),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

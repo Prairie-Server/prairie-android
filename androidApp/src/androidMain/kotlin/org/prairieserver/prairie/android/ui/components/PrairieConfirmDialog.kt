@@ -1,5 +1,8 @@
 package org.prairieserver.prairie.android.ui.components
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import org.prairieserver.prairie.common.R as CommonR
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -59,6 +62,7 @@ enum class PrairieDialogActionStyle { Default, Primary, Destructive, Destructive
 data class PrairieDialogAction(
     val label: String,
     val onClick: () -> Unit,
+    val icon: ImageVector,
     val style: PrairieDialogActionStyle = PrairieDialogActionStyle.Default,
     val enabled: Boolean = true,
     /** Takes focus when the dialog opens, for a keyboard or D-pad (touch never shows it). */
@@ -201,13 +205,20 @@ private fun PrairieDialogButton(action: PrairieDialogAction, focusRequester: Foc
             .padding(horizontal = 16.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = action.label,
-            color = textColor,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.Center,
-        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(action.icon, contentDescription = null, tint = textColor, modifier = Modifier.size(18.dp))
+            Text(
+                text = action.label,
+                modifier = Modifier.weight(1f, fill = false),
+                color = textColor,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
@@ -224,8 +235,10 @@ fun PrairieConfirmDialog(
     confirmLabel: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    confirmIcon: ImageVector,
     modifier: Modifier = Modifier,
     dismissLabel: String = stringResource(CommonR.string.common_cancel),
+    dismissIcon: ImageVector = Icons.Default.Close,
     destructive: Boolean = true,
     confirmEnabled: Boolean = true,
     icon: ImageVector? = null,
@@ -239,12 +252,13 @@ fun PrairieConfirmDialog(
         iconTint = if (destructive) PrairieDestructive else PrairieForeground,
         actions = listOf(
             PrairieDialogAction(
+                icon = confirmIcon,
                 label = confirmLabel,
                 onClick = onConfirm,
                 style = if (destructive) PrairieDialogActionStyle.Destructive else PrairieDialogActionStyle.Primary,
                 enabled = confirmEnabled,
             ),
-            PrairieDialogAction(label = dismissLabel, onClick = onDismiss),
+            PrairieDialogAction(icon = dismissIcon, label = dismissLabel, onClick = onDismiss),
         ),
     )
 }

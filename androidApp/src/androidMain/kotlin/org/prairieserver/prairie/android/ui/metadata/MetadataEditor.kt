@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R.string as S
 import org.prairieserver.prairie.common.i18n.*
 import org.prairieserver.prairie.network.apiv2.*
@@ -44,7 +45,7 @@ internal fun ColumnScope.MetadataEditor(panel: Panel) {
     }
     val draft = panel.draft
     if (draft == null) {
-        if (!panel.busy) TextButton(onClick = { retry++ }) { Text(stringResource(S.common_retry)) }
+        if (!panel.busy) TextButton(onClick = { retry++ }) { ButtonLabel(Icons.Default.Refresh, stringResource(S.common_retry)) }
         return
     }
     val locks = draft.locks
@@ -64,7 +65,7 @@ internal fun ColumnScope.MetadataEditor(panel: Panel) {
         Group(S.curation_sectionFieldLocks) {
             val all = draft.supported.all { it in locks }
             TextButton(enabled = !panel.busy, onClick = { draft.supported.forEach { draft.setLock(it, !all) } }) {
-                Text(stringResource(if (all) S.curation_unlockAllAction else S.curation_lockAllAction))
+                ButtonLabel(if (all) Icons.Default.LockOpen else Icons.Default.Lock, stringResource(if (all) S.curation_unlockAllAction else S.curation_lockAllAction))
             }
             draft.supported.sorted().forEach { id ->
                 Toggle(stringResource(lockLabels.getValue(id)), id in locks, !panel.busy) { draft.setLock(id, it) }
@@ -80,7 +81,7 @@ internal fun ColumnScope.MetadataEditor(panel: Panel) {
         TextButton(
             enabled = supported && !panel.busy && !draft.dirty && !refreshActive,
             onClick = { reset = true },
-        ) { Text(stringResource(S.curation_resetToProviderButton), color = if (supported && !draft.dirty) MaterialTheme.colorScheme.error else LocalContentColor.current) }
+        ) { ButtonLabel(Icons.Default.RestartAlt, stringResource(S.curation_resetToProviderButton), color = if (supported && !draft.dirty) MaterialTheme.colorScheme.error else LocalContentColor.current) }
         if (!supported) Text(stringResource(S.curation_resetUnsupported))
     }
     if (invalid != null) Text(stringResource(S.curation_invalidNumber, stringResource(invalid.label)), color = MaterialTheme.colorScheme.error)
@@ -98,7 +99,7 @@ internal fun ColumnScope.MetadataEditor(panel: Panel) {
                 }
             }
         },
-    ) { Text(stringResource(S.common_save)) }
+    ) { ButtonLabel(Icons.Default.Save, stringResource(S.common_save)) }
     if (reset) Confirm(S.curation_resetAlertTitle, stringResource(S.curation_resetAlertMessage), S.curation_resetAlertConfirm, { reset = false }) {
         reset = false
         scope.launch { panel.refresh("reset") }
@@ -219,6 +220,6 @@ private fun Translation(panel: Panel, draft: MetadataDraft) {
                     panel.management.panel = null
                 }
             }
-        }) { Text(stringResource(S.curation_translateStartButton)) }
+        }) { ButtonLabel(Icons.Default.Translate, stringResource(S.curation_translateStartButton)) }
     }
 }

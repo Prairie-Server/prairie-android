@@ -98,10 +98,10 @@ fun MarqueeButton(
     enabled: Boolean = true,
     /** Smaller utility actions (change server, sign out). */
     compact: Boolean = false,
-    icon: ImageVector? = null,
+    icon: ImageVector,
 ) {
-    MarqueeButton(onClick, modifier, kind, fullWidth, isLoading, enabled, compact) { ink ->
-        if (icon != null) Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(if (compact) 16.dp else 18.dp))
+    MarqueeButton(onClick, modifier, kind, fullWidth, isLoading = isLoading, enabled = enabled, compact = compact) { ink ->
+        if (!isLoading) Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(if (compact) 16.dp else 18.dp))
         Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

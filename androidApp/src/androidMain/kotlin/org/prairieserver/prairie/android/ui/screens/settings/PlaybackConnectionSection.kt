@@ -1,11 +1,14 @@
 package org.prairieserver.prairie.android.ui.screens.settings
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R
 import org.prairieserver.prairie.common.settings.ConnectionSpeedUiState
 import org.prairieserver.prairie.common.settings.connectionRateLabel
@@ -40,7 +43,8 @@ fun PlaybackConnectionSection(
         ) {
             if (skipped == null) {
                 TextButton(onClick = onTestSpeed, enabled = !state.testing) {
-                    Text(
+                    ButtonLabel(
+                        Icons.Default.Speed,
                         stringResource(
                             if (state.testing) R.string.settings_connection_testing else R.string.settings_connection_test,
                         ),

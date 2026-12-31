@@ -7,6 +7,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
 import org.prairieserver.prairie.common.ui.marquee.MarqueeServerMark
@@ -157,9 +164,10 @@ fun AccountsScreen(
                         viewModel.onRemove(target.id)
                         removeTarget = null
                     },
+                    Icons.Default.Delete,
                     PrairieDialogActionStyle.Destructive,
                 ),
-                PrairieDialogAction(stringResource(CommonR.string.common_cancel), { removeTarget = null }),
+                PrairieDialogAction(stringResource(CommonR.string.common_cancel), { removeTarget = null }, Icons.Default.Close),
             ),
         ) {
             Text(if (downloads == null) body else body + AnnotatedString(" $downloads"))
@@ -171,7 +179,7 @@ fun AccountsScreen(
         PrairieDialog(
             title = stringResource(CommonR.string.accounts_remove_failedTitle, name),
             onDismissRequest = viewModel::onRemoveFailureConsumed,
-            actions = listOf(PrairieDialogAction(stringResource(CommonR.string.common_done), viewModel::onRemoveFailureConsumed)),
+            actions = listOf(PrairieDialogAction(stringResource(CommonR.string.common_done), viewModel::onRemoveFailureConsumed, Icons.Default.Check)),
         ) {
             Text(stringResource(CommonR.string.accounts_remove_failedBody))
         }
@@ -354,10 +362,10 @@ private fun ServerHeader(
     val actions: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onRename, enabled = enabled) {
-                Text(stringResource(CommonR.string.accounts_rename), color = PrairieOnSurface)
+                ButtonLabel(Icons.Default.Edit, stringResource(CommonR.string.accounts_rename), color = PrairieOnSurface)
             }
             TextButton(onClick = onRemove, enabled = enabled) {
-                Text(stringResource(CommonR.string.accounts_remove_server), color = PrairieDestructive)
+                ButtonLabel(Icons.Default.Delete, stringResource(CommonR.string.accounts_remove_server), color = PrairieDestructive)
             }
         }
     }
@@ -419,11 +427,11 @@ private fun RenameDialog(
         message = stringResource(CommonR.string.servers_rename_message),
         onDismissRequest = onDismiss,
         actions = buildList {
-            add(PrairieDialogAction(saveLabel, { onConfirm(input) }, PrairieDialogActionStyle.Primary))
+            add(PrairieDialogAction(saveLabel, { onConfirm(input) }, Icons.Default.Save, PrairieDialogActionStyle.Primary))
             if (hasOverride) {
-                add(PrairieDialogAction(resetLabel, { onConfirm("") }))
+                add(PrairieDialogAction(resetLabel, { onConfirm("") }, Icons.Default.RestartAlt))
             }
-            add(PrairieDialogAction(cancelLabel, onDismiss))
+            add(PrairieDialogAction(cancelLabel, onDismiss, Icons.Default.Close))
         },
     ) {
         OutlinedTextField(

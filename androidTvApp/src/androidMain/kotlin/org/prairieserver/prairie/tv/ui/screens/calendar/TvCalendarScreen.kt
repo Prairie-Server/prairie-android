@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -36,6 +37,9 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Today
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -59,6 +63,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -765,6 +770,7 @@ private fun WeekStrip(
         )
         if (!isCurrentWeek) {
             TodayButton(
+                icon = Icons.Filled.Today,
                 onClick = onToday,
                 onFocused = { onControlFocused(CalendarControlFocusZone.WeekStrip) },
             )
@@ -825,7 +831,7 @@ private fun ChevronButton(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun TodayButton(onClick: () -> Unit, onFocused: () -> Unit) {
+private fun TodayButton(icon: ImageVector, onClick: () -> Unit, onFocused: () -> Unit) {
     val shape = RoundedCornerShape(100.dp)
     Surface(
         onClick = onClick,
@@ -841,10 +847,12 @@ private fun TodayButton(onClick: () -> Unit, onFocused: () -> Unit) {
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
         modifier = Modifier.onFocusChanged { if (it.isFocused) onFocused() },
     ) {
-        Box(
+        Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
-            contentAlignment = Alignment.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(16.dp))
             Text(
                 text = stringResource(CommonR.string.calendar_today),
                 style = MaterialTheme.typography.titleMedium,
@@ -1183,7 +1191,7 @@ private fun CalendarList(
                     CalendarMessage(
                         title = state.error?.text() ?: stringResource(CommonR.string.calendar_error_loadFailed),
                         subtitle = stringResource(CommonR.string.calendar_error_tryAnotherWeek),
-                        actions = listOf(CalendarAction(stringResource(CommonR.string.states_refresh), onRefresh)),
+                        actions = listOf(CalendarAction(stringResource(CommonR.string.states_refresh), Icons.Filled.Refresh, onRefresh)),
                         onActionFocused = clearControlFocusZone,
                     )
                 }
@@ -1194,7 +1202,7 @@ private fun CalendarList(
                         title = stringResource(emptyTitle(state.filter)),
                         subtitle = stringResource(emptyCopy(state.filter)),
                         actions = emptyStateLinks(state.filter).map { (value, label) ->
-                            CalendarAction(stringResource(label)) { onSelectFilter(value) }
+                            CalendarAction(stringResource(label), Icons.Filled.FilterList) { onSelectFilter(value) }
                         },
                         topAligned = true,
                         onActionFocused = clearControlFocusZone,
@@ -1578,7 +1586,7 @@ private fun BadgePill(text: String) {
 
 // MARK: - Empty / message state
 
-private data class CalendarAction(val label: String, val onClick: () -> Unit)
+private data class CalendarAction(val label: String, val icon: ImageVector, val onClick: () -> Unit)
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -1640,12 +1648,14 @@ private fun CalendarMessage(
                         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
                         modifier = Modifier.onFocusChanged { if (it.isFocused) onActionFocused() },
                     ) {
-                        Box(
+                        Row(
                             modifier = Modifier
-                                .width(140.dp)
-                                .padding(vertical = 7.dp),
-                            contentAlignment = Alignment.Center,
+                                .widthIn(min = 140.dp)
+                                .padding(horizontal = 12.dp, vertical = 7.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                         ) {
+                            Icon(imageVector = action.icon, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text(
                                 text = action.label,
                                 style = MaterialTheme.typography.titleMedium.copy(

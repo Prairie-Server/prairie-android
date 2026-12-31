@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.tv.ui.screens.watchparty
 
+import androidx.compose.material.icons.filled.Group
+import androidx.compose.material.icons.filled.HowToVote
 import org.prairieserver.prairie.common.i18n.text
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -240,6 +242,7 @@ fun TvWatchPartyHubScreen(
                             )
                             TvPartyButton(
                                 label = stringResource(CommonR.string.watchParty_page_startVote),
+                                icon = Icons.Filled.HowToVote,
                                 kind = TvPartyButtonKind.Secondary,
                                 onClick = { viewModel.host(RoomSelectionMode.Vote) },
                                 state = entryState,
@@ -262,6 +265,7 @@ fun TvWatchPartyHubScreen(
                         if (state.createRetryable) {
                             TvPartyButton(
                                 label = stringResource(CommonR.string.common_tryAgain),
+                                icon = Icons.Filled.Refresh,
                                 kind = TvPartyButtonKind.Secondary,
                                 onClick = viewModel::retryCreate,
                                 state = entryState,
@@ -279,6 +283,7 @@ fun TvWatchPartyHubScreen(
                         TvPartyEyebrow(stringResource(CommonR.string.watchParty_hub_joinSection))
                         TvPartyButton(
                             label = stringResource(CommonR.string.watchParty_page_joinWithCode),
+                            icon = Icons.Filled.Group,
                             kind = TvPartyButtonKind.Secondary,
                             onClick = {
                                 viewModel.clearError()
@@ -292,6 +297,7 @@ fun TvWatchPartyHubScreen(
                         if (!available) {
                             TvPartyButton(
                                 label = stringResource(CommonR.string.watchParty_page_checkAgain),
+                                icon = Icons.Filled.Refresh,
                                 kind = TvPartyButtonKind.Secondary,
                                 onClick = { viewModel.refresh(force = true) },
                                 state = TvControlState.transient(availability != null),

@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,12 +20,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
@@ -74,6 +78,7 @@ internal fun TvDiagnosticsSection(title: String, content: @Composable () -> Unit
 @Composable
 internal fun TvDiagnosticsAction(
     label: String,
+    icon: ImageVector,
     value: String? = null,
     enabled: Boolean = true,
     onClick: () -> Unit,
@@ -106,6 +111,8 @@ internal fun TvDiagnosticsAction(
             Modifier.fillMaxSize().padding(horizontal = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            Icon(imageVector = icon, contentDescription = null, tint = labelColor, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(10.dp))
             Text(label, modifier = Modifier.weight(1f), color = labelColor)
             value?.let { Text(it, color = valueColor) }
         }

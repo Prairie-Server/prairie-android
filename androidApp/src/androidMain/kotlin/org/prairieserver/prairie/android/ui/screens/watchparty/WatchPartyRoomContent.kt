@@ -1,5 +1,9 @@
 package org.prairieserver.prairie.android.ui.screens.watchparty
 
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SwapHoriz
 import org.prairieserver.prairie.common.watchparty.watchPartyTime
 import org.prairieserver.prairie.watchtogether.WatchPartyReconnectingBanner
 import org.prairieserver.prairie.common.i18n.text
@@ -315,6 +319,7 @@ internal fun WatchPartyRoomContent(
         PrimaryButton(primary, room, winner, eligibility, connected, actions)
         when (secondary) {
             WatchPartySecondaryAction.ChangeTitle -> WatchPartyButton(
+                icon = Icons.Default.SwapHoriz,
                 text = stringResource(CommonR.string.watchParty_button_changeTitle),
                 kind = WatchPartyButtonKind.Secondary,
                 enabled = eligibility.canStage,
@@ -535,6 +540,7 @@ private fun PrimaryButton(
     val full = Modifier.fillMaxWidth()
     when (primary) {
         WatchPartyPrimaryAction.ChooseTitle -> WatchPartyButton(
+            icon = if (room.selectedContentId.isNullOrBlank()) Icons.Default.Search else Icons.Default.SwapHoriz,
             text = stringResource(
                 if (room.selectedContentId.isNullOrBlank()) {
                     CommonR.string.watchParty_button_chooseTitle
@@ -566,6 +572,7 @@ private fun PrimaryButton(
                 modifier = full,
             )
             if (resume != null) WatchPartyButton(
+                icon = Icons.Default.Replay,
                 text = stringResource(CommonR.string.watchParty_next_restart),
                 kind = WatchPartyButtonKind.Secondary,
                 enabled = connected && eligibility.canStart,
@@ -1094,6 +1101,7 @@ private fun HostPickSuggestionRow(
                     modifier = Modifier.padding(horizontal = 8.dp),
                 )
                 canQueue -> WatchPartyButton(
+                    icon = Icons.AutoMirrored.Filled.PlaylistAdd,
                     text = stringResource(CommonR.string.watchParty_suggestion_queue),
                     kind = WatchPartyButtonKind.Secondary,
                     onClick = { actions.queue(suggestion) },

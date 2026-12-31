@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.outlined.ConfirmationNumber
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
@@ -130,12 +132,14 @@ fun TvSignupScreen(
                 Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
                     TvMarqueeButton(
                         text = stringResource(if (state.isLoading) CommonR.string.tvSignIn_form_creatingAccount else CommonR.string.account_create_submit),
+                        icon = Icons.Filled.PersonAdd,
                         onClick = viewModel::onSignupClick,
                         isLoading = state.isLoading,
                         enabled = !state.isLoading,
                     )
                     TvMarqueeButton(
                         text = stringResource(CommonR.string.tvSignIn_signup_signInInstead),
+                        icon = Icons.AutoMirrored.Filled.Login,
                         onClick = onBackToLogin,
                         kind = TvMarqueeButtonKind.Plain,
                         enabled = !state.isLoading,

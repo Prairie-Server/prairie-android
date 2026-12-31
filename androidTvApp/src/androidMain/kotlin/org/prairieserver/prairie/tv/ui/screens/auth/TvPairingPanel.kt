@@ -3,6 +3,8 @@ package org.prairieserver.prairie.tv.ui.screens.auth
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -10,6 +12,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.outlined.Lan
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -137,8 +143,8 @@ internal fun ActivePairingPanel(
                         PanelDetail(stringResource(CommonR.string.tvPairing_consentUnencrypted, DeviceCodeFormat.host(status.serverURL)))
                     }
                     PanelActions {
-                        TvMarqueeButton(text = stringResource(CommonR.string.tvPairing_allow), onClick = onAllow, focusRequester = primaryFocus)
-                        TvMarqueeButton(text = stringResource(CommonR.string.tvPairing_dontAllow), onClick = onDeny, kind = TvMarqueeButtonKind.Glass)
+                        TvMarqueeButton(text = stringResource(CommonR.string.tvPairing_allow), icon = Icons.Filled.Check, onClick = onAllow, focusRequester = primaryFocus)
+                        TvMarqueeButton(text = stringResource(CommonR.string.tvPairing_dontAllow), icon = Icons.Filled.Block, onClick = onDeny, kind = TvMarqueeButtonKind.Glass)
                     }
                     PanelNote(
                         stringResource(if (signIn) CommonR.string.tvPairing_consentNoteSignin else CommonR.string.tvPairing_consentNote),
@@ -173,23 +179,27 @@ internal fun ActivePairingPanel(
                         if (alternate != null) {
                             TvMarqueeButton(
                                 text = stringResource(CommonR.string.tvPairing_useAlternate, DeviceCodeFormat.host(alternate)),
+                                icon = Icons.Outlined.Lan,
                                 onClick = onUseAlternate,
                                 focusRequester = primaryFocus,
                             )
                             TvMarqueeButton(
                                 text = stringResource(CommonR.string.common_tryAgain),
+                                icon = Icons.Filled.Refresh,
                                 onClick = onRetryAddress,
                                 kind = TvMarqueeButtonKind.Glass,
                             )
                         } else {
                             TvMarqueeButton(
                                 text = stringResource(CommonR.string.common_tryAgain),
+                                icon = Icons.Filled.Refresh,
                                 onClick = onRetryAddress,
                                 focusRequester = primaryFocus,
                             )
                         }
                         TvMarqueeButton(
                             text = stringResource(CommonR.string.common_cancel),
+                            icon = Icons.Filled.Close,
                             onClick = onCancel,
                             kind = TvMarqueeButtonKind.Plain,
                         )
@@ -253,6 +263,7 @@ internal fun ActivePairingPanel(
                     PanelActions {
                         TvMarqueeButton(
                             text = stringResource(CommonR.string.common_tryAgain),
+                            icon = Icons.Filled.Refresh,
                             onClick = onCancel,
                             focusRequester = primaryFocus,
                         )
@@ -324,21 +335,26 @@ internal fun ActivePairingPanel(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PanelActions(content: @Composable RowScope.() -> Unit) {
-    Row(
+    // Wraps: a long address label plus two more buttons can outgrow the panel.
+    FlowRow(
         Modifier
             .fillMaxWidth()
             .padding(top = 24.dp),
         horizontalArrangement = Arrangement.spacedBy(11.dp),
-        content = content,
-    )
+        verticalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        content()
+    }
 }
 
 @Composable
 private fun CancelButton(onCancel: () -> Unit, focusRequester: FocusRequester? = null) {
     TvMarqueeButton(
         text = stringResource(CommonR.string.common_cancel),
+        icon = Icons.Filled.Close,
         onClick = onCancel,
         kind = TvMarqueeButtonKind.Glass,
         focusRequester = focusRequester,

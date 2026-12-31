@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.libraries
 
+import androidx.compose.material.icons.filled.Refresh
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.metadata.LocalLibrary
 import org.prairieserver.prairie.android.ui.components.PosterArtworkAspectRatio
 import org.prairieserver.prairie.android.ui.components.CollectionPosterCard
@@ -1544,7 +1546,7 @@ private fun RecommendedTabContent(
                     item(key = "scope-load-error") {
                         Column(Modifier.padding(horizontal = 16.dp)) {
                             Text(sectionsError.text(), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            TextButton(onClick = onRetry) { Text(stringResource(CommonR.string.common_retry)) }
+                            TextButton(onClick = onRetry) { ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_retry)) }
                         }
                     }
                 }

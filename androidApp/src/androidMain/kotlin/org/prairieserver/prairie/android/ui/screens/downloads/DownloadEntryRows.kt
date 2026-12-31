@@ -1,6 +1,11 @@
 package org.prairieserver.prairie.android.ui.screens.downloads
 
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.util.formatBytes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -117,6 +122,13 @@ private fun downloadRowActionLabel(action: DownloadRowAction): String =
         DownloadRowAction.OpenInAppPlayer -> stringResource(CommonR.string.common_play)
         DownloadRowAction.OpenExternally -> stringResource(CommonR.string.downloads_action_open)
         DownloadRowAction.None -> ""
+    }
+
+private fun downloadRowActionIcon(action: DownloadRowAction): ImageVector =
+    when (action) {
+        DownloadRowAction.ReadInApp -> Icons.AutoMirrored.Filled.MenuBook
+        DownloadRowAction.OpenInAppPlayer, DownloadRowAction.None -> Icons.Default.PlayArrow
+        DownloadRowAction.OpenExternally -> Icons.AutoMirrored.Filled.OpenInNew
     }
 
 /**
@@ -442,7 +454,7 @@ private fun SingleRow(
                                 }
                             },
                         ) {
-                            Text(downloadRowActionLabel(rowAction))
+                            ButtonLabel(downloadRowActionIcon(rowAction), downloadRowActionLabel(rowAction))
                         }
                     }
                     if (showExternalAction) {

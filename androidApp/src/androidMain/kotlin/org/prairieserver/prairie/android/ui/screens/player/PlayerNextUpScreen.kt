@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.i18n.displayUppercase
@@ -338,7 +339,7 @@ private fun NextUpActionButtons(
             onClick = onKeepWatching,
             modifier = modifier,
         ) {
-            Text(stringResource(CommonR.string.upNext_keepWatching), color = Color.White)
+            ButtonLabel(Icons.Default.PlayArrow, stringResource(CommonR.string.upNext_keepWatching), color = Color.White)
         }
     }
     OutlinedButton(

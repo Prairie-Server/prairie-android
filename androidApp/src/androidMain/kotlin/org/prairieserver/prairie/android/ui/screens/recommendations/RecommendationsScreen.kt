@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.recommendations
 
+import androidx.compose.material.icons.filled.Refresh
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.navigation.ReportBottomNavPageTop
 import org.prairieserver.prairie.android.ui.components.ReportTabHeaderScrim
 import org.prairieserver.prairie.android.ui.components.TabPillRowHeight
@@ -190,7 +192,7 @@ fun RecommendationsScreen(
                 )
                 Spacer(modifier = Modifier.height(20.dp))
                 Button(onClick = { viewModel.loadRecommendations() }) {
-                    Text(stringResource(CommonR.string.common_retry))
+                    ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_retry))
                 }
             }
         }
@@ -219,7 +221,7 @@ fun RecommendationsScreen(
                     // embedded grids carry their own pull-to-refresh, so we do
                     // NOT wrap them in another PullToRefreshBox (nesting misbehaves).
                     OutlinedButton(onClick = { viewModel.refresh() }) {
-                        Text(stringResource(CommonR.string.home_forYou_checkAgain))
+                        ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.home_forYou_checkAgain))
                     }
                 }
             }

@@ -1,5 +1,9 @@
 package org.prairieserver.prairie.android.ui.screens.settings.diagnostics
 
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Send
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.components.PrairieConfirmDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -202,7 +206,8 @@ fun DiagnosticsReportScreen(
                                 },
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Text(
+                                ButtonLabel(
+                                    Icons.Default.Send,
                                     stringResource(
                                         if (uploading) {
                                             CommonR.string.settings_diagnostics_sending
@@ -216,7 +221,7 @@ fun DiagnosticsReportScreen(
                                 enabled = !uploading,
                                 onClick = { confirmDelete = true },
                                 modifier = Modifier.weight(1f),
-                            ) { Text(stringResource(CommonR.string.diagnostics_erase_confirm)) }
+                            ) { ButtonLabel(Icons.Default.Delete, stringResource(CommonR.string.diagnostics_erase_confirm)) }
                         }
                     }
                 }
@@ -226,6 +231,7 @@ fun DiagnosticsReportScreen(
 
     if (confirmDelete && report != null) {
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Delete,
             title = stringResource(CommonR.string.diagnostics_report_deleteTitle),
             body = stringResource(
                 if (report.destinationKind == DiagnosticsDestinationKind.HOSTED) {
@@ -283,7 +289,7 @@ private fun DiagnosticsSentConfirmation(
                 )
             }
         }
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(stringResource(CommonR.string.common_done)) }
+        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { ButtonLabel(Icons.Default.Check, stringResource(CommonR.string.common_done)) }
     }
 }
 

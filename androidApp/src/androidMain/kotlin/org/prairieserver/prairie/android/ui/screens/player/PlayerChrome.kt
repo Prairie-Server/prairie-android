@@ -31,6 +31,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.CircularProgressIndicator
@@ -858,19 +860,19 @@ internal fun PlayerStepperRow(
                 Text(text = detail, style = PlayerType.RowDetail, modifier = Modifier.padding(top = 1.dp))
             }
         }
-        StepperButton(symbol = "−", description = stringResource(CommonR.string.player_menu_decrease, label), enabled = enabled, onClick = onDecrease)
+        StepperButton(icon = Icons.Default.Remove, description = stringResource(CommonR.string.player_menu_decrease, label), enabled = enabled, onClick = onDecrease)
         Text(
             text = value,
             style = PlayerType.Value.copy(color = PlayerChrome.Paper, fontWeight = FontWeight.SemiBold),
             textAlign = TextAlign.Center,
             modifier = Modifier.width(72.dp),
         )
-        StepperButton(symbol = "+", description = stringResource(CommonR.string.player_menu_increase, label), enabled = enabled, onClick = onIncrease)
+        StepperButton(icon = Icons.Default.Add, description = stringResource(CommonR.string.player_menu_increase, label), enabled = enabled, onClick = onIncrease)
     }
 }
 
 @Composable
-private fun StepperButton(symbol: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+private fun StepperButton(icon: ImageVector, description: String, enabled: Boolean, onClick: () -> Unit) {
     PlayerDisc(
         contentDescription = description,
         onClick = onClick,
@@ -879,7 +881,7 @@ private fun StepperButton(symbol: String, description: String, enabled: Boolean,
         fill = Color.White.copy(alpha = 0.09f),
         stroke = Color.Transparent,
     ) {
-        Text(text = symbol, style = PlayerType.PanelTitle.copy(fontWeight = FontWeight.Medium))
+        Icon(icon, contentDescription = null, tint = PlayerChrome.Paper, modifier = Modifier.size(18.dp))
     }
 }
 

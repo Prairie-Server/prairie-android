@@ -1,5 +1,10 @@
 package org.prairieserver.prairie.android.ui.screens.watchparty
 
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Group
+import androidx.compose.material.icons.filled.HowToVote
+import androidx.compose.material.icons.filled.LinkOff
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.i18n.text
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -164,6 +169,7 @@ fun WatchPartyHubScreen(
     // before joining, creating, or consuming a detail/invitation handoff.
     if (enabled && casting) {
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.LinkOff,
             title = stringResource(CommonR.string.watchParty_cast_title),
             body = stringResource(CommonR.string.watchParty_cast_body),
             confirmLabel = stringResource(CommonR.string.watchParty_cast_confirm),
@@ -210,7 +216,7 @@ fun WatchPartyHubScreen(
                                 action = {
                                     if (endedRejoin) {
                                         TextButton(onClick = viewModel::rejoinRecent, enabled = !busy) {
-                                            Text(stringResource(CommonR.string.watchParty_hub_rejoin), color = PrairieOnSurface)
+                                            ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.watchParty_hub_rejoin), color = PrairieOnSurface)
                                         }
                                     }
                                     DismissButton { dismissedEnded = endedKey }
@@ -241,7 +247,7 @@ fun WatchPartyHubScreen(
                                 action = {
                                     if (state.createRetryable) {
                                         TextButton(onClick = viewModel::retryCreate, enabled = !busy) {
-                                            Text(stringResource(CommonR.string.common_retry), color = PrairieOnSurface)
+                                            ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_retry), color = PrairieOnSurface)
                                         }
                                     }
                                     DismissButton(viewModel::clearError)
@@ -296,6 +302,7 @@ fun WatchPartyHubScreen(
                             modifier = Modifier.fillMaxWidth(),
                         )
                         WatchPartyButton(
+                            icon = Icons.AutoMirrored.Filled.Logout,
                             text = stringResource(CommonR.string.watchParty_options_leave),
                             kind = WatchPartyButtonKind.Secondary,
                             onClick = {
@@ -324,6 +331,7 @@ fun WatchPartyHubScreen(
                             modifier = Modifier.fillMaxWidth(),
                         )
                         WatchPartyButton(
+                            icon = Icons.Default.HowToVote,
                             text = stringResource(CommonR.string.watchParty_page_startVote),
                             kind = WatchPartyButtonKind.Secondary,
                             onClick = { viewModel.host(RoomSelectionMode.Vote) },
@@ -375,6 +383,7 @@ fun WatchPartyHubScreen(
                         )
                     }
                     WatchPartyButton(
+                        icon = Icons.Default.Group,
                         text = stringResource(CommonR.string.watchParty_code_joinParty),
                         kind = WatchPartyButtonKind.Secondary,
                         onClick = join,
@@ -383,6 +392,7 @@ fun WatchPartyHubScreen(
                     )
                     if (state.availability != null && !available) {
                         WatchPartyButton(
+                            icon = Icons.Default.Refresh,
                             text = stringResource(CommonR.string.watchParty_page_checkAgain),
                             kind = WatchPartyButtonKind.Secondary,
                             onClick = { viewModel.refresh(force = true) },

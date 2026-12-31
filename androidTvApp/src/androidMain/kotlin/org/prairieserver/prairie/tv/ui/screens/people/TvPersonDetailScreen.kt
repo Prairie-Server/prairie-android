@@ -1,5 +1,10 @@
 package org.prairieserver.prairie.tv.ui.screens.people
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.tv.material3.Icon
 import org.prairieserver.prairie.common.i18n.text
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import androidx.activity.compose.BackHandler
@@ -313,6 +318,8 @@ private fun TvPersonDetailContent(
                                 onClick = onRetryItems,
                                 contentPadding = PaddingValues(horizontal = 32.dp, vertical = 12.dp),
                             ) {
+                                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(8.dp))
                                 Text(stringResource(CommonR.string.common_retry), style = MaterialTheme.typography.labelLarge)
                             }
                         }

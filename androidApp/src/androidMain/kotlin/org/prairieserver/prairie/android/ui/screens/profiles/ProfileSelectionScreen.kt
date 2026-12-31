@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.profiles
 
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
 import org.prairieserver.prairie.android.ui.components.PrairieConfirmDialog
 import org.prairieserver.prairie.android.ui.components.SignOutConfirmDialog
 import org.prairieserver.prairie.android.ui.components.PrairieDialogColors
@@ -219,6 +221,7 @@ fun ProfileSelectionScreen(
     state.deleteDialogProfile?.let { profile ->
         val deletingActive = profile.id == state.activeProfileId
         PrairieConfirmDialog(
+            confirmIcon = Icons.Default.Delete,
             title = stringResourceWithNames(CommonR.string.profiles_delete_titleQuoted, profile.name),
             body = if (deletingActive) {
                 stringResource(CommonR.string.profiles_delete_activeBody)
@@ -563,7 +566,7 @@ private fun Picker(
                             kind = MarqueeButtonKind.Plain,
                             fullWidth = false,
                             compact = true,
-                            icon = if (state.isManageMode) null else Icons.Outlined.ManageAccounts,
+                            icon = if (state.isManageMode) Icons.Default.Check else Icons.Outlined.ManageAccounts,
                             enabled = enabled,
                         )
                     }

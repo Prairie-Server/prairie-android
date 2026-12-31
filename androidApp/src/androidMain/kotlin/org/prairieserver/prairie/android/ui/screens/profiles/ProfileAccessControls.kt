@@ -22,6 +22,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.android.ui.screens.auth.AuthColors
 import org.prairieserver.prairie.android.ui.screens.libraries.libraryIcon
 import org.prairieserver.prairie.common.R as CommonR
@@ -116,7 +118,7 @@ internal fun ProfileAccessControls(
                 is AssignableLibraries.Failed -> Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) { HintText(libraries.text.text()) }
                     TextButton(onClick = onRetryLibraries, enabled = !libraries.retrying) {
-                        Text(stringResource(CommonR.string.profiles_access_retry), color = AuthColors.Primary)
+                        ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.profiles_access_retry), color = AuthColors.Primary)
                     }
                 }
 

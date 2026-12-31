@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -243,6 +244,11 @@ private fun ActionRow(
 @Composable
 internal fun Confirm(title: Int, message: String, confirm: Int, dismiss: () -> Unit, cancel: Int = S.common_cancel, apply: () -> Unit) {
     val destructive = title == S.curation_discardChangesTitle || title == S.curation_resetAlertTitle
+    val confirmIcon = when (title) {
+        S.curation_discardChangesTitle -> Icons.AutoMirrored.Filled.Undo
+        S.curation_resetAlertTitle -> Icons.Default.RestartAlt
+        else -> Icons.Default.Check
+    }
     PrairieDialog(
         title = stringResource(title),
         message = message,
@@ -255,10 +261,10 @@ internal fun Confirm(title: Int, message: String, confirm: Int, dismiss: () -> U
         onDismissRequest = dismiss,
         actions = listOf(
             PrairieDialogAction(
-                stringResource(confirm), apply,
+                stringResource(confirm), apply, confirmIcon,
                 if (destructive) PrairieDialogActionStyle.Destructive else PrairieDialogActionStyle.Primary,
             ),
-            PrairieDialogAction(stringResource(cancel), dismiss, focusedByDefault = destructive),
+            PrairieDialogAction(stringResource(cancel), dismiss, Icons.Default.Close, focusedByDefault = destructive),
         ),
     )
 }

@@ -1,5 +1,7 @@
 package org.prairieserver.prairie.android.ui.screens.watchparty
 
+import androidx.compose.material.icons.filled.Refresh
+import org.prairieserver.prairie.android.ui.components.ButtonLabel
 import org.prairieserver.prairie.common.i18n.text
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -222,7 +224,7 @@ fun WatchPartyLobbyScreen(
                     tone = WatchPartyBannerTone.Warning,
                     action = {
                         TextButton(onClick = viewModel::retrySuggestion) {
-                            Text(stringResource(CommonR.string.common_tryAgain), color = PrairieOnSurface)
+                            ButtonLabel(Icons.Default.Refresh, stringResource(CommonR.string.common_tryAgain), color = PrairieOnSurface)
                         }
                         IconButton(onClick = viewModel::dismissSuggestionRetry) {
                             Icon(

@@ -1,5 +1,6 @@
 package org.prairieserver.prairie.tv.ui.components
 
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.ui.res.stringResource
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.stringResourceWithNames
@@ -151,6 +152,7 @@ fun TvPinEntryDialog(
                 // control loses focus. The view model drops a late answer.
                 TvMarqueeButton(
                     text = stringResource(CommonR.string.common_cancel),
+                    icon = Icons.Filled.Close,
                     onClick = onDismiss,
                     kind = TvMarqueeButtonKind.Plain,
                     compact = true,
