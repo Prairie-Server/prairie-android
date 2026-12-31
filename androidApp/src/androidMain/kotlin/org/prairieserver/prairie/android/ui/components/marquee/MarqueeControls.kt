@@ -100,7 +100,7 @@ fun MarqueeButton(
     compact: Boolean = false,
     icon: ImageVector,
 ) {
-    MarqueeButton(onClick, modifier, kind, fullWidth, isLoading, enabled, compact) { ink ->
+    MarqueeButton(onClick, modifier, kind, fullWidth, isLoading = isLoading, enabled = enabled, compact = compact) { ink ->
         if (!isLoading) Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(if (compact) 16.dp else 18.dp))
         Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

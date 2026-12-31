@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -476,7 +477,8 @@ private fun AccountPicker(
                 .height(48.dp)
                 .padding(top = 6.dp),
         ) {
-            Text(
+            ButtonLabel(
+                Icons.AutoMirrored.Filled.ArrowForward,
                 if (count > 0) pluralStringResource(CommonR.plurals.companion_continueCount, count, count) else stringResource(CommonR.string.companion_continue),
                 style = MaterialTheme.typography.titleMedium,
             )
