@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Circle
@@ -509,9 +508,8 @@ fun SeriesDetailContent(
                             if (partyAction != null) {
                                 PrairieDropdownMenuItem(
                                     text = { Text(partyAction.label) },
-                                    leadingIcon = { Icon(partyAction.icon, contentDescription = null) },
                                     leadingIcon = {
-                                        Icon(Icons.Outlined.Groups, contentDescription = null)
+                                        Icon(partyAction.icon, contentDescription = null)
                                     },
                                     onClick = {
                                         dismiss()

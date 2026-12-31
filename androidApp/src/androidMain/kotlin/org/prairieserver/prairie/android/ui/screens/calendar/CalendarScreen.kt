@@ -831,17 +831,17 @@ private fun BadgePill(label: String) {
 
 // MARK: - Empty state
 
-/**
- * The views an empty week links to: always the other two, never the one on
- * screen (silo-server #1494, silo-apple #513). "all" is the legacy spelling of
- * Everything; any other legacy filter links to all three views.
- */
 private fun emptyStateLinkIcon(filter: String): ImageVector = when (filter) {
     CalendarFilter.Following -> Icons.Default.Bookmark
     CalendarFilter.Trending -> Icons.AutoMirrored.Filled.TrendingUp
     else -> Icons.Default.CalendarMonth
 }
 
+/**
+ * The views an empty week links to: always the other two, never the one on
+ * screen (silo-server #1494, silo-apple #513). "all" is the legacy spelling of
+ * Everything; any other legacy filter links to all three views.
+ */
 private fun emptyStateLinks(filter: String): List<Pair<String, Int>> {
     val view = if (filter == CalendarFilter.All) CalendarFilter.Everything else filter
     return listOf(

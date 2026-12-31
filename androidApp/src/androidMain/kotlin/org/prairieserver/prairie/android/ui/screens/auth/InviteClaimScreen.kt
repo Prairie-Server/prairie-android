@@ -110,8 +110,8 @@ fun InviteClaimScreen(
                     lead = stringResource(CommonR.string.account_invite_unavailableLead),
                 )
                 MarqueeButton(
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     stringResource(CommonR.string.account_backToSignIn),
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     onClick = onNavigateToLogin,
                     kind = MarqueeButtonKind.Glass,
                     modifier = Modifier.padding(top = 24.dp),
@@ -131,8 +131,8 @@ fun InviteClaimScreen(
                 )
                 MarqueeButton(stringResource(CommonR.string.common_tryAgain), icon = Icons.Default.Refresh, onClick = viewModel::onRetryLookup, modifier = Modifier.padding(top = 24.dp))
                 MarqueeButton(
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     stringResource(CommonR.string.account_backToSignIn),
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     onClick = onNavigateToLogin,
                     kind = MarqueeButtonKind.Plain,
                     modifier = Modifier.padding(top = 6.dp),
@@ -145,8 +145,8 @@ fun InviteClaimScreen(
                     lead = stringResource(CommonR.string.account_invite_invalidLead),
                 )
                 MarqueeButton(
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     stringResource(CommonR.string.account_backToSignIn),
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
                     onClick = onNavigateToLogin,
                     kind = MarqueeButtonKind.Glass,
                     modifier = Modifier.padding(top = 24.dp),

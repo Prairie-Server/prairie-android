@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.ClosedCaption
-import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -266,9 +265,8 @@ fun MovieDetailContent(
                             if (partyAction != null) {
                                 PrairieDropdownMenuItem(
                                     text = { Text(partyAction.label) },
-                                    leadingIcon = { Icon(partyAction.icon, contentDescription = null) },
                                     leadingIcon = {
-                                        Icon(Icons.Outlined.Groups, contentDescription = null)
+                                        Icon(partyAction.icon, contentDescription = null)
                                     },
                                     onClick = {
                                         dismiss()
