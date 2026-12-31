@@ -15,10 +15,6 @@ import androidx.core.view.WindowCompat
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -26,7 +22,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -46,8 +41,7 @@ import org.prairieserver.prairie.common.startup.StartupArtworkPlan
 import org.prairieserver.prairie.common.startup.warmAuthenticatedStartup
 import org.prairieserver.prairie.common.startup.warmPlaybackStartup
 import org.prairieserver.prairie.common.startup.warmProfileSelectionStartup
-import org.prairieserver.prairie.common.ui.components.StartupSplashVideo
-import org.prairieserver.prairie.common.ui.components.StartupSplashResizeMode
+import org.prairieserver.prairie.common.ui.components.StartupSplash
 import org.prairieserver.prairie.network.IdentityTransition
 import org.prairieserver.prairie.network.IdentityTransitionBarrier
 import org.prairieserver.prairie.network.IdentityTransitionPhase
@@ -232,10 +226,6 @@ class MainTvActivity : ComponentActivity() {
                     }
                     if (splashVisible) {
                         val splashFocus = remember { FocusRequester() }
-                        // PURE black — the splash video's encoded black is #000000, and any
-                        // off-black (the old 0xFF070509) reads as a visible box
-                        // around the small video layer (QA 2026-07-08).
-                        val splashBackground = Color.Black
                         // Holds key-event routing until the app UI below exists;
                         // its content may later claim focus, which is fine — the
                         // root gate above still swallows every event.
@@ -243,36 +233,16 @@ class MainTvActivity : ComponentActivity() {
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(splashBackground)
+                                .background(Color.Black)
                                 .focusRequester(splashFocus)
                                 .focusable(),
                         ) {
-                            if (!splashPlaybackComplete) {
-                                // tvOS StartupSplashView parity: the video plays in a
-                                // SMALL centered box — min(25% of screen width, 440pt
-                                // → 220dp at Android TV scale) — on black, NOT
-                                // full-bleed (full-bleed rendered the logo 4x too
-                                // large; QA 2026-07-08).
-                                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                                    val videoWidth = minOf(maxWidth * 0.25f, 220.dp)
-                                    StartupSplashVideo(
-                                        modifier = Modifier
-                                            .align(Alignment.Center)
-                                            .width(videoWidth)
-                                            .aspectRatio(16f / 9f),
-                                        resizeMode = StartupSplashResizeMode.Fit,
-                                        backgroundColor = splashBackground,
-                                        // tvOS parity: the splash completes at video end
-                                        // or 4s, whichever comes first (StartupSplashView
-                                        // maximumDisplayDuration) — never a floor past it.
-                                        maxVisibleMillis = 4_000L,
-                                        onPlaybackComplete = {
-                                            splashPlaybackComplete = true
-                                            hasShownColdSplash = true
-                                        },
-                                    )
-                                }
-                            }
+                            StartupSplash(
+                                onPlaybackComplete = {
+                                    splashPlaybackComplete = true
+                                    hasShownColdSplash = true
+                                },
+                            )
                         }
                     }
                 }

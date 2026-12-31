@@ -33,7 +33,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.prairieserver.prairie.android.R
 import org.prairieserver.prairie.common.ui.marquee.MarqueeScrim
 import org.prairieserver.prairie.common.ui.marquee.MarqueeScrimStyle
 
@@ -106,7 +105,7 @@ fun MarqueeStage(
 @Composable
 fun MarqueeWordmark(width: Dp = 92.dp) {
     Image(
-        painter = painterResource(R.drawable.prairie_wordmark),
+        painter = painterResource(CommonR.drawable.prairie_wordmark),
         contentDescription = stringResource(CommonR.string.app_name),
         contentScale = ContentScale.Fit,
         modifier = Modifier.width(width),

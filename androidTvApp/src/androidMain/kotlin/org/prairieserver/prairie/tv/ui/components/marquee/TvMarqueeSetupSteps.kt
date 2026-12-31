@@ -23,8 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -37,7 +35,6 @@ import androidx.tv.material3.Text
 import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.LocaleFormat
 import org.prairieserver.prairie.common.ui.marquee.MarqueeColors
-import org.prairieserver.prairie.tv.R
 
 /**
  * How to set this TV up from a phone: three numbered steps, one action each,
@@ -86,25 +83,17 @@ private fun Step(number: Int, title: String, picture: @Composable () -> Unit) {
     }
 }
 
-/** The Prairie app icon: the mark on the deep blue field. */
+/** The Prairie app icon. */
 @Composable
 private fun AppIconPicture() {
-    Box(
-        Modifier
+    Image(
+        painter = painterResource(CommonR.drawable.prairie_icon),
+        contentDescription = null,
+        modifier = Modifier
             .size(46.dp)
             .clip(RoundedCornerShape(11.dp))
-            .background(colorResource(R.color.prairie_icon_background))
             .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(11.dp)),
-        contentAlignment = Alignment.Center,
-    ) {
-        // The icon draws the mark at 84% of its height.
-        Image(
-            painter = painterResource(R.drawable.silo_mark),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier.height(38.5.dp),
-        )
-    }
+    )
 }
 
 /** The setup card Prairie shows on a nearby phone, with its Set up button ringed. */
@@ -125,7 +114,7 @@ private fun SetupCardPicture() {
         Box(
             Modifier
                 .fillMaxWidth()
-                .border(2.dp, MarqueeColors.BrandOrange.copy(alpha = 0.85f), CircleShape)
+                .border(2.dp, MarqueeColors.BrandAmber.copy(alpha = 0.85f), CircleShape)
                 .padding(2.dp)
                 .height(15.dp)
                 .clip(CircleShape)

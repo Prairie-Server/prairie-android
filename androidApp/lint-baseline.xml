@@ -3612,17 +3612,6 @@
     </issue>
 
     <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
-        errorLine1="    var playbackVisibleStartedAt by remember { mutableStateOf(0L) }"
-        errorLine2="                                               ~~~~~~~~~~~~~~">
-        <location
-            file="src/androidMain/kotlin/org/prairieserver/prairie/common/ui/components/StartupSplashVideo.kt"
-            line="59"
-            column="48"/>
-    </issue>
-
-    <issue
         id="UnusedResources"
         message="The resource `R.color.silo_blue` appears to be unused"
         errorLine1="    &lt;color name=&quot;silo_blue&quot;>#FF1E88E5&lt;/color>"
@@ -4018,13 +4007,6 @@
             file="src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml"
             line="2"
             column="1"/>
-    </issue>
-
-    <issue
-        id="IconLocation"
-        message="Found bitmap drawable `res/drawable/prairie_wordmark.png` in densityless folder">
-        <location
-            file="src/androidMain/res/drawable/prairie_wordmark.png"/>
     </issue>
 
     <issue

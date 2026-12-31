@@ -22,7 +22,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
-import org.prairieserver.prairie.android.R
 import org.prairieserver.prairie.model.profile.Profile
 
 // Height of the floating top bar's body, excluding the status-bar inset: the
@@ -107,11 +106,11 @@ fun PrairieWordmark(
     width: Dp = 72.dp,
 ) {
     androidx.compose.foundation.Image(
-        painter = painterResource(id = R.drawable.prairie_wordmark),
+        painter = painterResource(id = CommonR.drawable.prairie_wordmark),
         contentDescription = stringResource(CommonR.string.app_name),
         contentScale = ContentScale.Fit,
         modifier = modifier
             .width(width)
-            .height(width * 0.52f),
+            .height(width * (90f / 274f)),
     )
 }

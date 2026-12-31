@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +25,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.tv.material3.Icon
 import androidx.compose.foundation.layout.width
 import org.prairieserver.prairie.common.R as CommonR
+import org.prairieserver.prairie.common.ui.components.RisingSunLoading
 
 @Composable
 fun TvLoadingScreen(modifier: Modifier = Modifier) {
@@ -33,7 +33,7 @@ fun TvLoadingScreen(modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(modifier = Modifier.size(64.dp))
+        RisingSunLoading()
     }
 }
 

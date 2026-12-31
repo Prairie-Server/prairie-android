@@ -65,7 +65,6 @@ import org.prairieserver.prairie.common.R as CommonR
 import org.prairieserver.prairie.common.i18n.UiText
 import org.prairieserver.prairie.tv.ui.focus.claimFocusOrReport
 import org.prairieserver.prairie.common.ui.components.ThumbhashImage
-import org.prairieserver.prairie.tv.R
 import org.prairieserver.prairie.common.ui.components.ProfileAvatarRef
 import org.prairieserver.prairie.common.ui.components.profileAvatarDisplayText
 import org.prairieserver.prairie.common.ui.components.rememberProfileAvatarImage
@@ -73,7 +72,6 @@ import org.prairieserver.prairie.tv.ui.theme.ChromeSelectedBorder
 import org.prairieserver.prairie.tv.ui.theme.ChromeSelectedFill
 import org.prairieserver.prairie.tv.ui.theme.PrairieOnSurface
 import org.prairieserver.prairie.tv.ui.theme.DarkBackground
-import org.prairieserver.prairie.tv.ui.theme.Spacing
 import org.prairieserver.prairie.tv.ui.theme.TvSkyline
 import org.prairieserver.prairie.tv.ui.theme.navRailLabel
 
@@ -140,7 +138,7 @@ private sealed class TvTopMenuFocus {
  * The custom top menu bar — the Skyline grammar from tvOS `TVTopMenuBar.swift`.
  *
  * Layout (three zones):
- * - Leading: the Silo brand lockup image (see [TvSiloWordmark]).
+ * - Leading: the Prairie brand lockup image (see [TvPrairieWordmark]).
  * - Center: Search icon · `Home` · one inverted-capsule tab per visible
  *   library-type · `Calendar`, derived from [destinations] (the shell's
  *   `visibleRoots`), with an invisible search-size twin trailing the tabs so
@@ -513,14 +511,14 @@ fun TvTopMenuBar(
             },
         verticalAlignment = Alignment.Bottom,
     ) {
-        // Leading: the Silo brand lockup.
+        // Leading: the Prairie brand lockup.
         Box(
             modifier = Modifier
                 .padding(start = TvSkyline.safeAreaX)
                 .height(TvSkyline.barHeight),
             contentAlignment = Alignment.Center,
         ) {
-            TvSiloWordmark()
+            TvPrairieWordmark()
         }
 
         Spacer(modifier = Modifier.weight(1f))
@@ -684,9 +682,9 @@ internal fun TvAccountState.shownName(): String =
 
 /** The Prairie brand lockup image, sized to the bar. */
 @Composable
-private fun TvSiloWordmark() {
+private fun TvPrairieWordmark() {
     Image(
-        painter = painterResource(id = R.drawable.prairie_wordmark),
+        painter = painterResource(id = CommonR.drawable.prairie_wordmark),
         contentDescription = stringResource(CommonR.string.app_name),
         contentScale = ContentScale.Fit,
         modifier = Modifier
@@ -695,9 +693,9 @@ private fun TvSiloWordmark() {
     )
 }
 
-/** Brand lockup height inside the 32dp bar; the drawable is 764:400. */
+/** Brand lockup height inside the 32dp bar; the drawable is 274:90. */
 private val TvPrairieWordmarkHeight = 26.dp
-private const val TvPrairieWordmarkAspect = 764f / 400f
+private const val TvPrairieWordmarkAspect = 274f / 90f
 
 /**
  * A center-cluster type tab with inverted-capsule chrome (§5.1):

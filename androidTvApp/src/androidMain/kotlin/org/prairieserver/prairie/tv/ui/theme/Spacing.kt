@@ -83,20 +83,6 @@ object TvSkyline {
     /** Gap between the search button and the avatar — tvOS `barTrailingSpacing` (22pt). */
     val barTrailingSpacing = 11.dp
 
-    /**
-     * Rendered height of the Silo brand lockup at the bar's leading edge.
-     *
-     * The artwork is `prairie-wordmark-white.svg` as prairie-branding's `derive.py`
-     * is converted to `res/drawable/prairie_wordmark.xml` (764:400 canvas). Branding
-     * requires clear space on every side of at least one bar counter — 54 of the
-     * mark's 266 units, i.e. 6.32% of the lockup's own height. 24.dp is the
-     * largest round height that keeps that clear space inside the 32.dp
-     * [barHeight] row with real margin (4.1dp actual against a 1.5dp minimum),
-     * and it draws the mark 48px tall on a 320dpi TV panel — twice branding's
-     * 24px legibility floor. Width follows the drawable's intrinsic ratio.
-     */
-    val wordmarkHeight = 24.dp
-
     /** Bar opacity while focus is down in the content zone — tvOS `barDimmedOpacity`. */
     const val barDimmedOpacity = 0.70f
 
